@@ -1,1 +1,50 @@
-
+[
+    {
+        "id": 1,
+        "name": "行星齿轮减速器模型",
+        "desc": "高精度可3D打印，含完整装配参数",
+        "page": 1,
+        "image": "",
+        "downloadUrl": ""
+    },
+    {
+        "id": 2,
+        "name": "差速器传动模型",
+        "desc": "CATIA全参数化建模，带运动仿真",
+        "page": 1,
+        "image": "",
+        "downloadUrl": ""
+    },
+    {
+        "id": 3,
+        "name": "曲柄滑块机构模型",
+        "desc": "DMU运动仿真实例，自动生成运动轨迹",
+        "page": 1,
+        "image": "",
+        "downloadUrl": ""
+    },
+    {
+        "id": 4,
+        "name": "CATIA车轮数模",
+        "desc": "轮辋+轮胎完整结构，工业级精度",
+        "page": 1,
+        "image": "",
+        "downloadUrl": ""
+    },
+    {
+        "id": 5,
+        "name": "反器材狙击步枪模型",
+        "desc": "1:1全尺寸建模，细节完整可拆分",
+        "page": 1,
+        "image": "",
+        "downloadUrl": ""
+    },
+    {
+        "id": 6,
+        "name": "喷气式发动机3D数模",
+        "desc": "完整叶片结构，航空级建模标准",
+        "page": 1,
+        "image": "",
+        "downloadUrl": ""
+    }
+]
