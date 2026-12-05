@@ -135,281 +135,210 @@
 <body>
     <header class="page-header">
         <h1 class="page-title">机械零件模型库</h1>
-<!-- 高级动态卡片样式 直接内嵌 零外部依赖 -->
-<style>
-/* 卡片网格基础样式 */
-.dynamic-model-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-    padding: 40px 20px;
-    max-width: 1280px;
-    margin: 0 auto;
-    perspective: 1000px; /* 开启3D透视空间 */
-}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATIA模型库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            min-height: 100vh;
+            background: #f0f0f0;
+            padding: 60px 80px;
+            font-family: system-ui, sans-serif;
+        }
 
-/* 单个卡片基础样式 */
-.dynamic-model-card {
-    position: relative;
-    background: #ffffff;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 4px 20px rgba(22, 119, 255, 0.08);
-    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    cursor: pointer;
-    transform-style: preserve-3d;
-    /* 入场动画：逐个从下往上淡入 */
-    opacity: 0;
-    transform: translateY(30px);
-    animation: cardFadeIn 0.6s ease forwards;
-}
-/* 6个卡片错开入场延迟 形成波浪式出现效果 */
-.dynamic-model-card:nth-child(1) { animation-delay: 0.1s; }
-.dynamic-model-card:nth-child(2) { animation-delay: 0.2s; }
-.dynamic-model-card:nth-child(3) { animation-delay: 0.3s; }
-.dynamic-model-card:nth-child(4) { animation-delay: 0.4s; }
-.dynamic-model-card:nth-child(5) { animation-delay: 0.5s; }
-.dynamic-model-card:nth-child(6) { animation-delay: 0.6s; }
+        /* 顶部极简导航栏 */
+        .page-header {
+            margin-bottom: 60px;
+        }
+        .page-title {
+            font-size: 48px;
+            font-weight: 300;
+            color: #222;
+            letter-spacing: 0.05em;
+        }
+        .page-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-top: 12px;
+            font-weight: 200;
+        }
 
-/* 入场动画关键帧 */
-@keyframes cardFadeIn {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        /* 核心3列Grid网格布局，自动等宽分配空间 */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            width: 100%;
+        }
 
-/* 卡片顶部渐变流光边框 默认隐藏 */
-.dynamic-model-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 4px;
-    background: linear-gradient(90deg, #1677ff, #69b1ff, #1677ff);
-    background-size: 200% 100%;
-    transform: scaleX(0);
-    transition: transform 0.4s ease;
-    z-index: 2;
-}
+        /* 模型卡片极简样式，无多余装饰 */
+        .model-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .model-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
 
-/* 卡片悬停核心动效：上浮+放大+阴影加深 */
-.dynamic-model-card:hover {
-    transform: translateY(-12px) scale(1.02);
-    box-shadow: 0 20px 40px rgba(22, 119, 255, 0.2);
-}
-.dynamic-model-card:hover::before {
-    transform: scaleX(1);
-    animation: borderFlow 2s linear infinite;
-}
-/* 顶部渐变流光动画 */
-@keyframes borderFlow {
-    0% { background-position: 0% 0; }
-    100% { background-position: 200% 0; }
-}
+        /* 卡片图片占位区域，后续直接替换成你的模型缩略图 */
+        .card-thumb {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 16px;
+        }
 
-/* 卡片预览图区域 */
-.card-img-wrap {
-    position: relative;
-    height: 190px;
-    background: linear-gradient(135deg, #f0f7ff 0%, #e6f4ff 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #1677ff;
-    font-size: 48px;
-    overflow: hidden;
-}
-/* 图片区域扫光效果 默认隐藏 */
-.card-img-wrap::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-    transition: left 0.6s ease;
-}
-.dynamic-model-card:hover .card-img-wrap::after {
-    left: 100%;
-}
+        /* 卡片底部信息区，标注模型关键信息 */
+        .card-info {
+            padding: 20px;
+        }
+        .card-name {
+            font-size: 20px;
+            font-weight: 400;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .card-meta {
+            font-size: 14px;
+            color: #777;
+            display: flex;
+            gap: 16px;
+        }
 
-/* 卡片内容区域 */
-.card-content {
-    padding: 22px;
-    transform: translateZ(20px); /* 3D空间里内容层凸起 */
-}
-.card-title {
-    margin: 0 0 10px 0;
-    font-size: 19px;
-    font-weight: 600;
-    color: #1f2329;
-    transition: color 0.3s ease;
-}
-.dynamic-model-card:hover .card-title {
-    color: #1677ff;
-}
-.card-part-no {
-    margin: 0 0 10px 0;
-    font-size: 13px;
-    color: #86909c;
-}
-.card-desc {
-    margin: 0 0 20px 0;
-    font-size: 14px;
-    color: #4e5969;
-    line-height: 1.6;
-}
+        /* 极简页脚 */
+        .page-footer {
+            margin-top: 80px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
 
-/* 下载按钮动效 */
-.dynamic-download-btn {
-    width: 100%;
-    padding: 11px;
-    border: none;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #1677ff 0%, #4096ff 100%);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-/* 按钮扫光效果 */
-.dynamic-download-btn::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
-    transition: left 0.5s ease;
-}
-.dynamic-model-card:hover .dynamic-download-btn {
-    box-shadow: 0 6px 16px rgba(22, 119, 255, 0.35);
-    transform: translateY(-2px);
-}
-.dynamic-model-card:hover .dynamic-download-btn::before {
-    left: 100%;
-}
-.dynamic-download-btn:active {
-    transform: translateY(0);
-}
+        /* 移动端自动适配成单列布局 */
+        @media (max-width: 768px) {
+            .model-grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1 class="page-title">机械零件模型库</h1>
+        <p class="page-subtitle">所有模型均为CATIA原生带参数格式，可直接编辑复用</p >
+    </header>
 
-/* 平板适配：2列 */
-@media (max-width: 992px) {
-    .dynamic-model-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-/* 手机适配：1列 */
-@media (max-width: 576px) {
-    .dynamic-model-grid {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 20px 16px;
-    }
-}
-</style>
+    <div class="model-grid">
+        <!-- 第1个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">精密齿轮传动组件</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>2.3MB</span>
+                </div>
+            </div>
+        </div>
 
-<!-- 6个动态卡片结构 -->
-<div class="dynamic-model-grid">
-    <!-- 卡片1 -->
-    <div class="dynamic-model-card">
-        <div class="card-img-wrap">⚙️</div>
-        <div class="card-content">
-            <h3 class="card-title">圆柱齿轮传动组件</h3>
-            <p class="card-part-no">零件编号：VS-2026011</p >
-            <p class="card-desc">标准渐开线圆柱齿轮，适配通用减速箱，支持参数化修改模数齿数</p >
-            <button class="dynamic-download-btn">立即下载</button>
+        <!-- 第2个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">伺服电机安装座</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>1.1MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">线性导轨滑台</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>3.7MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第4个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">同步带轮传动机构</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>1.8MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">铝合金型材机架</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>5.2MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">气缸夹紧工装</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>0.9MB</span>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- 卡片2 -->
-    <div class="dynamic-model-card">
-        <div class="card-img-wrap">🔧</div>
-        <div class="card-content">
-            <h3 class="card-title">伺服电机安装座</h3>
-            <p class="card-part-no">零件编号：VS-2026021</p >
-            <p class="card-desc">60/80伺服电机通用安装支架，预留减震孔位，可直接3D打印</p >
-            <button class="dynamic-download-btn">立即下载</button>
-        </div>
-    </div>
-
-    <!-- 卡片3 -->
-    <div class="dynamic-model-card">
-        <div class="card-img-wrap">🛤️</div>
-        <div class="card-content">
-            <h3 class="card-title">线性导轨滑台</h3>
-            <p class="card-part-no">零件编号：VS-2026031</p >
-            <p class="card-desc">MGN12微型线性导轨滑台，行程100mm，适配小型自动化设备</p >
-            <button class="dynamic-download-btn">立即下载</button>
-        </div>
-    </div>
-
-    <!-- 卡片4 -->
-    <div class="dynamic-model-card">
-        <div class="card-img-wrap">⚙️</div>
-        <div class="card-content">
-            <h3 class="card-title">行星齿轮减速箱</h3>
-            <p class="card-part-no">零件编号：VS-2026041</p >
-            <p class="card-desc">1:10速比行星减速箱，全参数化模型，可直接修改速比参数</p >
-            <button class="dynamic-download-btn">立即下载</button>
-        </div>
-    </div>
-
-    <!-- 卡片5 -->
-    <div class="dynamic-model-card">
-        <div class="card-img-wrap">🔄</div>
-        <div class="card-content">
-            <h3 class="card-title">同步带传动轮组</h3>
-            <p class="card-part-no">零件编号：VS-2026051</p >
-            <p class="card-desc">2GT同步带轮套装，包含20齿/40齿带轮，适配6mm宽同步带</p >
-            <button class="dynamic-download-btn">立即下载</button>
-        </div>
-    </div>
-
-    <!-- 卡片6 -->
-    <div class="dynamic-model-card">
-        <div class="card-img-wrap">🔗</div>
-        <div class="card-content">
-            <h3 class="card-title">联轴器弹性组件</h3>
-            <p class="card-part-no">零件编号：VS-2026061</p >
-            <p class="card-desc">梅花式弹性联轴器，适配5-8mm轴径，缓冲减震零回转间隙</p >
-            <button class="dynamic-download-btn">立即下载</button>
-        </div>
-    </div>
-</div>
-
-<!-- 原生JS实现鼠标跟随3D倾斜效果 零外部依赖 -->
-<script>
-document.addEventListener('DOMContentLoaded', () => {
-    const cards = document.querySelectorAll('.dynamic-model-card');
-    cards.forEach(card => {
-        // 鼠标在卡片上移动时 实时计算倾斜角度
-        card.addEventListener('mousemove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const xCenter = rect.width / 2;
-            const yCenter = rect.height / 2;
-            // 最大倾斜8度 效果自然不夸张
-            const rotateX = -(y - yCenter) / yCenter * 8;
-            const rotateY = (x - xCenter) / xCenter * 8;
-            card.style.transform = `translateY(-12px) scale(1.02) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        })
-        // 鼠标离开卡片 立刻恢复原位
-        card.addEventListener('mouseleave', () => {
-            card.style.transform = '';
-        })
-    })
-})
-</script
-           
     <footer class="page-footer">
         <p>rcatia.com © 2026 专注工业级CATIA参数化建模</p >
     </footer>
