@@ -4,29 +4,30 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rcatia机械模型库 - 第1页</title>
-    <!-- 自动适配当前目录的相对路径，100%不会出现CSS 404 -->
-    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<!-- 保留data-page标记，JS自动识别当前是第1页，精准筛选models.json里第1页的模型 -->
+<!-- 当前页码写在这里，第2页改成2，以此类推到10 -->
 <body data-page="1">
+    <!-- 顶部导航 无Logo纯文字 -->
     <nav class="navbar">
         <div class="nav-container">
             <ul class="nav-menu">
-                <li><a href=" ">首页</a ></li>
-                <li><a href="./page1.html">Models</a ></li>
-                <li><a href="./tutorials.html">建模教程</a ></li>
-                <li><a href="./about.html">关于我们</a ></li>
+                <li><a href="/" class="active">首页</a ></li>
+                <li><a href="/Models.html">Models</a ></li>
+                <li><a href="/tutorials.html">建模教程</a ></li>
+                <li><a href="/about.html">关于我们</a ></li>
             </ul>
+            <!-- 搜索框 -->
             <div class="search-box">
                 <input type="text" id="modelSearch" placeholder="搜索模型名称/型号" class="search-input">
                 <button class="search-btn">🔍</button>
             </div>
         </div>
     </nav>
-<!-- 补回你之前被误删的页面大标题 -->
-<h1 class="page-title" style="margin: 0; padding: 0 32px; font-size: 32px; font-weight: 400; color: #222; letter-spacing: 0.03em;">
-    机械零件模型库 第1页
-</h1>
+
+    <!-- 模型列表区域 -->
+    <main class="container">
+        <h1 class="page-title">机械3D模型库 第1页</h1>
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -230,35 +231,43 @@
             </div>
         </div>
     </div>
-        <!-- 你之前调试好的模型卡片渲染容器，自动读取models.json里的6条模型数据 -->
-        <div class="model-grid" id="modelGrid"></div>
 
+    <footer class="page-footer">
+        <p>rcatia.com © 2026 专注工业级CATIA参数化建模</p >
+    </footer>
+</body>
+</html
+        
+        <div class="model-grid" id="modelGrid">
+            <!-- JS自动渲染模型/占位卡片 -->
+        </div>
+
+        <!-- 10页分页导航 -->
         <nav class="pagination" aria-label="分页导航">
             <ul class="page-list">
-                <!-- 第1页禁用上一页按钮，避免无效跳转 -->
-                <li class="page-item disabled"><a href="./page1.html" aria-disabled="true">上一页</a ></li>
-                <li class="page-item active"><a href="./page1.html">1</a ></li>
-                <li class="page-item"><a href="./page2.html">2</a ></li>
-                <li class="page-item"><a href="./page3.html">3</a ></li>
-                <li class="page-item"><a href="./page4.html">4</a ></li>
-                <li class="page-item"><a href="./page5.html">5</a ></li>
-                <li class="page-item"><a href="./page6.html">6</a ></li>
-                <li class="page-item"><a href="./page7.html">7</a ></li>
-                <li class="page-item"><a href="./page8.html">8</a ></li>
-                <li class="page-item"><a href="./page9.html">9</a ></li>
-                <li class="page-item"><a href="./page10.html">10</a ></li>
-                <li class="page-item"><a href="./page2.html">下一页</a ></li>
+                <li class="page-item disabled"><a href="/" aria-disabled="true">上一页</a ></li>
+                <li class="page-item active"><a href="/">1</a ></li>
+                <li class="page-item"><a href="/page2.html">2</a ></li>
+                <li class="page-item"><a href="/page3.html">3</a ></li>
+                <li class="page-item"><a href="/page4.html">4</a ></li>
+                <li class="page-item"><a href="/page5.html">5</a ></li>
+                <li class="page-item"><a href="/page6.html">6</a ></li>
+                <li class="page-item"><a href="/page7.html">7</a ></li>
+                <li class="page-item"><a href="/page8.html">8</a ></li>
+                <li class="page-item"><a href="/page9.html">9</a ></li>
+                <li class="page-item"><a href="/page10.html">10</a ></li>
+                <li class="page-item"><a href="/page2.html">下一页</a ></li>
             </ul>
         </nav>
     </main>
 
+    <!-- 页脚兜底返回首页 -->
     <footer class="footer">
-        <p>rcatia.com © 2026 专注工业级CATIA参数化建模 版权所有
-            <a href="./index.html">返回首页</a >
+        <p>© 2026 Rcatia机械模型库 版权所有
+            <a href="/">返回首页</a >
         </p >
     </footer>
 
-    <!-- JS路径自动适配，不会出现加载失败 -->
-    <script src="./js/search.js"></script>
+    <script src="/js/search.js"></script>
 </body>
 </html
