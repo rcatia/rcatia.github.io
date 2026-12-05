@@ -26,85 +26,216 @@
 
     <main class="container">
         <h1 class="page-title">机械零件模型库 第1页</h1>
-<div class="model-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
-    <!-- 第1个模型卡片 -->
-    <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); overflow: hidden;">
-        <div style="height: 180px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999;">
-            模型预览图
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CATIA模型库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            min-height: 100vh;
+            background: #f0f0f0;
+            padding: 60px 80px;
+            font-family: system-ui, sans-serif;
+        }
+
+        /* 顶部极简导航栏 */
+        .page-header {
+            margin-bottom: 60px;
+        }
+        .page-title {
+            font-size: 48px;
+            font-weight: 300;
+            color: #222;
+            letter-spacing: 0.05em;
+        }
+        .page-subtitle {
+            font-size: 18px;
+            color: #666;
+            margin-top: 12px;
+            font-weight: 200;
+        }
+
+        /* 核心3列Grid网格布局，自动等宽分配空间 */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            width: 100%;
+        }
+
+        /* 模型卡片极简样式，无多余装饰 */
+        .model-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .model-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        /* 卡片图片占位区域，后续直接替换成你的模型缩略图 */
+        .card-thumb {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 16px;
+        }
+
+        /* 卡片底部信息区，标注模型关键信息 */
+        .card-info {
+            padding: 20px;
+        }
+        .card-name {
+            font-size: 20px;
+            font-weight: 400;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .card-meta {
+            font-size: 14px;
+            color: #777;
+            display: flex;
+            gap: 16px;
+        }
+
+        /* 极简页脚 */
+        .page-footer {
+            margin-top: 80px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* 移动端自动适配成单列布局 */
+        @media (max-width: 768px) {
+            .model-grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1 class="page-title">机械零件模型库</h1>
+        <p class="page-subtitle">所有模型均为CATIA原生带参数格式，可直接编辑复用</p >
+    </header>
+
+    <div class="model-grid">
+        <!-- 第1个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">精密齿轮传动组件</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>2.3MB</span>
+                </div>
+            </div>
         </div>
-        <div style="padding: 20px;">
-            <h3 style="margin: 0 0 8px 0; font-size: 18px;">圆柱齿轮传动组件</h3>
-            <p style="margin: 0 0 8px 0; color: #666; font-size: 14px;">零件编号：VS-2026011</p >
-            <p style="margin: 0 0 16px 0; color: #666; font-size: 14px;">标准渐开线圆柱齿轮，适配通用减速箱</p >
-            <button style="width: 100%; padding: 10px; background: #1677ff; color: #fff; border: none; border-radius: 6px; cursor: pointer;">立即下载</button>
+
+        <!-- 第2个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">伺服电机安装座</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>1.1MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">线性导轨滑台</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>3.7MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第4个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">同步带轮传动机构</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>1.8MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">铝合金型材机架</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>5.2MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">气缸夹紧工装</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>0.9MB</span>
+                </div>
+            </div>
         </div>
     </div>
 
-    <!-- 第2个模型卡片 -->
-    <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); overflow: hidden;">
-        <div style="height: 180px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999;">
-            模型预览图
-        </div>
-        <div style="padding: 20px;">
-            <h3 style="margin: 0 0 8px 0; font-size: 18px;">伺服电机安装座</h3>
-            <p style="margin: 0 0 8px 0; color: #666; font-size: 14px;">零件编号：VS-2026021</p >
-            <p style="margin: 0 0 16px 0; color: #666; font-size: 14px;">60/80伺服电机通用安装支架</p >
-            <button style="width: 100%; padding: 10px; background: #1677ff; color: #fff; border: none; border-radius: 6px; cursor: pointer;">立即下载</button>
-        </div>
-    </div>
+    <footer class="page-footer">
+        <p>rcatia.com © 2026 专注工业级CATIA参数化建模</p >
+    </footer>
+</body>
+</html
 
-    <!-- 第3个模型卡片 -->
-    <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); overflow: hidden;">
-        <div style="height: 180px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999;">
-            模型预览图
-        </div>
-        <div style="padding: 20px;">
-            <h3 style="margin: 0 0 8px 0; font-size: 18px;">线性导轨滑台</h3>
-            <p style="margin: 0 0 8px 0; color: #666; font-size: 14px;">零件编号：VS-2026031</p >
-            <p style="margin: 0 0 16px 0; color: #666; font-size: 14px;">MGN12微型线性导轨滑台</p >
-            <button style="width: 100%; padding: 10px; background: #1677ff; color: #fff; border: none; border-radius: 6px; cursor: pointer;">立即下载</button>
-        </div>
-    </div>
-
-    <!-- 第4个模型卡片 -->
-    <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); overflow: hidden;">
-        <div style="height: 180px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999;">
-            模型预览图
-        </div>
-        <div style="padding: 20px;">
-            <h3 style="margin: 0 0 8px 0; font-size: 18px;">行星齿轮减速箱</h3>
-            <p style="margin: 0 0 8px 0; color: #666; font-size: 14px;">零件编号：VS-2026041</p >
-            <p style="margin: 0 0 16px 0; color: #666; font-size: 14px;">1:10速比行星减速箱</p >
-            <button style="width: 100%; padding: 10px; background: #1677ff; color: #fff; border: none; border-radius: 6px; cursor: pointer;">立即下载</button>
-        </div>
-    </div>
-
-    <!-- 第5个模型卡片 -->
-    <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); overflow: hidden;">
-        <div style="height: 180px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999;">
-            模型预览图
-        </div>
-        <div style="padding: 20px;">
-            <h3 style="margin: 0 0 8px 0; font-size: 18px;">同步带传动轮组</h3>
-            <p style="margin: 0 0 8px 0; color: #666; font-size: 14px;">零件编号：VS-2026051</p >
-            <p style="margin: 0 0 16px 0; color: #666; font-size: 14px;">2GT同步带轮套装</p >
-            <button style="width: 100%; padding: 10px; background: #1677ff; color: #fff; border: none; border-radius: 6px; cursor: pointer;">立即下载</button>
-        </div>
-    </div>
-
-    <!-- 第6个模型卡片 -->
-    <div style="background: #fff; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.1); overflow: hidden;">
-        <div style="height: 180px; background: #f5f5f5; display: flex; align-items: center; justify-content: center; color: #999;">
-            模型预览图
-        </div>
-        <div style="padding: 20px;">
-            <h3 style="margin: 0 0 8px 0; font-size: 18px;">联轴器弹性组件</h3>
-            <p style="margin: 0 0 8px 0; color: #666; font-size: 14px;">零件编号：VS-2026061</p >
-            <p style="margin: 0 0 16px 0; color: #666; font-size: 14px;">梅花式弹性联轴器</p >
-            <button style="width: 100%; padding: 10px; background: #1677ff; color: #fff; border: none; border-radius: 6px; cursor: pointer;">立即下载</button>
-        </div>
-    </div>
-</div>
         <!-- 你之前调试好的模型卡片渲染容器，自动读取models.json里的6条模型数据 -->
         <div class="model-grid" id="modelGrid"></div>
 
