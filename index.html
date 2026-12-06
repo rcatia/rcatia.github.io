@@ -138,9 +138,16 @@ body {
             /* 新增这3行，直接吃掉GIF的纯黑背景 */
             mix-blend-mode: screen;
             image-rendering: crisp-edges;
-            background-color: transparent;
         }
 
+        /* 动态logo尺寸控制代码 */
+        .transparent-gif {
+        height: 70px;
+        width: auto;
+        mix-blend-mode: screen;
+        pointer-events: none;
+        user-select: none;
+        }
         .nav-menu {
             display: flex;
             gap: 2.5rem;
