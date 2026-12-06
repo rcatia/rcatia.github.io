@@ -126,13 +126,19 @@ body {
         .logo-link {
             display: inline-block;
             text-decoration: none;
+            background-color: transparent;
+            isolation: isolate;
         }
 
         .site-logo {
-            height: 140px;
+            height: 36px; /* 把原来140px的超大高度改成36px，适配导航栏尺寸 */
             width: auto;
             object-fit: contain;
             display: block;
+            /* 新增这3行，直接吃掉GIF的纯黑背景 */
+            mix-blend-mode: screen;
+            image-rendering: crisp-edges;
+            background-color: transparent;
         }
 
         .nav-menu {
@@ -275,14 +281,14 @@ body {
     <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
     <nav class="navbar">
     <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
-    <a href="#models" class="logo-link">
+    <a href="/" class="logo-link">
             <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
-            <img src="./images/icons/logo_rcatia_white.webp" alt="Rcatia Logo" class="site-logo">
-         </a >
+            <img src="./images/icons/rcatia-logo-big.gif" alt="Rcatia Logo" class="site-logo">
+        </a >
         <ul class="nav-menu">
             <li><a href="#home">Home</a ></li>
             <li><a href="page1.html"class="nav-item">Models</a ></li>
-            <li><a href="video">Videos</a ></li>
+            <li><a href="videos.html">Videos</a ></li>
             <li><a href="about.html"class="nav-item">About</a ></li>
         </ul>
     </nav>
