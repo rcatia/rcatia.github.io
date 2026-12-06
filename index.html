@@ -5,20 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
     <style>
-        /* 建站最基础全局重置 彻底锁死所有布局错乱 */
+        /* 全局统一重置 彻底锁死所有布局错乱 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
 
+        html {
+            /* 全局开启平滑滚动 所有锚点跳转自动带过渡动画 */
+            scroll-behavior: smooth;
+        }
+
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             line-height: 1.6;
             color: #fff;
+            overflow-x: hidden;
         }
 
-        /* 标准顶部导航栏 永远不会脱离文档流 */
+        /* 顶部导航栏 标准Flex布局 Logo靠左 导航项右排 */
         header {
             position: sticky;
             top: 0;
@@ -32,8 +38,8 @@
             backdrop-filter: blur(6px);
         }
 
-        .logo img {
-            height: 62px;
+        .site-logo img {
+            height: 60px;
             width: auto;
             mix-blend-mode: screen;
             vertical-align: middle;
@@ -41,8 +47,11 @@
 
         nav ul {
             display: flex;
-            gap: 32px;
+            align-items: center;
+            gap: 36px;
             list-style: none;
+            margin: 0;
+            padding: 0;
         }
 
         nav a {
@@ -58,7 +67,7 @@
             opacity: 1;
         }
 
-        /* 首屏Hero区块 完全不会被导航栏遮挡 */
+        /* 首屏Hero大图 100vh占满视口 内容完美居中 */
         .hero {
             width: 100%;
             min-height: calc(100vh - 90px);
@@ -78,6 +87,7 @@
             position: absolute;
             inset: 0;
             background-color: rgba(0, 0, 0, 0.55);
+            z-index: 1;
         }
 
         .hero-content {
@@ -87,51 +97,142 @@
         }
 
         .hero h1 {
-            font-size: 2rem;
-            font-weight: 500;
-            margin-bottom: 32px;
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 40px;
             opacity: 0.95;
+            letter-spacing: 2px;
         }
 
-        .hero .btn {
+        /* 按压下沉按钮 点击有按下回弹效果 */
+        .enter-btn {
             background-color: #ffc107;
             color: #000;
             border: none;
-            padding: 14px 36px;
+            padding: 16px 42px;
             border-radius: 8px;
-            font-size: 1rem;
+            font-size: 1.1rem;
             font-weight: 600;
             cursor: pointer;
+            transition: all 0.15s ease;
+            box-shadow: 0 6px 0 #d39e00, 0 8px 20px rgba(255, 193, 7, 0.3);
+        }
+
+        .enter-btn:active {
+            transform: translateY(6px);
+            box-shadow: 0 0 0 #d39e00, 0 2px 10px rgba(255, 193, 7, 0.2);
+        }
+
+        /* 三个浮动模型展示卡片 并排布局 */
+        .model-showcase {
+            width: 100%;
+            min-height: 100vh;
+            padding: 80px 48px;
+            background-color: #121212;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .model-card {
+            width: 30%;
+            aspect-ratio: 4/3;
+            border-radius: 12px;
+            overflow: hidden;
+            background-color: #1e1e1e;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
             transition: all 0.3s ease;
         }
 
-        .hero .btn:hover {
+        .model-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
+        }
+
+        .model-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 回到顶部按钮 右下角固定 滚动后显示 */
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99999;
+            border: none;
+            outline: none;
+            background-color: #ffc107;
+            color: #000;
+            cursor: pointer;
+            padding: 12px 18px;
+            border-radius: 50%;
+            font-size: 18px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+
+        #backToTop:hover {
+            background-color: #ffca2c;
             transform: translateY(-3px);
-            box-shadow: 0 10px 24px rgba(255, 193, 7, 0.4);
         }
     </style>
 </head>
-<body>
-    <!-- 顶部导航栏 Logo+导航菜单 完美左右分布 -->
+<body id="top">
+    <!-- 顶部导航栏 完全按你要求配置 -->
     <header>
-        <a href=" " class="logo">
-            < img src="images/logo/your-r-logo.gif" alt="Rcatia">
+        <a href=" " class="site-logo">
+            < img src="rcatia-logo.gif" alt="Rcatia">
         </a >
-        <nav>
+        <nav aria-label="主导航">
             <ul>
-                <li><a href="/">Home</a ></li>
-                <li><a href="/3d-models/">3D Models</a ></li>
-                <li><a href="/about/">About</a ></li>
+                <li><a href="/">首页</a ></li>
+                <li><a href="/models/">模型</a ></li>
+                <li><a href="/video-models/">视频模型</a ></li>
+                <li><a href="/model-images/">模型图片</a ></li>
+                <li><a href="/articles/">文案专栏</a ></li>
+                <li><a href="/about/">关于</a ></li>
             </ul>
         </nav>
     </header>
 
-    <!-- 首屏核心内容 -->
+    <!-- 首屏Hero区块 -->
     <section class="hero">
         <div class="hero-content">
-            <h1>Rcatia's Mechanical World</h1>
-            <button class="btn">View Rcatia models</button>
+            <h1>Rcatia world</h1>
+            <button class="enter-btn" onclick="document.getElementById('showcase').scrollIntoView({behavior:'smooth'})">进入Rcatia模型世界</button>
         </div>
     </section>
+
+    <!-- 三个浮动模型展示卡片区块 -->
+    <section class="model-showcase" id="showcase">
+        <div class="model-card">
+            < img src="images/model-1.jpg" alt="3D打印模型1">
+        </div>
+        <div class="model-card">
+            < img src="images/model-2.jpg" alt="3D打印模型2">
+        </div>
+        <div class="model-card">
+            < img src="images/model-3.jpg" alt="3D打印模型3">
+        </div>
+    </section>
+
+    <!-- 回到顶部按钮 -->
+    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top</button>
+
+    <!-- 滚动监听JS 控制回到顶部按钮显示隐藏 -->
+    <script>
+        const backToTopBtn = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (document.documentElement.scrollTop > 300) {
+                backToTopBtn.style.display = 'block';
+            } else {
+                backToTopBtn.style.display = 'none';
+            }
+        })
+    </script>
 </body>
-</html>
+</html
