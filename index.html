@@ -131,13 +131,17 @@ body {
         }
 
         .site-logo {
-            height: 36px; /* 把原来140px的超大高度改成36px，适配导航栏尺寸 */
-            width: auto;
-            object-fit: contain;
-            display: block;
-            /* 新增这3行，直接吃掉GIF的纯黑背景 */
-            mix-blend-mode: screen;
-            image-rendering: crisp-edges;
+            * 直接锁死高度，父容器的max-height限制直接失效 */
+            height: 70px !important;
+            width: auto !important;
+            /* 只保留最核心的去黑边属性，其他没用的全删掉 */
+            mix-blend-mode: normal;
+            /* 强制图片按原始像素渲染，不会被浏览器自动缩小 */
+            zoom: 1;
+            transform: none;
+            /* 完全禁止任何多余的交互限制 */
+            pointer-events: auto;
+            user-select: auto;
         }
 
         /* 动态logo尺寸控制代码 */
