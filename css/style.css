@@ -35,7 +35,7 @@ body {
 
 /* 精准控制图片尺寸，等比缩放完全不变形 */
 .site-logo {
-  max-height: 48px; /* 这里改数字就能调大小，比如改成36px就会更小 */
+  max-height: 80px; /* 这里改数字就能调大小，比如改成36px就会更小 */
   width: auto;
   height: auto;
   vertical-align: middle; /* 消除图片底部默认留白 */
