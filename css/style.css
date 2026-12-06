@@ -27,6 +27,20 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 16px;
+     /* 约束Logo外层容器，从根源控制占位宽度 */
+.logo-link {
+  flex: 0 0 auto;
+  margin-right: 24px; /* 缩小后和右侧导航菜单自动适配间距 */
+}
+
+/* 精准控制图片尺寸，等比缩放完全不变形 */
+.site-logo {
+  max-height: 48px; /* 这里改数字就能调大小，比如改成36px就会更小 */
+  width: auto;
+  height: auto;
+  vertical-align: middle; /* 消除图片底部默认留白 */
+  display: block;
+}
 }
 .nav-menu {
     display: flex;
