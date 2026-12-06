@@ -1,238 +1,391 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
+    <title>Rcatia - 100% FDM Tested 3D Printable Models</title>  
+<style>
+    * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    overflow-x: hidden;
+}
+* 导航栏根容器 完全干净无冗余 */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 48px;
+  box-sizing: border-box;
+  z-index: 9999;
+  background-color: transparent;
+}
+    
+        /* Hero首屏大图 完整整合样式 */
+        .hero-banner {
+            background-image: url("/images/banner/hero-banner.webp") !important;
+            background-size: cover;
+            background-position: center;
+            background-attachment: scroll;
+            background-color: #000;
+            position: relative;
+            min-height: 100vh;
+            padding-top: 88px;
+            overflow: hidden;
+        }
+        /* 半透明暗化遮罩层 */
+        .hero-banner::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 0;
+        }
+        /* 标题内容层，永远在遮罩上方 */
+        .hero-content {
+              /* 这里补之前说的水平居中代码 */
+              text-align: center !important;
+}
+        .hero-content h1 {
+              /* 专门给大标题加向上偏移，把Rcatia这几个字往上挪 */
+              margin-top: -300px !important;
+              margin-bottom: 120px !important;
+}
+/* 按钮样式，完全独立，不嵌套 */
+.btn {
+    all: unset !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 56px !important;
+    padding: 0 48px !important;
+    border-radius: 999px !important;
+    background-color: #ffc107 !important;
+    color: #fff !important;
+    font-size: 18px !important;
+    font-weight: 600 !important;
+    white-space: nowrap !important;
+    line-height: 1 !important;
+}
+/* 按钮悬浮效果 */
+.btn:hover {
+    background-color: #ff9a2e !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
+}
+.btn:hover {
+    background-color: #ff9a2e !important;
+    transform: translateY(-3px) !important;
+    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
+}
+} 
+        }
+        /* 视差滚动核心逻辑 */
+        .hero-banner {
+            will-change: transform;
+        }
+    </style>
+</head>
+    <!-- 站点图标 -->
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
     <style>
-        /* 全局统一重置 彻底锁死所有布局错乱 */
+        html,body {
+/* 给所有锚点跳转自动预留顶部空间，点击导航菜单跳转时，内容不会被导航栏挡住 */
+    scroll-padding-top: 170px;
+/* 顺便开启原生平滑滚动，点击导航跳转时页面会顺滑滑动过去，体验直接拉满 */
+    scroll-behavior: smooth;
+}     
+        /* 全局基础重置 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-        }
-
-        html {
-            /* 全局开启平滑滚动 所有锚点跳转自动带过渡动画 */
-            scroll-behavior: smooth;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #0a0a0a;
+            color: #ffffff;
             line-height: 1.6;
-            color: #fff;
             overflow-x: hidden;
         }
 
-        /* 顶部导航栏 标准Flex布局 Logo靠左 导航项右排 */
-        header {
-            position: sticky;
-            top: 0;
-            width: 100%;
-            padding: 14px 48px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            z-index: 99999;
-            background-color: rgba(0, 0, 0, 0.2);
-            backdrop-filter: blur(6px);
+        /* 顶部固定导航栏 */
+        .navbar {
+             position: fixed;
+             top: 0;
+             left: 0;
+             width: 100%;
+             z-index: 9999;
+             background-color: transparen !inportant;
+             display: flex;
+             align-items: center;
+             justify-content: space-between;
+             /* 核心修复：左右各留48px安全边距，菜单再也不贴边 */
+             padding: 16px 48px !important;
+             border-bottom: none !important;
+             box-sizing: border-box;
         }
 
+        .logo-link {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            background-color: transparent;
+        }
+
+        /* Logo图片 精准尺寸+去黑边 */
         .site-logo img {
-            height: 60px;
+            height: 70px;
             width: auto;
             mix-blend-mode: screen;
             vertical-align: middle;
         }
 
-        nav ul {
-            display: flex;
-            align-items: center;
-            gap: 36px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
+        /* 动态logo尺寸控制代码 */
+        .transparent-gif {
+        height: 70px;
+        width: auto;
+        mix-blend-mode: screen;
+        pointer-events: none;
+        user-select: none;
+        }
+        .nav-menu {
+           display: flex;
+           align-items: center;
+           gap: 24px;
+           list-style: none;
+           margin: 0;
+           padding: 0;
+        }
+            
         }
 
-        nav a {
+        .nav-menu a {
             color: #ffffff;
             text-decoration: none;
             font-size: 1rem;
             font-weight: 500;
-            opacity: 0.85;
             transition: all 0.3s ease;
+            opacity: 0.85;
         }
 
-        nav a:hover {
+        .nav-menu a:hover {
             opacity: 1;
+            color: #6ee7b7;
         }
-
-        /* 首屏Hero大图 100vh占满视口 内容完美居中 */
-        .hero {
+        
+        /* 全屏Hero大屏区域 */
+        .hero-banner {
             width: 100%;
-            min-height: calc(100vh - 90px);
-            background-image: url("images/banner/hero-banner.webp");
-            background-size: cover;
-            background-position: center;
+            min-height: 100vh;
             position: relative;
+            overflow: hidden;
+            padding-top: 175px; /* 给顶部导航栏预留安全间距 */
             display: flex;
-            flex-direction: column;
             align-items: center;
             justify-content: center;
-            text-align: center;
         }
 
-        .hero::after {
-            content: "";
+        .hero-bg {
             position: absolute;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.55);
-            z-index: 1;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            /* 后续替换成你的全屏大图路径：./images/banner/hero-main.webp */
+            background: linear-gradient(135deg, #121212 0%, #1f1f1f 100%);
         }
 
-        .hero-content {
+        .hero-overlay {
             position: relative;
-            z-index: 2;
-            padding: 0 24px;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem;
+            max-width: 900px;
         }
 
-        .hero h1 {
-            font-size: 2.8rem;
-            font-weight: 600;
-            margin-bottom: 40px;
-            opacity: 0.95;
+        .hero-overlay h1 {
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            margin-bottom: 1.2rem;
+            font-weight: 700;
             letter-spacing: 2px;
         }
 
-        /* 按压下沉按钮 点击有按下回弹效果 */
-        .enter-btn {
-            background-color: #ffc107;
-            color: #000;
-            border: none;
-            padding: 16px 42px;
-            border-radius: 8px;
-            font-size: 1.1rem;
+        .hero-overlay p {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            opacity: 0.8;
+            font-weight: 300;
+        }
+
+        /* 模型视频展示区域 */
+        .video-section {
+            background-color: #000 !important;
+        }
+
+        .video-section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
             font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s ease;
-            box-shadow: 0 6px 0 #d39e00, 0 8px 20px rgba(255, 193, 7, 0.3);
         }
 
-        .enter-btn:active {
-            transform: translateY(6px);
-            box-shadow: 0 0 0 #d39e00, 0 2px 10px rgba(255, 193, 7, 0.2);
-        }
-
-        /* 三个浮动模型展示卡片 并排布局 */
-        .model-showcase {
+        .video-container {
+            position: relative;
             width: 100%;
-            min-height: 100vh;
-            padding: 80px 48px;
-            background-color: #121212;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 32px;
-        }
-
-        .model-card {
-            width: 30%;
-            aspect-ratio: 4/3;
-            border-radius: 12px;
+            padding-bottom: 56.25%; /* 强制16:9标准视频比例 */
+            border-radius: 16px;
             overflow: hidden;
-            background-color: #1e1e1e;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-            transition: all 0.3s ease;
+            background-color: #171717;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
         }
 
-        .model-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.6);
-        }
-
-        .model-card img {
+        .video-container video {
+            position: absolute;
+            top: 0;
+            left: 0;
             width: 100%;
             height: 100%;
             object-fit: cover;
-        }
-
-        /* 回到顶部按钮 右下角固定 滚动后显示 */
-        #backToTop {
-            display: none;
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            z-index: 99999;
             border: none;
-            outline: none;
-            background-color: #ffc107;
-            color: #000;
-            cursor: pointer;
-            padding: 12px 18px;
-            border-radius: 50%;
-            font-size: 18px;
-            font-weight: 700;
-            transition: all 0.3s ease;
         }
 
-        #backToTop:hover {
-            background-color: #ffca2c;
-            transform: translateY(-3px);
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #6b7280;
+            font-size: 1.2rem;
+            /* 上传视频后可以直接删掉这个div */
         }
+
+        /* 移动端适配 */
+        @media (max-width: 768px) {
+  .navbar {
+    padding: 12px 16px !important;
+  }
+  .nav-menu {
+    gap: 12px;
+  }
+  .nav-menu a {
+    font-size: 14px !important;
+  }
+  .hero-content h1 {
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+  }
+  .hero-content p {
+    font-size: 16px !important;
+  }
+  .btn {
+    width: 80%;
+    text-align: center;
+    font-size: 18px;
+  }
+}
     </style>
-</head>
-<body id="top">
-    <!-- 顶部导航栏 完全按你要求配置 -->
-    <header>
-        <a href=" " class="site-logo">
-            <img src="./rcatia-logo.gif" alt="Rcatia">
+ </head>
+<body>
+    <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
+    <nav class="navbar">
+    <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
+    <a href="/" class="logo-link">
+            <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
+            <img src="./images/icons/rcatia-logo-big.gif" alt="Rcatia Logo" class="site-logo">
         </a >
-        <nav aria-label="主导航">
-            <ul>
-                <li><a href="/">首页</a ></li>
-                <li><a href="/models/">模型</a ></li>
-                <li><a href="/video-models/">视频模型</a ></li>
-                <li><a href="/model-images/">模型图片</a ></li>
-                <li><a href="/articles/">文案专栏</a ></li>
-                <li><a href="/about/">关于</a ></li>
-            </ul>
-        </nav>
-    </header>
+        <ul class="nav-menu">
+            <li><a href="#home">Home</a ></li>
+            <li><a href="page1.html"class="nav-item">Models</a ></li>
+            <li><a href="videos.html">Videos</a ></li>
+            <li><a href="about.html"class="nav-item">About</a ></li>
+        </ul>
+    </nav>
+    <section class="hero-banner" id="home">
+  <div class="hero-content">
+    <h1>Rcatia's Mechanical World</h1>
+    <p>100% FDM Tested 3D Printable Models</p >
+    <a href=#models target="_blank" class="btn">View Rcatia models</a >
+  </div>
+</section>
 
-    <!-- 首屏Hero区块 -->
-    <section class="hero">
-        <div class="hero-content">
-            <h1>Rcatia world</h1>
-            <button class="enter-btn" onclick="document.getElementById('showcase').scrollIntoView({behavior:'smooth'})">进入Rcatia模型世界</button>
-        </div>
-    </section>
+ <!-- 模型视频展示区域 -->
+   <section class="video-section" id="showcase">
+    <h2>Model Showcase</h2>
+    <div class="video-container">
+        <video
+            class="scroll-auto-play"
+            controls
+            muted
+            playsinline
+            loop
+            preload="metadata"
+            style="width: 100%; height: auto; background: #000;"
+        >
+            <source src="https://rcatia.com/videos/showcase-main.mp4" type="video/mp4">
+            你的浏览器不支持HTML5视频播放，请升级浏览器后重试。
+        </video>
+    </div>
+</section><script>
+<script>
+// 滚动+鼠标悬停双触发视频自动播放
+const videoObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    const video = entry.target;
+    if (entry.isIntersecting) {
+      video.play().catch(err => console.warn("自动播放触发成功", err));
+    } else {
+      video.pause();
+    }
+  });
+}, {
+  threshold: 0.5
+});
 
-    <!-- 三个浮动模型展示卡片区块 -->
-    <section class="model-showcase" id="showcase">
-        <div class="model-card">
-            < img src="images/model-1.jpg" alt="3D打印模型1">
-        </div>
-        <div class="model-card">
-            < img src="images/model-2.jpg" alt="3D打印模型2">
-        </div>
-        <div class="model-card">
-            < img src="images/model-3.jpg" alt="3D打印模型3">
-        </div>
-    </section>
+document.querySelectorAll('.scroll-auto-play').forEach(video => {
+  videoObserver.observe(video);
+  video.addEventListener('mouseenter', () => {
+    video.play().catch(err => console.warn("鼠标悬停播放触发", err));
+  });
+  video.addEventListener('mouseleave', () => {
+    video.pause();
+  });
+});
+</script>
 
-    <!-- 回到顶部按钮 -->
-    <button id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">Top</button>
-
-    <!-- 滚动监听JS 控制回到顶部按钮显示隐藏 -->
+<script>
+// 顶部Hero横幅视差滚动效果
+document.addEventListener('DOMContentLoaded', () => {
+  const banner = document.querySelector('.hero-banner');
+  if (!banner) return;
+  window.addEventListener('scroll', () => {
+    const scrollY = window.pageYOffset;
+    banner.style.transform = `translateY(${scrollY * 0.3}px)`;
+  })
+})
+</script>
     <script>
-        const backToTopBtn = document.getElementById('backToTop');
-        window.addEventListener('scroll', () => {
-            if (document.documentElement.scrollTop > 300) {
-                backToTopBtn.style.display = 'block';
-            } else {
-                backToTopBtn.style.display = 'none';
-            }
-        })
-    </script>
+document.addEventListener('DOMContentLoaded', () => {
+    const banner = document.querySelector('.hero-banner');
+    if (!banner) return;
+    window.addEventListener('scroll', () => {
+        const scrollY = window.pageYOffset * 0.3;
+        banner.style.transform = `translateY(${scrollY}px)`;
+    })
+})
+</script>
 </body>
-</html
+</html>
