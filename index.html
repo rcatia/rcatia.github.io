@@ -138,14 +138,20 @@ body {
             vertical-align: middle;
         }
 
-        /* 动态logo尺寸控制代码 */
-        .transparent-gif {
-        height: 70px;
-        width: auto;
-        mix-blend-mode: screen;
-        pointer-events: none;
-        user-select: none;
-        }
+        <!-- 最原始的简单小Logo 完全不搞复杂操作 -->
+<a href=" " style="
+  position: fixed;
+  top: 15px;
+  left: 30px;
+  z-index: 99999;
+  display: inline-block;
+">
+  < img src="你的R动态Logo.gif" alt="Rcatia" style="
+    height: 65px;
+    width: auto;
+    mix-blend-mode: screen;
+  ">
+</a >
         .nav-menu {
            display: flex;
            align-items: center;
