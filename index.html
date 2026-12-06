@@ -127,21 +127,16 @@ body {
             display: inline-block;
             text-decoration: none;
             background-color: transparent;
-            isolation: isolate;
         }
 
-        .site-logo {
+        .site-logo img{
             * 直接锁死高度，父容器的max-height限制直接失效 */
             height: 70px !important;
             width: auto !important;
-            /* 只保留最核心的去黑边属性，其他没用的全删掉 */
-            mix-blend-mode: normal;
-            /* 强制图片按原始像素渲染，不会被浏览器自动缩小 */
-            zoom: 1;
-            transform: none;
-            /* 完全禁止任何多余的交互限制 */
-            pointer-events: auto;
-            user-select: auto;
+            /* 恢复核心的去黑边属性，其他没用的全删掉 */
+            mix-blend-mode: screen;
+            /* 让logo在导航栏里垂直居中 */
+            vertical-align:middle;
         }
 
         /* 动态logo尺寸控制代码 */
