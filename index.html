@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
+    <title>Rcatia - 100% FDM Tested 3D Printable Models</title>  
 <style>
     * {
     margin: 0;
@@ -13,6 +13,18 @@
 body {
     overflow-x: hidden;
 }
+* 导航栏根容器 完全干净无冗余 */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 16px 48px;
+  box-sizing: border-box;
+  z-index: 9999;
+  background-color: transparent;
+}
+    
         /* Hero首屏大图 完整整合样式 */
         .hero-banner {
             background-image: url("/images/banner/hero-banner.webp") !important;
@@ -118,25 +130,24 @@ body {
              align-items: center;
              justify-content: space-between;
              /* 核心修复：左右各留48px安全边距，菜单再也不贴边 */
-            padding: 16px 48px !important;
-            border-bottom: none !important;
-            box-sizing: border-box;
+             padding: 16px 48px !important;
+             border-bottom: none !important;
+             box-sizing: border-box;
         }
 
         .logo-link {
-            display: inline-block;
+            display: flex;
+            align-items: center;
             text-decoration: none;
             background-color: transparent;
         }
 
-        .site-logo img{
-            * 直接锁死高度，父容器的max-height限制直接失效 */
-            height: 70px !important;
-            width: auto !important;
-            /* 恢复核心的去黑边属性，其他没用的全删掉 */
+        /* Logo图片 精准尺寸+去黑边 */
+        .site-logo img {
+            height: 70px;
+            width: auto;
             mix-blend-mode: screen;
-            /* 让logo在导航栏里垂直居中 */
-            vertical-align:middle;
+            vertical-align: middle;
         }
 
         /* 动态logo尺寸控制代码 */
@@ -148,9 +159,14 @@ body {
         user-select: none;
         }
         .nav-menu {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
+           display: flex;
+           align-items: center;
+           gap: 24px;
+           list-style: none;
+           margin: 0;
+           padding: 0;
+        }
+            
         }
 
         .nav-menu a {
