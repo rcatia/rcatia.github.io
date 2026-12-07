@@ -280,14 +280,14 @@ body {
             <img src="./images/icons/rcatia-logo.gif" alt="Rcatia" class="site-logo">
          </a >
         <ul class="nav-menu">
-            <li><a href="#home">Home</a ></li>
-            <li><a href="page1.html"class="nav-item">models</a ></li>
-            <li><a href="#tutorials">Videos</a ></li>
-            <li><a href="about.html"class="nav-item">Educate</a ></li>
-            <li><a href="#home">Rendering</a ></li>
-            <li><a href="page1.html"class="nav-item">Friends</a ></li>
-            <li><a href="video">Login</a ></li>
-            <li><a href="about.html"class="nav-item">Register</a ></li>
+            <li><a href="#home" class="nav-item">Home</a ></li>
+            <li><a href="page1.html" class="nav-item">models</a ></li>
+            <li><a href="videos.html" class="nav-item">Videos</a ></li>
+            <li><a href="educate.html" class="nav-item">Educate</a ></li>
+            <li><a href="rendering.html" class="nav-item">Rendering</a ></li>
+            <li><a href="friends.html" class="nav-item">Friends</a ></li>
+            <li><a href="login.html" class="nav-item">Login</a ></li>
+            <li><a href="register.html" class="nav-item">Register</a ></li>
         </ul>
     </nav>
     <section class="hero-banner" id="home">
@@ -299,48 +299,7 @@ body {
 </section>
 
  <!-- 模型视频展示区域 -->
-   <section class="video-section" id="showcase">
-    <h2>Model Showcase</h2>
-    <div class="video-container">
-        <video
-            class="scroll-auto-play"
-            controls
-            muted
-            playsinline
-            loop
-            preload="metadata"
-            style="width: 100%; height: auto; background: #000;"
-        >
-            <source src="https://rcatia.com/videos/showcase-main.mp4" type="video/mp4">
-            你的浏览器不支持HTML5视频播放，请升级浏览器后重试。
-        </video>
-    </div>
-</section><script>
-<script>
-// 滚动+鼠标悬停双触发视频自动播放
-const videoObserver = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    const video = entry.target;
-    if (entry.isIntersecting) {
-      video.play().catch(err => console.warn("自动播放触发成功", err));
-    } else {
-      video.pause();
-    }
-  });
-}, {
-  threshold: 0.5
-});
-
-document.querySelectorAll('.scroll-auto-play').forEach(video => {
-  videoObserver.observe(video);
-  video.addEventListener('mouseenter', () => {
-    video.play().catch(err => console.warn("鼠标悬停播放触发", err));
-  });
-  video.addEventListener('mouseleave', () => {
-    video.pause();
-  });
-});
-</script>
+ 
 
 <script>
 // 顶部Hero横幅视差滚动效果
@@ -365,4 +324,3 @@ document.addEventListener('DOMContentLoaded', () => {
 </script>
 </body>
 </html>
-
