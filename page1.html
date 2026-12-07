@@ -225,6 +225,219 @@ body {
     font-size: 18px;
   }
 }
+
+ <!-- 模型列表区域 -->
+    <main class="container">
+        <h1 class="page-title">机械3D模型库 第1页</h1>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            width: 100vw;
+            min-height: 100vh;
+            background: #f0f0f0;
+            padding: 60px 80px;
+            font-family: system-ui, sans-serif;
+        }
+
+        /* 核心3列Grid网格布局，自动等宽分配空间 */
+        .model-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            width: 100%;
+        }
+
+        /* 模型卡片极简样式，无多余装饰 */
+        .model-card {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .model-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        /* 卡片图片占位区域，后续直接替换成你的模型缩略图 */
+        .card-thumb {
+            width: 100%;
+            aspect-ratio: 16/10;
+            background: #e8e8e8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 16px;
+        }
+
+        /* 卡片底部信息区，标注模型关键信息 */
+        .card-info {
+            padding: 20px;
+        }
+        .card-name {
+            font-size: 20px;
+            font-weight: 400;
+            color: #222;
+            margin-bottom: 8px;
+        }
+        .card-meta {
+            font-size: 14px;
+            color: #777;
+            display: flex;
+            gap: 16px;
+        }
+
+        /* 极简页脚 */
+        .page-footer {
+            margin-top: 80px;
+            text-align: center;
+            color: #999;
+            font-size: 14px;
+        }
+
+        /* 移动端自动适配成单列布局 */
+        @media (max-width: 768px) {
+            .model-grid {
+                grid-template-columns: 1fr;
+            }
+            body {
+                padding: 40px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        
+        <p class="page-subtitle">所有模型均为CATIA原生带参数格式，可直接编辑复用</p >
+    </header>
+
+    <div class="model-grid">
+        <!-- 第1个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">精密齿轮传动组件</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>2.3MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第2个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">伺服电机安装座</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>1.1MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第3个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">线性导轨滑台</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>3.7MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第4个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">同步带轮传动机构</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>1.8MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第5个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">铝合金型材机架</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>5.2MB</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第6个模型卡片 -->
+        <div class="model-card">
+            <div class="card-thumb">
+                替换为你的模型缩略图
+            </div>
+            <div class="card-info">
+                <div class="card-name">气缸夹紧工装</div>
+                <div class="card-meta">
+                    <span>带参数</span>
+                    <span>V5-6R2021</span>
+                    <span>0.9MB</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="page-footer">
+        <p>了解更多Rcatia模型</p >
+    </footer>
+</body>
+</html
+        
+        <div class="model-grid" id="modelGrid">
+            <!-- JS自动渲染模型/占位卡片 -->
+        </div>
+
+        <!-- 10页分页导航 -->
+        <nav class="pagination" aria-label="分页导航">
+            <ul class="page-list">
+                <li class="page-item disabled"><a href="/" aria-disabled="true">上一页</a ></li>
+                <li class="page-item active"><a href="/">1</a ></li>
+                <li class="page-item"><a href="/page2.html">2</a ></li>
+                <li class="page-item"><a href="/page3.html">3</a ></li>
+                <li class="page-item"><a href="/page4.html">4</a ></li>
+                <li class="page-item"><a href="/page5.html">5</a ></li>
+                <li class="page-item"><a href="/page6.html">6</a ></li>
+                <li class="page-item"><a href="/page7.html">7</a ></li>
+                <li class="page-item"><a href="/page8.html">8</a ></li>
+                <li class="page-item"><a href="/page9.html">9</a ></li>
+                <li class="page-item"><a href="/page10.html">10</a ></li>
+                <li class="page-item"><a href="/page2.html">下一页</a ></li>
+            </ul>
+        </nav>
+    </main>       
     </style>
  </head>
 <body>
