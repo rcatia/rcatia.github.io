@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
@@ -80,11 +78,7 @@ body {
             will-change: transform;
         }
     </style>
-</head>
-    <!-- 站点图标 -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
-    <style>
+<link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
         html,body {
 /* 给所有锚点跳转自动预留顶部空间，点击导航菜单跳转时，内容不会被导航栏挡住 */
     scroll-padding-top: 170px;
@@ -199,51 +193,6 @@ body {
             font-weight: 300;
         }
 
-        /* 模型视频展示区域 */
-        .video-section {
-            background-color: #000 !important;
-        }
-
-        .video-section h2 {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        .video-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%; /* 强制16:9标准视频比例 */
-            border-radius: 16px;
-            overflow: hidden;
-            background-color: #171717;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-        }
-
-        .video-container video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border: none;
-        }
-
-        .video-placeholder {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #6b7280;
-            font-size: 1.2rem;
-            /* 上传视频后可以直接删掉这个div */
-        }
 
         /* 移动端适配 */
         @media (max-width: 768px) {
@@ -269,8 +218,12 @@ body {
     font-size: 18px;
   }
 }
-    </style>
- </head>
+    </style></head>
+    <!-- 站点图标 -->
+    
+    <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
+    
+ 
 <body>
     <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
     <nav class="navbar">
@@ -278,40 +231,119 @@ body {
     <a href="#models" class="logo-link">
             <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
             <img src="./images/icons/rcatia-logo.gif" alt="Rcatia" class="site-logo">
-         </a >
+         </a>
         <ul class="nav-menu">
-            <li><a href="index.html" class="nav-item">Home</a ></li>
-            <li><a href="page1.html" class="nav-item">models</a ></li>
-            <li><a href="videos.html" class="nav-item">Videos</a ></li>
-            <li><a href="educate.html" class="nav-item">Educate</a ></li>
-            <li><a href="rendering.html" class="nav-item">Rendering</a ></li>
-            <li><a href="friends.html" class="nav-item">Friends</a ></li>
-            <li><a href="login.html" class="nav-item">Login</a ></li>
-            <li><a href="register.html" class="nav-item">Register</a ></li>
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="page1.html" class="nav-item">models</a></li>
+            <li><a href="videos.html" class="nav-item">Videos</a></li>
+            <li><a href="educate.html" class="nav-item">Educate</a></li>
+            <li><a href="rendering.html" class="nav-item">Rendering</a></li>
+            <li><a href="friends.html" class="nav-item">Friends</a></li>
+            <li><a href="login.html" class="nav-item">Login</a></li>
+            <li><a href="register.html" class="nav-item">Register</a></li>
         </ul>
     </nav>
-    <section class="hero-banner" id="home">
-  <div class="hero-content">
-    <h1>Rcatia's Mechanical World</h1>
-    <p>100% FDM Tested 3D Printable Models</p >
-    <a href=#models target="_blank" class="btn">View Rcatia models</a >
+    
+<!-- 直接粘在你页面的主内容区域，导航栏下面的位置 -->
+<div style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+  <!-- 顶部筛选区 -->
+  <div style="background:#2a2a2e; padding: 24px; border-radius: 12px; margin-bottom: 30px; border:1px solid #3a3a3f;">
+    <h3 style="margin:0 0 20px 0; color:#fff; font-weight:500;">找个合拍的朋友</h3>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <select id="filterGender" style="padding:10px 14px; background:#1f1f23; color:#fff; border:1px solid #444; border-radius:6px;">
+        <option value="">全部性别</option>
+        <option value="男">男生</option>
+        <option value="女">女生</option>
+      </select>
+      <select id="filterAge" style="padding:10px 14px; background:#1f1f23; color:#fff; border:1px solid #444; border-radius:6px;">
+        <option value="">全部年龄</option>
+        <option value="18-22">18-22岁</option>
+        <option value="23-28">23-28岁</option>
+        <option value="29-35">29-35岁</option>
+      </select>
+      <select id="filterHobby" style="padding:10px 14px; background:#1f1f23; color:#fff; border:1px solid #444; border-radius:6px;">
+        <option value="">全部兴趣</option>
+        <option value="游戏">游戏开黑</option>
+        <option value="电影">观影追剧</option>
+        <option value="运动">健身运动</option>
+        <option value="旅行">旅行探店</option>
+      </select>
+      <button onclick="filterUsers()" style="padding:10px 24px; background:#165DFF; color:#fff; border:none; border-radius:6px; cursor:pointer;">开始筛选</button>
+    </div>
   </div>
-</section>
 
- <!-- 模型视频展示区域 -->
- 
+  <!-- 用户卡片列表区 -->
+  <div id="userCardList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap:20px;">
+    <!-- 卡片会自动在这里生成 -->
+  </div>
+</div>
 
 <script>
-// 顶部Hero横幅视差滚动效果
-document.addEventListener('DOMContentLoaded', () => {
-  const banner = document.querySelector('.hero-banner');
-  if (!banner) return;
-  window.addEventListener('scroll', () => {
-    const scrollY = window.pageYOffset;
-    banner.style.transform = `translateY(${scrollY * 0.3}px)`;
+// 模拟本地交友用户数据，你可以随便加更多人
+const mockUsers = [
+  {id:1, name:"小宇", age:22, gender:"男", hobby:"游戏", intro:"主打一个原神王者全能开黑，周末还能约着打球"},
+  {id:2, name:"阿瑶", age:24, gender:"女", hobby:"电影", intro:"资深影迷，每周必刷2部高分电影，找搭子一起聊剧情"},
+  {id:3, name:"大川", age:27, gender:"男", hobby:"运动", intro:"健身3年，每天泡健身房，想找个搭子互相监督打卡"},
+  {id:4, name:"小夏", age:23, gender:"女", hobby:"旅行", intro:"周末特种兵旅行爱好者，周边城市说走就走"},
+  {id:5, name:"阿凯", age:25, gender:"男", hobby:"游戏", intro:"Steam库存200+，各种联机游戏都能玩"},
+  {id:6, name:"星星", age:21, gender:"女", hobby:"电影", intro:"喜欢看悬疑烧脑片，找同好一起讨论细节"}
+]
+
+// 渲染用户卡片
+function renderUserCards(list) {
+  const container = document.getElementById('userCardList');
+  container.innerHTML = '';
+  list.forEach(user => {
+    const card = document.createElement('div');
+    card.style = "background:#2a2a2e; border-radius:12px; padding:24px; border:1px solid #3a3a3f; transition: transform 0.2s;";
+    card.innerHTML = `
+      <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+        <div style="width:60px; height:60px; border-radius:50%; background:#165DFF; display:flex; align-items:center; justify-content:center; color:#fff; font-size:24px; font-weight:bold;">${user.name.charAt(0)}</div>
+        <div>
+          <div style="color:#fff; font-size:18px; font-weight:500;">${user.name}</div>
+          <div style="color:#aaa; font-size:14px;">${user.age}岁 · ${user.gender}</div>
+        </div>
+      </div>
+      <div style="display:inline-block; background:#1f1f23; color:#4080ff; padding:4px 10px; border-radius:4px; font-size:13px; margin-bottom:12px;">#${user.hobby}</div>
+      <p style="color:#ccc; font-size:14px; line-height:1.6; margin:0 0 16px 0;">${user.intro}</p >
+      <button onclick="addFriend('${user.name}')" style="width:100%; padding:10px; background:#165DFF; color:#fff; border:none; border-radius:6px; cursor:pointer;">打个招呼</button>
+    `;
+    // 鼠标悬浮卡片上浮效果
+    card.onmouseenter = () => card.style.transform = 'translateY(-4px)';
+    card.onmouseleave = () => card.style.transform = 'translateY(0)';
+    container.appendChild(card);
   })
-})
-</script>
+}
+
+// 筛选用户
+function filterUsers() {
+  const g = document.getElementById('filterGender').value;
+  const a = document.getElementById('filterAge').value;
+  const h = document.getElementById('filterHobby').value;
+  let res = mockUsers;
+  if(g) res = res.filter(u => u.gender === g);
+  if(h) res = res.filter(u => u.hobby === h);
+  if(a) {
+    const [min, max] = a.split('-').map(Number);
+    res = res.filter(u => u.age >= min && u.age <= max);
+  }
+  renderUserCards(res);
+}
+
+// 打招呼加好友
+function addFriend(name) {
+  // 先判断用户有没有登录
+  const nowUser = localStorage.getItem('nowUser');
+  if(!nowUser) return alert('请先登录之后再添加好友哦！');
+  alert(`已向 ${name} 发送好友申请，等对方通过就可以聊天啦~`);
+}
+
+// 页面加载完自动渲染所有用户卡片
+window.onload = () => renderUserCards(mockUsers);
+</script
+ 
+
+
     <script>
 document.addEventListener('DOMContentLoaded', () => {
     const banner = document.querySelector('.hero-banner');
@@ -322,5 +354,6 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 </script>
-</body>
-</html>
+
+
+</body></html>
