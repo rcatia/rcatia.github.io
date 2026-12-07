@@ -3,8 +3,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
 <style>
+  
+ 
+    <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rcatia机械模型库 - 第1页</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<!-- 当前页码写在这里，第2页改成2，以此类推到10 -->
+<body data-page="1">
+    <!-- 顶部导航 无Logo纯文字 -->
+    <nav class="navbar">
+        <div class="nav-container">
+             <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
+    <a href="#models" class="logo-link">
+            <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
+            <img src="./images/icons/logo_rcatia_white.webp" alt="Rcatia Logo" class="site-logo">
+         </a >
+            <ul class="nav-menu">
+                <li><a href="/" class="active">Home</a ></li>
+                <li><a href="/models.html">Models</a ></li>
+                <li><a href="/video.html">Videos</a ></li>
+                <li><a href="/about.html">about</a ></li>
+            </ul>
+            <!-- 搜索框 -->
+            <div class="search-box">
+                <input type="text" id="modelSearch" placeholder="搜索模型名称/型号" class="search-input">
+                <button class="search-btn">🔍</button>
+            </div>
+        </div>
+    </nav>
 
-   * {
+    <!-- 模型列表区域 -->
+    <main class="container">
+        <h1 class="page-title">机械3D模型库 第1页</h1>
+    <style>
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
@@ -104,7 +141,10 @@
     </style>
 </head>
 <body>
-
+    <header class="page-header">
+        
+        
+    </header>
 
     <div class="model-grid">
         <!-- 第1个模型卡片 -->
@@ -197,141 +237,22 @@
             </div>
         </div>
     </div>
-
+    
+     
     <footer class="page-footer">
         
     </footer>
-
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>分页组件 - Rcatia机械模型库</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            min-height: 100vh;
-            background: #1a1a2e;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            padding: 40px 20px;
-            font-family: "Microsoft YaHei", sans-serif;
-        }
-
-        /* 分页核心容器 完全居中横向排列 */
-        .pagination {
-            display: flex !important;
-            justify-content: center !important;
-            align-items: center !important;
-            gap: 10px !important;
-            width: 100% !important;
-            margin-bottom: 30px !important;
-        }
-
-        /* 彻底清除ul所有浏览器默认样式 从根源消灭圆点 */
-        .page-list {
-            display: flex !important;
-            flex-direction: row !important;
-            gap: 10px !important;
-            list-style: none !important;
-            padding: 0 !important;
-            padding-inline-start: 0 !important;
-            margin: 0 !important;
-        }
-
-        /* 分页按钮样式 适配站点机械风 */
-        .page-item a {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 44px;
-            height: 44px;
-            padding: 0 12px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(138, 43, 226, 0.3);
-            border-radius: 6px;
-            color: #e2e8f0;
-            text-decoration: none;
-            font-size: 16px;
-            transition: all 0.25s ease;
-        }
-
-        /* 激活页高亮样式 */
-        .page-item.active a {
-            background: #8a2be2;
-            border-color: #8a2be2;
-            color: #fff;
-            box-shadow: 0 0 12px rgba(138, 43, 226, 0.4);
-        }
-
-        /* 禁用页样式 */
-        .page-item.disabled a {
-            opacity: 0.3;
-            cursor: not-allowed;
-        }
-
-        /* 底部版权栏 */
-        .page-footer {
-            text-align: center;
-            color: rgba(255,255,255,0.7);
-            font-size: 15px;
-        }
-        .page-footer a {
-            color: #8a2be2;
-            text-decoration: none;
-            margin-left: 8px;
-        }
-    </style>
-</head>
-<body>
-    <!-- 分页组件 完全横向排列 -->
-    <nav class="pagination" aria-label="分页导航">
-        <ul class="page-list">
-            <li class="page-item disabled"><a href=" " aria-disabled="true">上一页</a ></li>
-            <li class="page-item active"><a href="#">1</a ></li>
-            <li class="page-item"><a href="#">2</a ></li>
-            <li class="page-item"><a href="#">3</a ></li>
-            <li class="page-item"><a href="#">4</a ></li>
-            <li class="page-item"><a href="#">5</a ></li>
-            <li class="page-item"><a href="#">6</a ></li>
-            <li class="page-item"><a href="#">7</a ></li>
-            <li class="page-item"><a href="#">8</a ></li>
-            <li class="page-item"><a href="#">9</a ></li>
-            <li class="page-item"><a href="#">10</a ></li>
-            <li class="page-item"><a href="#">下一页</a ></li>
-        </ul>
-    </nav>
-
-    <!-- 底部版权信息 -->
-    <div class="page-footer">
-        <p>© 2026 Rcatia机械模型库 版权所有 <a href="#">返回首页</a ></p >
-    </div>
-
-    <script>
-        // 分页基础交互逻辑
-        const pageLinks = document.querySelectorAll('.page-item a');
-        pageLinks.forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                // 移除所有激活状态
-                document.querySelectorAll('.page-item').forEach(item => {
-                    item.classList.remove('active');
-                });
-                // 给当前点击项加上激活状态
-                link.parentElement.classList.add('active');
-            });
-        });
-    </script>
-</body>
-</html>
     
-    </style>
+        <!-- 10页分页导航 -->
+   
+     <!-- 页脚兜底返回首页 -->
+    <footer class="footer">
+        
+    </footer>
+
+    <script src="/js/search.js"></script>
+
+
 <link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
         html,body {
 /* 给所有锚点跳转自动预留顶部空间，点击导航菜单跳转时，内容不会被导航栏挡住 */
@@ -360,6 +281,7 @@
              top: 0;
              left: 0;
              width: 100%;
+             height:70px !important;
              z-index: 9999;
              background-color: transparen !inportant;
              display: flex;
@@ -447,7 +369,6 @@
             font-weight: 300;
         }
 
-
         /* 移动端适配 */
         @media (max-width: 768px) {
   .navbar {
@@ -472,14 +393,139 @@
     font-size: 18px;
   }
 }
-    </style></head>
-    <!-- 站点图标 -->
-    
+    </style>
+   
     <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
     
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分页组件 - Rcatia机械模型库</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: #1a1a2e;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 40px 20px;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+
+        /* 分页核心容器 完全居中横向排列 */
+        .pagination {
+            display: flex !important;
+            justify-content: center !important;
+            align-items: center !important;
+            gap: 10px !important;
+            width: 100% !important;
+            margin-bottom: 30px !important;
+        }
+
+        /* 彻底清除ul所有浏览器默认样式 从根源消灭圆点 */
+        .page-list {
+            display: flex !important;
+            flex-direction: row !important;
+            gap: 10px !important;
+            list-style: none !important;
+            padding: 0 !important;
+            padding-inline-start: 0 !important;
+            margin: 0 !important;
+        }
+
+        /* 分页按钮样式 适配站点机械风 */
+        .page-item a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 44px;
+            height: 44px;
+            padding: 0 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            border-radius: 6px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 16px;
+            transition: all 0.25s ease;
+        }
+
+        /* 激活页高亮样式 */
+        .page-item.active a {
+            background: #8a2be2;
+            border-color: #8a2be2;
+            color: #fff;
+            box-shadow: 0 0 12px rgba(138, 43, 226, 0.4);
+        }
+
+        /* 禁用页样式 */
+        .page-item.disabled a {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* 底部版权栏 */
+        .page-footer {
+            text-align: center;
+            color: rgba(255,255,255,0.7);
+            font-size: 15px;
+        }
+        .page-footer a {
+            color: #8a2be2;
+            text-decoration: none;
+            margin-left: 8px;
+        }
+    </style>
+
+
+    <!-- 分页组件 完全横向排列 -->
+    <nav class="pagination" aria-label="分页导航">
+        <ul class="page-list">
+            <li class="page-item disabled"><a href=" " aria-disabled="true">上一页</a></li>
+            <li class="page-item active"><a href="#">1</a></li>
+            <li class="page-item"><a href="#">2</a></li>
+            <li class="page-item"><a href="#">3</a></li>
+            <li class="page-item"><a href="#">4</a></li>
+            <li class="page-item"><a href="#">5</a></li>
+            <li class="page-item"><a href="#">6</a></li>
+            <li class="page-item"><a href="#">7</a></li>
+            <li class="page-item"><a href="#">8</a></li>
+            <li class="page-item"><a href="#">9</a></li>
+            <li class="page-item"><a href="#">10</a></li>
+            <li class="page-item"><a href="#">下一页</a></li>
+        </ul>
+    </nav>
+
+    <!-- 底部版权信息 -->
+    <div class="page-footer">
+        <p>© 2026 Rcatia机械模型库 版权所有 <a href="#">返回首页</a></p>
+    </div>
+
+    <script>
+        // 分页基础交互逻辑
+        const pageLinks = document.querySelectorAll('.page-item a');
+        pageLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                // 移除所有激活状态
+                document.querySelectorAll('.page-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                // 给当前点击项加上激活状态
+                link.parentElement.classList.add('active');
+            });
+        });
+    </script>
+
+
  
-<body>
-    <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
+    
     <nav class="navbar">
     <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
     <a href="#models" class="logo-link">
@@ -496,9 +542,10 @@
             <li><a href="login.html" class="nav-item">Login</a></li>
             <li><a href="register.html" class="nav-item">Register</a></li>
         </ul>
-    </nav>
-
+    </nav>   
 <script>
+
+    
 // 顶部Hero横幅视差滚动效果
 document.addEventListener('DOMContentLoaded', () => {
   const banner = document.querySelector('.hero-banner');
@@ -519,6 +566,8 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 </script>
+
+
 
 
 </body></html>
