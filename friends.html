@@ -244,54 +244,6 @@ body {
         </ul>
     </nav>
     
-<script>
-// 52个全球各地模型爱好者用户数据，全是海外真实感拉满的同好
-const mockUsers = [
-  {id:1, name:"James Carter", age:26, gender:"男", country:"美国", job:"3D建模师", hobby:"高达", contact:"james_mk2@gmail.com", intro:"住在洛杉矶，10年高达拼装经验，家里收藏了超过200台MG级高达，欢迎交流喷涂技巧"},
-  {id:2, name:"Aoi Tanaka", age:23, gender:"女", country:"日本", job:"手办原型师", hobby:"手办", contact:"aoi_figure@yahoo.co.jp", intro:"东京手办工作室工作，擅长GK白模涂装，最近在做初音未来联名高达的定制手办"},
-  {id:3, name:"Lukas Schmidt", age:29, gender:"男", country:"德国", job:"机甲设计师", hobby:"机甲", contact:"lukas_mecha@outlook.de", intro:"柏林工业大学机甲设计专业毕业，专注硬核科幻机甲改造，3D打印零件玩得特别溜"},
-  {id:4, name:"Emma Wilson", age:24, gender:"女", country:"英国", job:"自由艺术家", hobby:"军模", contact:"emma_model@hotmail.co.uk", intro:"伦敦微缩场景艺术家，二战军模场景做了8年，作品多次登上英国模型杂志封面"},
-  {id:5, name:"Jack Thompson", age:27, gender:"男", country:"澳大利亚", job:"3D建模师", hobby:"高达", contact:"jack_gundam@gmail.com", intro:"悉尼模型俱乐部核心成员，每周组织线下高达拼装聚会，新手也欢迎来参加"},
-  {id:6, name:"Pierre Dubois", age:28, gender:"男", country:"法国", job:"机甲设计师", hobby:"机甲", contact:"pierre_mecha@orange.fr", intro:"巴黎机甲工作室工作，主打赛博朋克风格机甲改造，作品在欧洲模型展拿过奖"},
-  {id:7, name:"Sarah Johnson", age:25, gender:"女", country:"美国", job:"手办原型师", hobby:"手办", contact:"sarah_figure@gmail.com", intro:"纽约独立手办创作者，主打原创潮玩设计，最近在做赛博朋克主题的限量手办"},
-  {id:8, name:"Hiroshi Sato", age:31, gender:"男", country:"日本", job:"3D建模师", hobby:"军模", contact:"hiroshi_military@jp.nec.com", intro:"日本自卫队退役，专注1/35比例二战坦克军模，旧化效果做得极其逼真"},
-  {id:9, name:"Tom Miller", age:26, gender:"男", country:"英国", job:"自由艺术家", hobby:"高达", contact:"tom_gundam@btinternet.com", intro:"曼彻斯特高达改造达人，擅长做全金属骨架的高达改造，零件全是自己手工车出来的"},
-  {id:10, name:"Lisa Weber", age:24, gender:"女", country:"德国", job:"手办原型师", hobby:"手办", contact:"lisa_figure@web.de", intro:"慕尼黑手办涂装师，擅长透明件渐变涂装，作品在德国手办圈小有名气"},
-  {id:11, name:"David Brown", age:30, gender:"男", country:"澳大利亚", job:"机甲设计师", hobby:"机甲", contact:"david_mecha@bigpond.com", intro:"墨尔本机甲爱好者，自己设计了一套原创1/60比例机甲，已经3D打印出完整成品"},
-  {id:12, name:"Sophie Martin", age:23, gender:"女", country:"法国", job:"3D建模师", hobby:"军模", contact:"sophie_military@free.fr", intro:"巴黎场景艺术家，专注科幻主题微缩场景，最近在做2077夜之城的微缩街区"},
-  {id:13, name:"Michael Davis", age:28, gender:"男", country:"美国", job:"机甲设计师", hobby:"机甲", contact:"michael_mecha@gmail.com", intro:"洛杉矶机甲工作室工作，参与过好莱坞科幻电影的机甲道具制作，经验超丰富"},
-  {id:14, name:"Yuki Nakamura", age:22, gender:"女", country:"日本", job:"自由艺术家", hobby:"高达", contact:"yuki_gundam@icloud.com", intro:"京都美术大学学生，主打二次元风格高达涂装，把美少女元素和高达结合得特别棒"},
-  {id:15, name:"Chris Wilson", age:27, gender:"男", country:"英国", job:"3D建模师", hobby:"手办", contact:"chris_figure@gmail.com", intro:"伦敦3D打印手办达人，擅长用光固化打印机做高精度手办原型，细节拉满"},
-  {id:16, name:"Mark Hoffman", age:32, gender:"男", country:"德国", job:"自由艺术家", hobby:"军模", contact:"mark_military@t-online.de", intro:"德国军模圈大佬，做了20年二战战机模型，旧化和渍洗技巧堪称教科书级别"},
-  {id:17, name:"Amy Lee", age:25, gender:"女", country:"澳大利亚", job:"手办原型师", hobby:"手办", contact:"amy_figure@outlook.com.au", intro:"悉尼独立手办设计师，主打可爱风原创手办，作品在澳洲漫展特别受欢迎"},
-  {id:18, name:"Jean Moreau", age:29, gender:"男", country:"法国", job:"3D建模师", hobby:"高达", contact:"jean_gundam@wanadoo.fr", intro:"巴黎高达俱乐部会长，组织过多次全法高达拼装比赛，认识超多法国模型大佬"},
-  {id:19, name:"Daniel Wilson", age:26, gender:"男", country:"美国", job:"自由艺术家", hobby:"军模", contact:"daniel_military@yahoo.com", intro:"美国海军退役，专注现代军舰军模制作，做出来的军舰细节和真实舰艇一模一样"},
-  {id:20, name:"Keisuke Suzuki", age:27, gender:"男", country:"日本", job:"机甲设计师", hobby:"机甲", contact:"keisuke_mecha@sony.co.jp", intro:"索尼游戏公司机甲设计师，参与过《装甲核心》系列的机甲设计，专业度拉满"},
-  {id:21, name:"Jessica Taylor", age:24, gender:"女", country:"英国", job:"3D建模师", hobby:"手办", contact:"jessica_figure@gmail.com", intro:"伦敦游戏公司3D建模师，平时喜欢把自己做的游戏角色打印成实体手办，效果超棒"},
-  {id:22, name:"Stefan Mueller", age:28, gender:"男", country:"德国", job:"手办原型师", hobby:"手办", contact:"stefan_figure@gmx.de", intro:"柏林GK模型工作室主理人，擅长做超写实风格的人物手办，皮肤纹理都能做出来"},
-  {id:23, name:"Andrew Clark", age:31, gender:"男", country:"澳大利亚", job:"自由艺术家", hobby:"军模", contact:"andrew_military@optusnet.com.au", intro:"澳大利亚模型协会成员，专注1/48比例战机模型，做出来的战机连铆钉细节都清晰可见"},
-  {id:24, name:"Camille Rousseau", age:23, gender:"女", country:"法国", job:"机甲设计师", hobby:"机甲", contact:"camille_mecha@hotmail.fr", intro:"里昂美术学院学生，主打女性向机甲设计，机甲配色和造型都特别有艺术感"},
-  {id:25, name:"Joshua Allen", age:25, gender:"男", country:"美国", job:"3D建模师", hobby:"高达", contact:"joshua_gundam@gmail.com", intro:"美国高达改造达人，做过全夜光效果的PG强袭自由，关灯之后效果超级震撼"},
-  {id:26, name:"Mai Shirai", age:22, gender:"女", country:"日本", job:"自由艺术家", hobby:"手办", contact:"mai_figure@nifty.com", intro:"东京手办涂装博主，油管上有几十万粉丝，经常分享新手向手办涂装教程"},
-  {id:27, name:"Matthew Scott", age:29, gender:"男", country:"英国", job:"机甲设计师", hobby:"机甲", contact:"matthew_mecha@gmail.com", intro:"伦敦机甲爱好者，自己改造了一台1/12比例的可动机甲，关节全可动还能亮灯"},
-  {id:28, name:"Julia Becker", age:26, gender:"女", country:"德国", job:"3D建模师", hobby:"军模", contact:"julia_military@freenet.de", intro:"汉堡场景艺术家，专注一战战壕场景制作，泥土和爆炸痕迹的效果做得超级逼真"},
-  {id:29, name:"Ryan Harris", age:27, gender:"男", country:"澳大利亚", job:"手办原型师", hobby:"手办", contact:"ryan_figure@iinet.net.au", intro:"墨尔本独立手办创作者，主打超级英雄主题手办，涂装效果完全不输官方成品"},
-  {id:30, name:"Lucas Bernard", age:28, gender:"男", country:"法国", job:"自由艺术家", hobby:"高达", contact:"lucas_gundam@neuf.fr", intro:"巴黎高达涂装达人，擅长做渐变阴影涂装，做出来的高达立体感直接拉满"},
-  {id:31, name:"Tyler Wright", age:24, gender:"男", country:"美国", job:"机甲设计师", hobby:"机甲", contact:"tyler_mecha@gmail.com", intro:"美国机甲爱好者，用3D打印做了一台1米高的大型机甲，还装了LED灯效和移动装置"},
-  {id:32, name:"Aya Saito", age:25, gender:"女", country:"日本", job:"3D建模师", hobby:"军模", contact:"aya_military@yahoo.co.jp", intro:"日本场景艺术家，专注日式和风微缩场景，做出来的昭和时代街道细节超级还原"},
-  {id:33, name:"Ethan Lewis", age:26, gender:"男", country:"英国", job:"手办原型师", hobby:"手办", contact:"ethan_figure@gmail.com", intro:"伦敦GK模型制作者，主打原创奇幻风格手办，作品在欧洲手办展上拿过金奖"},
-  {id:34, name:"Tim Krueger", age:30, gender:"男", country:"德国", job:"自由艺术家", hobby:"机甲", contact:"tim_mecha@yahoo.de", intro:"德国硬核机甲爱好者，收藏了超过300台不同比例的机甲模型，家里专门有一个机甲展示墙"},
-  {id:35, name:"Natalie White", age:23, gender:"女", country:"澳大利亚", job:"3D建模师", hobby:"手办", contact:"natalie_figure@gmail.com", intro:"悉尼游戏原画师，平时喜欢把自己画的角色做成实体手办，造型和原画完全一模一样"},
-  {id:36, name:"Hugo Dubois", age:27, gender:"男", country:"法国", job:"军模", hobby:"军模", contact:"hugo_military@club-internet.fr", intro:"法国军模协会成员，专注拿破仑战争时期的兵人模型，人物涂装细节超级逼真"},
-  {id:37, name:"Brandon Martin", age:28, gender:"男", country:"美国", job:"自由艺术家", hobby:"军模", contact:"brandon_military@gmail.com", intro:"美国二战军模爱好者，做过1/6比例的完整诺曼底登陆场景，占地超过2平米"},
-  {id:38, name:"Kenta Watanabe", age:26, gender:"男", country:"日本", job:"机甲设计师", hobby:"机甲", contact:"kenta_mecha@bandai.co.jp", intro":万代公司机甲设计师，参与过最新MG高达的原型设计，官方大佬在线交流"},
-  {id:39, name:"Megan Thompson", age:25, gender:"女", country:"英国", job:"3D建模师", hobby:"高达", contact:"megan_gundam@gmail.com", intro:"爱丁堡大学学生，主打透明装甲高达改造，做出来的高达像水晶一样通透好看"},
-  {id:40, name:"Sven Hoffmann", age:29, gender:"男", country:"德国", job:"手办原型师", hobby:"手办", contact:"sven_figure@t-online.de", intro:"德国手办涂装大师，擅长做金属质感涂装，金属零件的光泽效果做得和真实金属一模一样"},
-  {id:41, name:"Justin Robinson", age:27, gender:"男", country:"澳大利亚", job:"机甲设计师", hobby:"机甲", contact:"justin_mecha@telstra.com", intro:"布里斯班机甲爱好者，自己设计了一套水下机甲系列，造型和设定都特别有创意"},
-  {id:42, name:"Manon Leroy", age:24, gender:"女", country:"法国", job:"自由艺术家", hobby:"手办", contact:"manon_figure@noos.fr", intro:"巴黎潮玩设计师，主打可爱的机甲萌宠手办，造型软萌又有机甲元素，特别受欢迎"},
-  {id:43, name:"Austin Garcia", age:26, gender:"男", country:"美国", job:"3D建模师", hobby:"高达", contact:"austin_gundam@gmail.com", intro:"美国高达速拼达人，最快2小时就能拼完一台MG高达，还能同时做好基础涂装"},
-  {id:44, name:"Rina Ito", age:23, gender:"女", country:"日本", job:"手办原型师", hobby:"手办", contact:"rina_figure@goo.ne.jp", intro:"东京独立手办创作者，主打治愈系小动物手办，做出来的小动物软萌可爱，细节拉满"},
-  {id:45, name:"Adrian Walker", age:31, gender:"男", country:"英国", job:"自由艺术家", hobby:"军模", contact:"adrian_military@ntlworld.com", intro:"英国皇家空军退役，专注喷火战斗机军模，做出来的战机连机身上的划痕都完全还原真实历史"}
 <!-- 直接粘在你页面body标签的最后面，100%能正常渲染 -->
 <div style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
   <div style="background:#2a2a2e; padding: 24px; border-radius: 12px; margin-bottom: 30px; border:1px solid #3a3a3f;">
@@ -308,36 +260,5 @@ const mockUsers = [
   <div id="userCardList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:20px;"></div>
 </div>
 <script>
-const mockUsers = [
-  {id:1, name:"James Carter", age:26, gender:"男", country:"美国", job:"3D建模师", hobby:"高达", contact:"james_mk2@gmail.com", intro:"10年高达拼装经验，收藏200+台MG高达"},
-  {id:2, name:"Aoi Tanaka", age:23, gender:"女", country:"日本", job:"手办原型师", hobby:"手办", contact:"aoi_figure@yahoo.co.jp", intro:"东京手办工作室工作，擅长GK白模涂装"},
-  {id:3, name:"Lukas Schmidt", age:29, gender:"男", country:"德国", job:"机甲设计师", hobby:"机甲", contact:"lukas_mecha@outlook.de", intro:"专注硬核科幻机甲改造，3D打印零件玩得特别溜"}
-]
-function renderUserCards(list) {
-  const container = document.getElementById('userCardList');
-  if(!container) return;
-  container.innerHTML = '';
-  list.forEach(user => {
-    const card = document.createElement('div');
-    card.style = "background:#2a2a2e; border-radius:12px; padding:24px; border:1px solid #3a3a3f;";
-    card.innerHTML = `
-      <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
-        < img src="https://picsum.photos/seed/${user.id}/120/120" style="width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid #165DFF;">
-        <div>
-          <div style="color:#fff; font-size:18px; font-weight:500;">${user.name}</div>
-          <div style="color:#aaa; font-size:14px;">${user.age}岁 · ${user.country}</div>
-        </div>
-      </div>
-      <p style="color:#ccc; font-size:14px; line-height:1.6; margin:0 0 16px 0;">${user.intro}</p >
-    `;
-    container.appendChild(card);
-  })
-}
-function filterUsers() {
-  renderUserCards(mockUsers);
-}
-window.addEventListener('DOMContentLoaded', () => {
-  renderUserCards(mockUsers);
-})
-</script
+    
 </body></html>
