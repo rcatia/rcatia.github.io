@@ -244,21 +244,101 @@ body {
         </ul>
     </nav>
     
-<!-- 直接粘在你页面body标签的最后面，100%能正常渲染 -->
+<!-- 直接替换之前的交友页面代码，全量一步到位 -->
 <div style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+  <!-- 顶部筛选区 新增职业、模型爱好筛选 -->
   <div style="background:#2a2a2e; padding: 24px; border-radius: 12px; margin-bottom: 30px; border:1px solid #3a3a3f;">
-    <h3 style="margin:0 0 20px 0; color:#fff; font-weight:500;">全球模型同好社区</h3>
+    <h3 style="margin:0 0 20px 0; color:#fff; font-weight:500;">找个合拍的同好</h3>
     <div style="display:flex; gap:12px; flex-wrap:wrap;">
-      <select id="filterCountry" style="padding:10px 14px; background:#1f1f23; color:#fff; border:1px solid #444; border-radius:6px;">
-        <option value="">全部国家</option>
-        <option value="美国">美国</option>
-        <option value="日本">日本</option>
+      <select id="filterGender" style="padding:10px 14px; background:#1f1f23; color:#fff; border:1px solid #444; border-radius:6px;">
+        <option value="">全部性别</option>
+        <option value="男">男生</option>
+        <option value="女">女生</option>
+      </select>
+      <select id="filterJob" style="padding:10px 14px; background:#1f1f23; color:#fff; border:1px solid #444; border-radius:6px;">
+        <option value="">全部职业</option>
+        <option value="3D建模师">3D建模师</option>
+        <option value="设计师">设计师</option>
+        <option value="程序员">程序员</option>
+        <option value="自由职业">自由职业</option>
+      </select>
+      <select id="filterHobby" style="padding:10px 14px; background:#1f1f23; color:#fff; border:1px solid #444; border-radius:6px;">
+        <option value="">全部模型爱好</option>
+        <option value="手办">手办收藏</option>
+        <option value="高达">高达拼装</option>
+        <option value="机甲">机甲模型</option>
+        <option value="场景">场景制作</option>
       </select>
       <button onclick="filterUsers()" style="padding:10px 24px; background:#165DFF; color:#fff; border:none; border-radius:6px; cursor:pointer;">开始筛选</button>
     </div>
   </div>
-  <div id="userCardList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:20px;"></div>
+
+  <!-- 用户卡片列表区 -->
+  <div id="userCardList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:20px;">
+  </div>
 </div>
+
 <script>
+// 全字段模拟用户数据，头像、职业、电话、模型爱好全配齐
+const mockUsers = [
+  {id:1, name:"小宇", age:22, gender:"男", job:"3D建模师", hobby:"高达", phone:"138&zwnj;****&zwnj;1234", intro:"常年泡在建模软件里，周末必拼一台高达，找同好一起交流喷涂技巧"},
+  {id:2, name:"阿瑶", age:24, gender:"女", job:"设计师", hobby:"手办", phone:"135&zwnj;****&zwnj;5678", intro:"手办柜已经塞不下了，主打一个限量款全收集，蹲上新款可以互相喊我"},
+  {id:3, name:"大川", age:27, gender:"男", job:"程序员", hobby:"机甲", phone:"139&zwnj;****&zwnj;9012", intro:"硬核机甲模型爱好者，家里堆了一柜子PG级机甲，欢迎来交流改造思路"},
+  {id:4, name:"小夏", age:23, gender:"女", job:"自由职业", hobby:"场景", phone:"137&zwnj;****&zwnj;3456", intro:"专注微缩场景制作，最近在做赛博朋克主题的小场景，找搭子一起玩"},
+  {id:5, name:"阿凯", age:25, gender:"男", job:"3D建模师", hobby:"机甲", phone:"136&zwnj;****&zwnj;7890", intro:"次世代建模从业者，平时喜欢把自己做的角色打印成实体模型，互相晒作品"},
+  {id:6, name:"星星", age:21, gender:"女", job:"设计师", hobby:"手办", phone:"133&zwnj;****&zwnj;2345", intro:"二次元手办深度爱好者，新番一出必蹲手办预定，拼单凑邮费也可以找我"}
+]
+
+// 渲染全信息用户卡片
+function renderUserCards(list) {
+  const container = document.getElementById('userCardList');
+  container.innerHTML = '';
+  list.forEach(user => {
+    const card = document.createElement('div');
+    card.style = "background:#2a2a2e; border-radius:12px; padding:24px; border:1px solid #3a3a3f; transition: transform 0.2s;";
+    // 用在线随机头像接口，自动生成不同的真人头像，不用你自己找图
+    card.innerHTML = `
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+        < img src="https://picsum.photos/seed/${user.id}/120/120" style="width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid #165DFF;">
+        <div>
+          <div style="color:#fff; font-size:18px; font-weight:500;">${user.name}</div>
+          <div style="color:#aaa; font-size:14px;">${user.age}岁 · ${user.gender}</div>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+        <div style="background:#1f1f23; color:#4080ff; padding:4px 10px; border-radius:4px; font-size:13px;">💼 ${user.job}</div>
+        <div style="background:#1f1f23; color:#4080ff; padding:4px 10px; border-radius:4px; font-size:13px;">🤖 ${user.hobby}</div>
+      </div>
+      <p style="color:#ccc; font-size:14px; line-height:1.6; margin:0 0 12px 0;">${user.intro}</p >
+      <div style="color:#aaa; font-size:13px; margin-bottom:16px;">📱 联系方式：${user.phone}</div>
+      <button onclick="addFriend('${user.name}')" style="width:100%; padding:10px; background:#165DFF; color:#fff; border:none; border-radius:6px; cursor:pointer;">打个招呼</button>
+    `;
+    card.onmouseenter = () => card.style.transform = 'translateY(-4px)';
+    card.onmouseleave = () => card.style.transform = 'translateY(0)';
+    container.appendChild(card);
+  })
+}
+
+// 升级多维度筛选，支持按职业、模型爱好过滤
+function filterUsers() {
+  const g = document.getElementById('filterGender').value;
+  const j = document.getElementById('filterJob').value;
+  const h = document.getElementById('filterHobby').value;
+  let res = mockUsers;
+  if(g) res = res.filter(u => u.gender === g);
+  if(j) res = res.filter(u => u.job === j);
+  if(h) res = res.filter(u => u.hobby === h);
+  renderUserCards(res);
+}
+
+// 打招呼加好友逻辑
+function addFriend(name) {
+  const nowUser = localStorage.getItem('nowUser');
+  if(!nowUser) return alert('请先登录之后再添加好友哦！');
+  alert(`已向 ${name} 发送好友申请，对方看到就会联系你啦~`);
+}
+
+window.onload = () => renderUserCards(mockUsers);
+</script>
     
 </body></html>
