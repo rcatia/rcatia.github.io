@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
@@ -80,11 +78,7 @@ body {
             will-change: transform;
         }
     </style>
-</head>
-    <!-- 站点图标 -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
-    <style>
+<link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
         html,body {
 /* 给所有锚点跳转自动预留顶部空间，点击导航菜单跳转时，内容不会被导航栏挡住 */
     scroll-padding-top: 170px;
@@ -269,8 +263,12 @@ body {
     font-size: 18px;
   }
 }
-    </style>
- </head>
+    </style></head>
+    <!-- 站点图标 -->
+    
+    <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
+    
+ 
 <body>
     <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
     <nav class="navbar">
@@ -278,27 +276,20 @@ body {
     <a href="#models" class="logo-link">
             <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
             <img src="./images/icons/rcatia-logo.gif" alt="Rcatia" class="site-logo">
-         </a >
+         </a>
         <ul class="nav-menu">
-            <li><a href="index.html" class="nav-item">Home</a ></li>
-            <li><a href="page1.html" class="nav-item">models</a ></li>
-            <li><a href="videos.html" class="nav-item">Videos</a ></li>
-            <li><a href="educate.html" class="nav-item">Educate</a ></li>
-            <li><a href="rendering.html" class="nav-item">Rendering</a ></li>
-            <li><a href="friends.html" class="nav-item">Friends</a ></li>
-            <li><a href="login.html" class="nav-item">Login</a ></li>
-            <li><a href="register.html" class="nav-item">Register</a ></li>
+            <li><a href="index.html" class="nav-item">Home</a></li>
+            <li><a href="page1.html" class="nav-item">models</a></li>
+            <li><a href="videos.html" class="nav-item">Videos</a></li>
+            <li><a href="educate.html" class="nav-item">Educate</a></li>
+            <li><a href="rendering.html" class="nav-item">Rendering</a></li>
+            <li><a href="friends.html" class="nav-item">Friends</a></li>
+            <li><a href="login.html" class="nav-item">Login</a></li>
+            <li><a href="register.html" class="nav-item">Register</a></li>
         </ul>
     </nav>
-    <section class="hero-banner" id="home">
-  <div class="hero-content">
-    <h1>Rcatia's Mechanical World</h1>
-    <p>100% FDM Tested 3D Printable Models</p >
-    <a href=#models target="_blank" class="btn">View Rcatia models</a >
-  </div>
-</section>
+    
 
- <!-- 模型视频展示区域 -->
  
 
 <script>
@@ -322,5 +313,25 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 </script>
-</body>
-</html>
+
+<!-- 登录弹窗 -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('loginModal')">&times;</span>
+    <h2>用户登录</h2>
+    <form id="loginForm">
+      <div class="form-item">
+        <label>用户名</label>
+        <input type="text" id="loginUsername" placeholder="请输入用户名" required>
+      </div>
+      <div class="form-item">
+        <label>密码</label>
+        <input type="password" id="loginPwd" placeholder="请输入密码" required>
+      </div>
+      <button type="submit" class="submit-btn">登录</button>
+      <p class="switch-tip">还没有账号？<span onclick="switchModal('registerModal')">立即注册</span></p >
+    </form>
+  </div>
+</div>
+    
+</body></html>
