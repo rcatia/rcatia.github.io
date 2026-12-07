@@ -4,12 +4,41 @@
     <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
 <style>
 
-<!DOCTYPE html>
+    <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CATIA模型库</title>
+    <title>Rcatia机械模型库 - 第1页</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<!-- 当前页码写在这里，第2页改成2，以此类推到10 -->
+<body data-page="1">
+    <!-- 顶部导航 无Logo纯文字 -->
+    <nav class="navbar">
+        <div class="nav-container">
+             <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
+    <a href="#models" class="logo-link">
+            <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
+            <img src="./images/icons/logo_rcatia_white.webp" alt="Rcatia Logo" class="site-logo">
+         </a >
+            <ul class="nav-menu">
+                <li><a href="/" class="active">Home</a ></li>
+                <li><a href="/models.html">Models</a ></li>
+                <li><a href="/video.html">Videos</a ></li>
+                <li><a href="/about.html">about</a ></li>
+            </ul>
+            <!-- 搜索框 -->
+            <div class="search-box">
+                <input type="text" id="modelSearch" placeholder="搜索模型名称/型号" class="search-input">
+                <button class="search-btn">🔍</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 模型列表区域 -->
+    <main class="container">
+        <h1 class="page-title">机械3D模型库 第1页</h1>
     <style>
         * {
             margin: 0;
@@ -112,7 +141,7 @@
 </head>
 <body>
     <header class="page-header">
-        <h1 class="page-title">机械零件模型库</h1>
+        
         <p class="page-subtitle">所有模型均为CATIA原生带参数格式，可直接编辑复用</p >
     </header>
 
@@ -209,8 +238,42 @@
     </div>
 
     <footer class="page-footer">
-        <p>rcatia.com © 2026 专注工业级CATIA参数化建模</p >
+        <p>了解更多Rcatia模型</p >
     </footer>
+</body>
+</html
+        
+        <div class="model-grid" id="modelGrid">
+            <!-- JS自动渲染模型/占位卡片 -->
+        </div>
+
+        <!-- 10页分页导航 -->
+        <nav class="pagination" aria-label="分页导航">
+            <ul class="page-list">
+                <li class="page-item disabled"><a href="/" aria-disabled="true">上一页</a ></li>
+                <li class="page-item active"><a href="/">1</a ></li>
+                <li class="page-item"><a href="/page2.html">2</a ></li>
+                <li class="page-item"><a href="/page3.html">3</a ></li>
+                <li class="page-item"><a href="/page4.html">4</a ></li>
+                <li class="page-item"><a href="/page5.html">5</a ></li>
+                <li class="page-item"><a href="/page6.html">6</a ></li>
+                <li class="page-item"><a href="/page7.html">7</a ></li>
+                <li class="page-item"><a href="/page8.html">8</a ></li>
+                <li class="page-item"><a href="/page9.html">9</a ></li>
+                <li class="page-item"><a href="/page10.html">10</a ></li>
+                <li class="page-item"><a href="/page2.html">下一页</a ></li>
+            </ul>
+        </nav>
+    </main>
+
+    <!-- 页脚兜底返回首页 -->
+    <footer class="footer">
+        <p>© 2026 Rcatia机械模型库 版权所有
+            <a href="/">返回首页</a >
+        </p >
+    </footer>
+
+    <script src="/js/search.js"></script>
 </body>
 </html
 
