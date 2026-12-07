@@ -322,30 +322,18 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 </script>
-
-    <!-- 注册弹窗 -->
-<div class="modal" id="registerModal">
-  <div class="modal-content">
-    <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
-    <h2>用户注册</h2>
-    <form id="registerForm">
-      <div class="form-item">
-        <label>用户名</label>
-        <input type="text" id="regUsername" placeholder="请设置用户名" required>
-      </div>
-      <div class="form-item">
-        <label>密码</label>
-        <input type="password" id="regPwd" placeholder="请设置密码（不少于6位）" minlength="6" required>
-      </div>
-      <div class="form-item">
-        <label>确认密码</label>
-        <input type="password" id="regConfirmPwd" placeholder="请再次输入密码" required>
-      </div>
-      <button type="submit" class="submit-btn">注册</button>
-      <p class="switch-tip">已有账号？<span onclick="switchModal('loginModal')">立即登录</span></p >
-    </form>
-  </div>
-</div>
+<!-- 直接粘在你页面导航栏的最右侧，语言切换入口 --> 
+    <div style="display:flex; gap:8px; align-items:center;"> 
+        <div id="google_translate_element">
+            
+        </div>
+    </div> 
+    <!-- 直接粘在页面body的最底部，自动加载全球语言切换引擎 -->
+    <script src="https://cdn.staticfile.net/translate.js/3.18.66/translate.js">
+        
+    </script>
+    <script> // 一键开启上百种语言切换，自动识别页面所有文本 translate.execute(); // 默认优先显示中文，中文用户打开直接看到熟悉界面 translate.language.setLocal('chinese_simplified');
+    </script
     
 </body>
 </html>
