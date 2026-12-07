@@ -328,16 +328,92 @@ document.addEventListener('DOMContentLoaded', () => {
 })
 </script>
 
+<!-- 全量最终版 直接粘到</body>上面，所有功能一步到位 -->
 <div id="authBox" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);display:flex;justify-content:center;align-items:center;z-index:9999;">
-  <!-- 这里把背景改成高级中性灰，和暗黑页面无缝融合 -->
   <div style="background:#2a2a2e;padding:32px;border-radius:12px;width:340px;box-shadow:0 8px 32px rgba(0,0,0,0.4);border:1px solid #3a3a3f;">
-    <span onclick="closeAuth()" style="float:right;cursor:pointer;font-size:22px;color:#999;transition:color 0.2s;">×</span>
-    <h3 id="authTitle" style="margin:0 0 24px 0;text-align:center;color:#fff;font-weight:500;">用户登录</h3>
-    <input id="userIn" type="text" placeholder="请输入用户名" required style="width:100%;padding:12px 14px;margin-bottom:16px;border:1px solid #444;border-radius:6px;box-sizing:border-box;background:#1f1f23;color:#fff;font-size:14px;">
-    <input id="pwdIn" type="password" placeholder="请输入密码" required style="width:100%;padding:12px 14px;margin-bottom:20px;border:1px solid #444;border-radius:6px;box-sizing:border-box;background:#1f1f23;color:#fff;font-size:14px;">
-    <button id="authBtn" style="width:100%;padding:12px;background:#165DFF;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:15px;font-weight:500;">登录</button>
-    <p id="switchTip" style="text-align:center;margin-top:18px;font-size:14px;color:#aaa;">还没有账号？<span onclick="toReg()" style="color:#4080ff;cursor:pointer;">立即注册</span></p >
+    <span onclick="closeAuth()" style="float:right;cursor:pointer;font-size:22px;color:#999;">×</span>
+
+    <!-- 登录表单 默认显示 -->
+    <div id="loginForm">
+      <h3 style="margin:0 0 24px 0;text-align:center;color:#fff;font-weight:500;">用户登录</h3>
+      <input id="userIn" type="text" placeholder="请输入用户名" required style="width:100%;padding:12px 14px;margin-bottom:16px;border:1px solid #444;border-radius:6px;box-sizing:border-box;background:#1f1f23;color:#fff;font-size:14px;">
+      <input id="pwdIn" type="password" placeholder="请输入密码" required style="width:100%;padding:12px 14px;margin-bottom:20px;border:1px solid #444;border-radius:6px;box-sizing:border-box;background:#1f1f23;color:#fff;font-size:14px;">
+      <button onclick="doLogin()" style="width:100%;padding:12px;background:#165DFF;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:15px;font-weight:500;">登录</button>
+      <p style="text-align:center;margin-top:18px;font-size:14px;color:#aaa;">还没有账号？<span onclick="switchToReg()" style="color:#4080ff;cursor:pointer;">立即注册</span></p >
+    </div>
+
+    <!-- 注册表单 默认隐藏 -->
+    <div id="regForm" style="display:none;">
+      <h3 style="margin:0 0 24px 0;text-align:center;color:#fff;font-weight:500;">用户注册</h3>
+      <input id="regUser" type="text" placeholder="设置用户名" required style="width:100%;padding:12px 14px;margin-bottom:16px;border:1px solid #444;border-radius:6px;box-sizing:border-box;background:#1f1f23;color:#fff;font-size:14px;">
+      <input id="regPwd" type="password" placeholder="设置密码（至少6位）" required style="width:100%;padding:12px 14px;margin-bottom:16px;border:1px solid #444;border-radius:6px;box-sizing:border-box;background:#1f1f23;color:#fff;font-size:14px;">
+      <input id="regPwd2" type="password" placeholder="再次输入密码" required style="width:100%;padding:12px 14px;margin-bottom:20px;border:1px solid #444;border-radius:6px;box-sizing:border-box;background:#1f1f23;color:#fff;font-size:14px;">
+      <button onclick="doReg()" style="width:100%;padding:12px;background:#165DFF;color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:15px;font-weight:500;">注册</button>
+      <p style="text-align:center;margin-top:18px;font-size:14px;color:#aaa;">已有账号？<span onclick="switchToLogin()" style="color:#4080ff;cursor:pointer;">立即登录</span></p >
+    </div>
   </div>
-</div
+</div>
+
+<script>
+// 点击遮罩空白处自动关闭弹窗
+document.getElementById('authBox').onclick = e => {
+  if(e.target === document.getElementById('authBox')) closeAuth();
+}
+// 打开登录弹窗
+function openLogin() {
+  document.getElementById('authBox').style.display = 'flex';
+  switchToLogin();
+}
+// 打开注册弹窗
+function openReg() {
+  document.getElementById('authBox').style.display = 'flex';
+  switchToReg();
+}
+// 切换到注册表单
+function switchToReg() {
+  document.getElementById('loginForm').style.display = 'none';
+  document.getElementById('regForm').style.display = 'block';
+}
+// 切换回登录表单
+function switchToLogin() {
+  document.getElementById('regForm').style.display = 'none';
+  document.getElementById('loginForm').style.display = 'block';
+}
+// 关闭弹窗
+function closeAuth() {
+  document.getElementById('authBox').style.display = 'none';
+}
+// 执行登录逻辑
+function doLogin() {
+  const u = document.getElementById('userIn').value.trim();
+  const p = document.getElementById('pwdIn').value;
+  const users = JSON.parse(localStorage.getItem('myUsers') || '{}');
+  if(!users[u]) return alert('用户名不存在！');
+  if(users[u] !== p) return alert('密码错误！');
+  localStorage.setItem('nowUser', u);
+  alert('登录成功！');
+  closeAuth();
+}
+// 执行注册逻辑
+function doReg() {
+  const u = document.getElementById('regUser').value.trim();
+  const p1 = document.getElementById('regPwd').value;
+  const p2 = document.getElementById('regPwd2').value;
+  const users = JSON.parse(localStorage.getItem('myUsers') || '{}');
+  if(users[u]) return alert('用户名已经被注册啦！');
+  if(p1.length < 6) return alert('密码长度不能少于6位！');
+  if(p1 !== p2) return alert('两次输入的密码不一致！');
+  users[u] = p1;
+  localStorage.setItem('myUsers', JSON.stringify(users));
+  alert('注册成功！');
+  switchToLogin();
+}
+
+// 自动绑定导航栏Login/Register按钮，不用你手动改选择器
+document.querySelectorAll('nav a').forEach(btn => {
+  if(btn.innerText.trim() === 'Login') btn.onclick = openLogin;
+  if(btn.innerText.trim() === 'Register') btn.onclick = openReg;
+})
+</script>
     
 </body></html>
