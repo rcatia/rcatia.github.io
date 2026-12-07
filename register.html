@@ -322,5 +322,30 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 </script>
+
+    <!-- 注册弹窗 -->
+<div class="modal" id="registerModal">
+  <div class="modal-content">
+    <span class="close-btn" onclick="closeModal('registerModal')">&times;</span>
+    <h2>用户注册</h2>
+    <form id="registerForm">
+      <div class="form-item">
+        <label>用户名</label>
+        <input type="text" id="regUsername" placeholder="请设置用户名" required>
+      </div>
+      <div class="form-item">
+        <label>密码</label>
+        <input type="password" id="regPwd" placeholder="请设置密码（不少于6位）" minlength="6" required>
+      </div>
+      <div class="form-item">
+        <label>确认密码</label>
+        <input type="password" id="regConfirmPwd" placeholder="请再次输入密码" required>
+      </div>
+      <button type="submit" class="submit-btn">注册</button>
+      <p class="switch-tip">已有账号？<span onclick="switchModal('loginModal')">立即登录</span></p >
+    </form>
+  </div>
+</div>
+    
 </body>
 </html>
