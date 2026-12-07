@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rcatia - 100% FDM Tested 3D Printable Models</title>  
+    <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
 <style>
     * {
     margin: 0;
@@ -13,7 +13,6 @@
 body {
     overflow-x: hidden;
 }
-
         /* Hero首屏大图 完整整合样式 */
         .hero-banner {
             background-image: url("/images/banner/hero-banner.webp") !important;
@@ -119,43 +118,27 @@ body {
              align-items: center;
              justify-content: space-between;
              /* 核心修复：左右各留48px安全边距，菜单再也不贴边 */
-             padding: 16px 48px !important;
-             border-bottom: none !important;
-             box-sizing: border-box;
+            padding: 16px 48px !important;
+            border-bottom: none !important;
+            box-sizing: border-box;
         }
 
         .logo-link {
-            display: flex;
-            align-items: center;
+            display: inline-block;
             text-decoration: none;
-            background-color: transparent;
         }
 
-        /* Logo图片 精准尺寸+去黑边 */
-        .site-logo img {
-            height: 70px;
+        .site-logo {
+            height: 140px;
             width: auto;
-            mix-blend-mode: screen;
-            vertical-align: middle;
+            object-fit: contain;
+            display: block;
         }
 
-        /* 动态logo尺寸控制代码 */
-        .transparent-gif {
-        height: 70px;
-        width: auto;
-        mix-blend-mode: screen;
-        pointer-events: none;
-        user-select: none;
-        }
         .nav-menu {
-           display: flex;
-           align-items: center;
-           gap: 24px;
-           list-style: none;
-           margin: 0;
-           padding: 0;
-        }
-            
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
         }
 
         .nav-menu a {
@@ -171,7 +154,7 @@ body {
             opacity: 1;
             color: #6ee7b7;
         }
-        
+
         /* 全屏Hero大屏区域 */
         .hero-banner {
             width: 100%;
@@ -292,14 +275,18 @@ body {
     <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
     <nav class="navbar">
     <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
-    <a href="/" class="logo-link">
+    <a href="#models" class="logo-link">
             <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
-            <img src="./images/icons/rcatia-logo.gif" alt="Rcatia Logo" class="site-logo">
-        </a >
+            <img src="./images/icons/logo_rcatia_white.webp" alt="Rcatia Logo" class="site-logo">
+         </a >
         <ul class="nav-menu">
+            <li><a href="#home">首页</a ></li>
+            <li><a href="page1.html"class="nav-item">models</a ></li>
+            <li><a href="#tutorials">建模教程</a ></li>
+            <li><a href="about.html"class="nav-item">关于我们</a ></li>
             <li><a href="#home">Home</a ></li>
             <li><a href="page1.html"class="nav-item">Models</a ></li>
-            <li><a href="videos.html">Videos</a ></li>
+            <li><a href="video">Videos</a ></li>
             <li><a href="about.html"class="nav-item">About</a ></li>
         </ul>
     </nav>
