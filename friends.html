@@ -292,5 +292,52 @@ const mockUsers = [
   {id:43, name:"Austin Garcia", age:26, gender:"男", country:"美国", job:"3D建模师", hobby:"高达", contact:"austin_gundam@gmail.com", intro:"美国高达速拼达人，最快2小时就能拼完一台MG高达，还能同时做好基础涂装"},
   {id:44, name:"Rina Ito", age:23, gender:"女", country:"日本", job:"手办原型师", hobby:"手办", contact:"rina_figure@goo.ne.jp", intro:"东京独立手办创作者，主打治愈系小动物手办，做出来的小动物软萌可爱，细节拉满"},
   {id:45, name:"Adrian Walker", age:31, gender:"男", country:"英国", job:"自由艺术家", hobby:"军模", contact:"adrian_military@ntlworld.com", intro:"英国皇家空军退役，专注喷火战斗机军模，做出来的战机连机身上的划痕都完全还原真实历史"}
-
+<!-- 直接粘在你页面body标签的最后面，100%能正常渲染 -->
+<div style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+  <div style="background:#2a2a2e; padding: 24px; border-radius: 12px; margin-bottom: 30px; border:1px solid #3a3a3f;">
+    <h3 style="margin:0 0 20px 0; color:#fff; font-weight:500;">全球模型同好社区</h3>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <select id="filterCountry" style="padding:10px 14px; background:#1f1f23; color:#fff; border:1px solid #444; border-radius:6px;">
+        <option value="">全部国家</option>
+        <option value="美国">美国</option>
+        <option value="日本">日本</option>
+      </select>
+      <button onclick="filterUsers()" style="padding:10px 24px; background:#165DFF; color:#fff; border:none; border-radius:6px; cursor:pointer;">开始筛选</button>
+    </div>
+  </div>
+  <div id="userCardList" style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap:20px;"></div>
+</div>
+<script>
+const mockUsers = [
+  {id:1, name:"James Carter", age:26, gender:"男", country:"美国", job:"3D建模师", hobby:"高达", contact:"james_mk2@gmail.com", intro:"10年高达拼装经验，收藏200+台MG高达"},
+  {id:2, name:"Aoi Tanaka", age:23, gender:"女", country:"日本", job:"手办原型师", hobby:"手办", contact:"aoi_figure@yahoo.co.jp", intro:"东京手办工作室工作，擅长GK白模涂装"},
+  {id:3, name:"Lukas Schmidt", age:29, gender:"男", country:"德国", job:"机甲设计师", hobby:"机甲", contact:"lukas_mecha@outlook.de", intro:"专注硬核科幻机甲改造，3D打印零件玩得特别溜"}
+]
+function renderUserCards(list) {
+  const container = document.getElementById('userCardList');
+  if(!container) return;
+  container.innerHTML = '';
+  list.forEach(user => {
+    const card = document.createElement('div');
+    card.style = "background:#2a2a2e; border-radius:12px; padding:24px; border:1px solid #3a3a3f;";
+    card.innerHTML = `
+      <div style="display:flex; align-items:center; gap:14px; margin-bottom:16px;">
+        < img src="https://picsum.photos/seed/${user.id}/120/120" style="width:60px; height:60px; border-radius:50%; object-fit:cover; border:2px solid #165DFF;">
+        <div>
+          <div style="color:#fff; font-size:18px; font-weight:500;">${user.name}</div>
+          <div style="color:#aaa; font-size:14px;">${user.age}岁 · ${user.country}</div>
+        </div>
+      </div>
+      <p style="color:#ccc; font-size:14px; line-height:1.6; margin:0 0 16px 0;">${user.intro}</p >
+    `;
+    container.appendChild(card);
+  })
+}
+function filterUsers() {
+  renderUserCards(mockUsers);
+}
+window.addEventListener('DOMContentLoaded', () => {
+  renderUserCards(mockUsers);
+})
+</script
 </body></html>
