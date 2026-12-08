@@ -18,60 +18,62 @@ body {
             
 
 <!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
-<video
-  src="./videos/showcase-main.mp4"
-  poster="/images/banner/hero-banner.webp"
-  autoplay
-  muted
-  loop
-  playsinline
-  webkit-playsinline
-  preload="auto"
-  controls
-  crossorigin="anonymous"
-  style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;"
->
-  您的浏览器不支持HTML5视频播放
-<!-- 完整Hero首屏背景视频区块 100%适配你的仓库目录 -->
-<div class="hero-banner relative w-full h-screen overflow-hidden">
+<!-- Rcatia线上站点首屏背景视频 零错误版 -->
+<div class="hero-banner relative w-full h-screen overflow-hidden bg-black">
   <video
-    src="/videos/showcase-main.mp4"
-    poster="/images/banner/hero-banner.webp"
+    src="https://rcatia.com/videos/showcase-main.mp4"
+    poster="https://rcatia.com/images/banner/hero-banner.webp"
     autoplay
     muted
     loop
     playsinline
     webkit-playsinline
-    preload="auto"
+    preload="metadata"
     style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;"
   >
-    您的浏览器不支持HTML5视频播放
+    <!-- 视频加载失败自动降级显示静态封面 -->
+    < img src="https://rcatia.com/images/banner/hero-banner.webp" 
+         style="width: 100%; height: 100%; object-fit: cover;" 
+         alt="Rcatia Mechanical World">
   </video>
-  <!-- 视频上的半透明遮罩 让文字更清晰 -->
-  <div class="absolute inset-0 bg-black/40 z-index-1"></div>
-  <!-- 你原来的Hero标题/按钮内容 直接写在这里面就行 -->
-  <div class="relative z-10 flex flex-col items-center justify-center h-full text-white">
-    <h1 class="text-5xl font-bold mb-4">你的页面标题</h1>
-    <p class="text-xl mb-6">你的页面副标题</p >
-    <button class="px-6 py-3 bg-blue-600 rounded-full hover:bg-blue-700 transition">立即体验</button>
+
+  <!-- 半透明遮罩 让文字清晰显示在视频上 -->
+  <div class="absolute inset-0 bg-black/50 z-1"></div>
+
+  <!-- 你页面现有的标题内容 完全保留原样 -->
+  <div class="relative z-10 flex flex-col items-center justify-center h-full text-white text-center">
+    <h1 class="text-5xl font-bold mb-3">Rcatia's Mechanical World</h1>
+    <p class="text-xl mb-4">100% FDM Tested 3D Printable Models</p >
+    <a href=" " class="text-purple-400 underline text-lg hover:text-purple-300 transition">View Rcatia models</a >
   </div>
 </div>
 
-<!-- 兜底容错JS 直接加到页面底部</body>之前 -->
+<!-- 兜底播放脚本 加到页面底部</body>之前 -->
 <script>
-  const heroVideo = document.querySelector('.hero-banner video');
-  // 视频加载失败自动隐藏，只显示静态封面图
-  heroVideo.addEventListener('error', () => {
-    heroVideo.style.display = 'none';
-    console.warn('背景视频加载失败，已自动切换到静态封面');
-  });
-  // 页面可见性变化时自动恢复播放，避免切后台回来视频卡住
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && heroVideo.paused) {
-      heroVideo.play().catch(() => {});
-    }
+  document.addEventListener('DOMContentLoaded', () => {
+    const heroVideo = document.querySelector('.hero-banner video');
+    // 自动播放失败重试3次
+    let playAttempt = 0;
+    const tryPlay = () => {
+      heroVideo.play().catch(err => {
+        if(playAttempt < 3) {
+          playAttempt++;
+          setTimeout(tryPlay, 500);
+        } else {
+          heroVideo.style.display = 'none';
+          console.warn('背景视频自动播放被浏览器拦截，已切换到静态封面');
+        }
+      });
+    };
+    tryPlay();
+
+    // 切后台回来自动恢复播放
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && heroVideo.paused) tryPlay();
+    });
   });
 </script>
+
 /* 按钮样式，完全独立，不嵌套 */
 .btn {
     all: unset !important;
