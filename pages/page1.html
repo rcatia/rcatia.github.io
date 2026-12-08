@@ -400,7 +400,13 @@ body {
         <!-- 第1个模型卡片 -->
         <div class="model-card">
             <div class="card-thumb">
-            <img src="images/computer.webp" alt="模型封面图">
+            <img src="images/banner/computer.webp" alt="模型封面图">
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* 自动按比例裁剪，填满整个框，绝对不会拉伸 */
+    display: block; /* 消除图片底部默认的小白边 */
+    object-position: center; /* 图片居中裁剪，重点内容不会被切掉 */
+}
             </div>
             <div class="card-info">
                 <div class="card-name">精密齿轮传动组件</div>
