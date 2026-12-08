@@ -13,17 +13,25 @@
 body {
     overflow-x: hidden;
 }
-        /* Hero首屏大图 完整整合样式 */
+        /* Hero首屏大图 完整整合样式 */  
         .hero-banner {
-            background-image: url("/images/banner/hero-banner.webp") !important;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
-            background-color: #000;
-            position: relative;
-            min-height: 100vh;
-            padding-top: 88px;
-            overflow: hidden;
+
+            <!-- 直接粘贴到.hero-banner标签内部最开头 -->
+<video
+  src="https://www.facebook.com/share/v/1EDRxR1cCX/"
+  poster="/images/banner/hero-banner.webp"
+  autoplay
+  muted
+  loop
+  playsinline
+  webkit-playsinline
+  preload="metadata"
+  crossorigin="anonymous"
+  style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none;"
+>
+  您的浏览器不支持HTML5视频播放
+</video
+            
         }
         /* 半透明暗化遮罩层 */
         .hero-banner::after {
