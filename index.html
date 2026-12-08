@@ -74,6 +74,24 @@ body {
   });
 </script>
 
+    <section class="hero-banner" id="home">
+  <!-- 新增的背景视频部分 完全不破坏你原有结构 -->
+  <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata">
+    <source src="./videos/showcase-main.mp4" type="video/mp4">
+    <!-- 视频加载失败自动降级显示静态封面 -->
+    < img src="./images/banner/hero-banner.webp" class="hero-fallback" alt="Rcatia Mechanical World">
+  </video>
+  <!-- 半透明遮罩 让文字清晰显示在视频上 -->
+  <div class="hero-overlay"></div>
+
+  <!-- 你原来的hero-content 完全保留原样 只补全href的引号错误 -->
+  <div class="hero-content">
+    <h1>Rcatia's Mechanical World</h1>
+    <p>100% FDM Tested 3D Printable Models</p >
+    <a href=" " target="_blank" class="btn">View Rcatia models</a >
+  </div>
+</section
+
     .hero-banner {
   position: relative;
   width: 100%;
