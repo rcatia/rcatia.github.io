@@ -339,12 +339,16 @@ body {
         }
         .model-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.15);
         }
 
         /* 卡片图片占位区域，后续直接替换成你的模型缩略图 */
         .card-thumb {
             width: 100%;
+            height;100%;
+            object-fit;cover;
+            display:block;
+            object-position:center;
             aspect-ratio: 16/10;
             background: #e8e8e8;
             display: flex;
