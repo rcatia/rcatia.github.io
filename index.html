@@ -32,15 +32,15 @@ body {
             
         }
         /* 半透明暗化遮罩层 */
-        .hero-banner::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 0;
+        .hero-banner {
+           background-image: url("/images/banner/hero-banner.webp") !important;
+           background-size: cover;
+           background-position: center;
+           background-attachment: scroll;
+           position: relative;
+           min-height: 100vh;
+           padding-top: 88px;
+           overflow: hidden;
         }
         /* 标题内容层，永远在遮罩上方 */
         .hero-content {
