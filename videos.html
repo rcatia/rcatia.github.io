@@ -198,6 +198,9 @@ body {
             background-color: #000 !important;
         }
 
+
+
+    
         .video-section h2 {
             font-size: 2rem;
             margin-bottom: 2rem;
@@ -225,18 +228,19 @@ body {
             border: none;
         }
 
-        .video-placeholder {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #6b7280;
-            font-size: 1.2rem;
-            /* 上传视频后可以直接删掉这个div */
+      .video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+}
+.video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
         }
 
        /* 移动端适配 */
@@ -388,17 +392,36 @@ body {
                 padding: 40px 24px;
             }
         }
+        
+
+
+        
     </style>
 </head>
-<body>
-    <header class="page-header">
-        <h1 class="page-title">               </h1>
-        <p class="page-subtitle"><span style="margin-left: 160px;"> </p>
-    </header>
 
-    <div class="model-grid">
-        <!-- 第1个模型卡片视频 -->
-<div class="model-card">
+<body>
+  <header class="page-header">
+    <h1 class="page-title"></h1>
+    <p class="page-subtitle"><span style="margin-left: 160px;"></span></p >
+  </header>
+
+  <div class="model-grid">
+    <!-- 第1个模型卡片视频 -->
+    <div class="video-wrapper">
+      <iframe src="https://youtu.be/pcIspg_SlI0?si=8nwhaILV_eiAIRiP"
+              frameborder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+              title="Rcatia 3D打印模型演示视频">
+      </iframe>
+    </div>
+
+    <div class="card-thumb">
+      替换为你的模型缩略图
+    </div>
+  </div>
+</body>
+        
             <div class="card-thumb">
                 替换为你的模型缩略图
             </div>
