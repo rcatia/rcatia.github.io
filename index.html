@@ -113,7 +113,7 @@ body {
              left: 0;
              width: 100%;
              z-index: 9999;
-             background-color: transparen !inportant;
+             background-color: transparen !important;
              display: flex;
              align-items: center;
              justify-content: space-between;
@@ -129,10 +129,11 @@ body {
         }
 
         .site-logo {
-            height: 140px;
+            height: clamp(60Px,12vm,140px);
             width: auto;
             object-fit: contain;
             display: block;
+            max-width: 60vm;
         }
 
         .nav-menu {
