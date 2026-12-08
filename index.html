@@ -16,20 +16,23 @@ body {
         /* Hero首屏大图 完整整合样式 */  
         .hero-banner {
             
-<!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频代码 -->
-<!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频代码 -->
-<meta name="referrer" content="no-referrer">
-<iframe 
-  src="https://www.facebook.com/plugins/video.php?height=314&href=https%3A%2F%2Fwww.facebook.com%2Freel%2F2400827800697394%2F&show_text=false&width=560&t=0" width="560" height="314" style="border:none;overflow:hidden" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowFullScreen="true"></iframe>"
-  width="100%"
-  height="100%"
-  style="border:0; overflow:hidden; position:absolute; top:0; left:0; right:0; bottom:0; z-index:0; pointer-events:none;"
-  scrolling="no"
-  frameborder="0"
-  allowfullscreen="true"
-  allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
-  loading="lazy"
-></iframe>
+
+<!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
+<video
+  src="/videos/your-model-demo.mp4"
+  poster="/images/banner/hero-banner.webp"
+  autoplay
+  muted
+  loop
+  playsinline
+  webkit-playsinline
+  preload="auto"
+  controls
+  crossorigin="anonymous"
+  style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;"
+>
+  您的浏览器不支持HTML5视频播放
+</video>
             
         }
         /* 半透明暗化遮罩层 */
