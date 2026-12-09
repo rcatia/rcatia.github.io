@@ -72,6 +72,25 @@ body {
 </html>
 
 
+<!-- 16:9 自适应B站播放器 适配机械站场景 -->
+<div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; margin: 20px 0;">
+  <iframe 
+    src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>"
+    scrolling="no" 
+    border="0" 
+    frameborder="no"
+    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+    allowfullscreen="true"
+    allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+    loading="lazy"
+  >
+  </iframe>
+</div>
+
+
+
+
+
     </style>
 <link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
         html,body {
@@ -297,26 +316,8 @@ document.addEventListener('DOMContentLoaded', () => {
   })
 })
 
-/* 全局深色主题CSS变量 */
-:root {
-    --bg-main: #0a0a0a;
-    --bg-card: rgba(20, 20, 20, 0.9);
-    --text-primary: #ecf0f1;
-    --accent-green: #00ff88;
-    --accent-purple: #9d4edd;
-}
 
-/* 全站统一背景 */
-body {
-    background-color: var(--bg-main);
-    /* 叠加极淡的机械网格纹理，不抢内容风头 */
-    background-image: 
-        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    color: var(--text-primary);
-    min-height: 100vh;
-}
+
     
 </script>
 </body>
