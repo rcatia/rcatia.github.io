@@ -158,75 +158,7 @@ body {
     </div>
 </body>
     
-    
-    
-    /* Hero首屏大图 完整整合样式 */
-        .hero-banner {
-            background-image: url("/images/banner/hero-banner.webp") !important;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
-            background-color: #000;
-            position: relative;
-            min-height: 100vh;
-            padding-top: 88px;
-            overflow: hidden;
-        }
-        /* 半透明暗化遮罩层 */
-        .hero-banner::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 0;
-        }
-        /* 标题内容层，永远在遮罩上方 */
-        .hero-content {
-              /* 这里补之前说的水平居中代码 */
-              text-align: center !important;
-}
-        .hero-content h1 {
-              /* 专门给大标题加向上偏移，把Rcatia这几个字往上挪 */
-              margin-top: -300px !important;
-              margin-bottom: 120px !important;
-}
-/* 按钮样式，完全独立，不嵌套 */
-.btn {
-    all: unset !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 56px !important;
-    padding: 0 48px !important;
-    border-radius: 999px !important;
-    background-color: #ffc107 !important;
-    color: #fff !important;
-    font-size: 18px !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-    line-height: 1 !important;
-}
-/* 按钮悬浮效果 */
-.btn:hover {
-    background-color: #ff9a2e !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
-}
-.btn:hover {
-    background-color: #ff9a2e !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
-}
-} 
-        }
-        /* 视差滚动核心逻辑 */
-        .hero-banner {
-            will-change: transform;
-        }
-    </style>
+   
 <link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
         html,body {
 /* 给所有锚点跳转自动预留顶部空间，点击导航菜单跳转时，内容不会被导航栏挡住 */
@@ -383,9 +315,9 @@ body {
          </a>
         <ul class="nav-menu">
             <li><a href="index.html" class="nav-item">Home</a></li>
-            <li><a href="./pages/page1.html" class="nav-item">models</a></li>
+            <li><a href="./pages/page1.html" class="nav-item">Models</a></li>
             <li><a href="videos.html" class="nav-item">Videos</a></li>
-            <li><a href="about.html" class="nav-item">about</a></li>&gt;
+            <li><a href="about.html" class="nav-item">About</a></li>&gt;
             <li><a href="login.html" class="nav-item">Login</a></li>
         </ul>
     </nav>
