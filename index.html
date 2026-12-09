@@ -19,78 +19,26 @@ body {
 
 <!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
 <!-- Rcatia线上站点首屏背景视频 零错误版 -->
-<div class="hero-banner relative w-full h-screen overflow-hidden bg-black">
-  <video
-    src="https://rcatia.com/videos/showcase-main.mp4"
-    poster="https://rcatia.com/images/banner/hero-banner.webp"
+<div class="video-container" style="max-width:100%;margin:0 auto;">
+    <video
     autoplay
-    muted
-    loop
-    playsinline
-    webkit-playsinline
-    preload="metadata"
-    style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; pointer-events: none;"
-  >
-    <!-- 视频加载失败自动降级显示静态封面 -->
-    < img src="https://rcatia.com/images/banner/hero-banner.webp" 
-         style="width: 100%; height: 100%; object-fit: cover;" 
-         alt="Rcatia Mechanical World">
-  </video>
-
-  <!-- 半透明遮罩 让文字清晰显示在视频上 -->
-  <div class="absolute inset-0 bg-black/50 z-1"></div>
-
-  <!-- 你页面现有的标题内容 完全保留原样 -->
-  <div class="relative z-10 flex flex-col items-center justify-center h-full text-white text-center">
-    <h1 class="text-5xl font-bold mb-3">Rcatia's Mechanical World</h1>
-    <p class="text-xl mb-4">100% FDM Tested 3D Printable Models</p >
-    <a href=" " class="text-purple-400 underline text-lg hover:text-purple-300 transition">View Rcatia models</a >
-  </div>
+    loop="loop"
+    muted=""
+    playsinline=""
+    webkit-playsinline=""
+    x5-playsinline=""
+    x5-video-player-type="h5"
+    x5-video-orientation="portrait"
+    style="width:100%;height:auto;display:block;"
+    controls=""
+    controlslist="nodownload">
+    <source src="/videos/showcase-main.mp4" type="video/mp4">
+    您的浏览器不支持HTML5视频，请尝试更新浏览器。
+</video>
 </div>
 
-<!-- 兜底播放脚本 加到页面底部</body>之前 -->
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const heroVideo = document.querySelector('.hero-banner video');
-    // 自动播放失败重试3次
-    let playAttempt = 0;
-    const tryPlay = () => {
-      heroVideo.play().catch(err => {
-        if(playAttempt < 3) {
-          playAttempt++;
-          setTimeout(tryPlay, 500);
-        } else {
-          heroVideo.style.display = 'none';
-          console.warn('背景视频自动播放被浏览器拦截，已切换到静态封面');
-        }
-      });
-    };
-    tryPlay();
+<div class="video-container
 
-    // 切后台回来自动恢复播放
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && heroVideo.paused) tryPlay();
-    });
-  });
-</script>
-
-    <section class="hero-banner" id="home">
-  <!-- 新增的背景视频部分 完全不破坏你原有结构 -->
-  <video class="hero-video" autoplay muted loop playsinline webkit-playsinline preload="metadata">
-    <source src="./videos/showcase-main.mp4" type="video/mp4">
-    <!-- 视频加载失败自动降级显示静态封面 -->
-    < img src="./images/banner/hero-banner.webp" class="hero-fallback" alt="Rcatia Mechanical World">
-  </video>
-  <!-- 半透明遮罩 让文字清晰显示在视频上 -->
-  <div class="hero-overlay"></div>
-
-  <!-- 你原来的hero-content 完全保留原样 只补全href的引号错误 -->
-  <div class="hero-content">
-    <h1>Rcatia's Mechanical World</h1>
-    <p>100% FDM Tested 3D Printable Models</p >
-    <a href=" " target="_blank" class="btn">View Rcatia models</a >
-  </div>
-</section
 
     .hero-banner {
   position: relative;
