@@ -11,72 +11,67 @@
 body {
     overflow-x: hidden;
 }
-        /* Hero首屏大图 完整整合样式 */
-        .hero-banner {
-            background-image: url("/images/banner/hero-banner.webp") !important;
-            background-size: cover;
-            background-position: center;
-            background-attachment: scroll;
-            background-color: #000;
-            position: relative;
-            min-height: 100vh;
-            padding-top: 88px;
-            overflow: hidden;
+
+            
+
+<!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码-1 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能网站首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        /* 半透明暗化遮罩层 */
-        .hero-banner::after {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background-color: rgba(0, 0, 0, 0.5);
-            z-index: 0;
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            padding: 0 20px;
         }
-        /* 标题内容层，永远在遮罩上方 */
-        .hero-content {
-              /* 这里补之前说的水平居中代码 */
-              text-align: center !important;
-}
-        .hero-content h1 {
-              /* 专门给大标题加向上偏移，把Rcatia这几个字往上挪 */
-              margin-top: -300px !important;
-              margin-bottom: 120px !important;
-}
-/* 按钮样式，完全独立，不嵌套 */
-.btn {
-    all: unset !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 56px !important;
-    padding: 0 48px !important;
-    border-radius: 999px !important;
-    background-color: #ffc107 !important;
-    color: #fff !important;
-    font-size: 18px !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-    line-height: 1 !important;
-}
-/* 按钮悬浮效果 */
-.btn:hover {
-    background-color: #ff9a2e !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
-}
-.btn:hover {
-    background-color: #ff9a2e !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
-}
-} 
+        /* 核心间距设置：视频区域和导航栏拉开80px的安全距离 */
+        .video-wrap {
+            margin-top: 80px;
+            display: flex;
+            justify-content: center;
         }
-        /* 视差滚动核心逻辑 */
-        .hero-banner {
-            will-change: transform;
+        .home-video {
+            max-width: 100%;
+            width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 6px 30px rgba(255,255,255,0.1);
         }
+    </style>
+</head>
+<body>
+
+ <!-- 带间距的视频容器 -->
+    <div class="video-wrap">
+        <video
+            class="home-video"
+            autoplay
+            muted
+            loop
+            controls
+            preload="metadata"
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+            x5-video-player-type="h5"
+            controlslist="nodownload"
+            disablepictureinpicture>
+            <source src="/videos/home-videos.mp4" type="video/mp4">
+            您的浏览器不支持HTML5视频，请更新浏览器后再尝试观看。
+        </video>
+    </div>
+
+</body>
+</html>
+
+
     </style>
 <link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
         html,body {
@@ -107,7 +102,7 @@ body {
              left: 0;
              width: 100%;
              z-index: 9999;
-             background-color: transparen !inportant;
+             background-color: transparen !important;
              display: flex;
              align-items: center;
              justify-content: space-between;
@@ -123,7 +118,7 @@ body {
         }
 
         .site-logo {
-            height: 45px;
+            height: 25px;
             width: auto;
             object-fit: contain;
             display: block;
@@ -149,6 +144,7 @@ body {
             opacity: 1;
             color: #6ee7b7;
         }
+
         /* 全屏Hero大屏区域 */
         .hero-banner {
             width: 100%;
@@ -198,9 +194,6 @@ body {
             background-color: #000 !important;
         }
 
-
-
-    
         .video-section h2 {
             font-size: 2rem;
             margin-bottom: 2rem;
@@ -228,22 +221,21 @@ body {
             border: none;
         }
 
-      .video-wrapper {
-  position: relative;
-  width: 100%;
-  height: 0;
-  padding-bottom: 56.25%;
-}
-.video-wrapper iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
+        .video-placeholder {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #6b7280;
+            font-size: 1.2rem;
+            /* 上传视频后可以直接删掉这个div */
         }
 
-       /* 移动端适配 */
+        /* 移动端适配 */
         @media (max-width: 768px) {
   .navbar {
     padding: 12px 16px !important;
@@ -267,256 +259,65 @@ body {
     font-size: 18px;
   }
 }
-    </style>
- </head>
+    </style></head>
+    <!-- 站点图标 -->
+    
+    
+    
+ 
 <body>
     
-    <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
-
-
-
-    <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
     <nav class="navbar">
     <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
     <a href="#models" class="logo-link">
             <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
-            <img src="../images/icons/rcatia-logo.gif" alt="Rcatia" class="site-logo">
+            <img src="./images/icons/rcatia-logo.gif" alt="Rcatia" class="site-logo">
          </a>
         <ul class="nav-menu">
-            <li><a href="index.html" class="nav-item">Home</a></li>
-            <li><a href="/pages/page1.html" class="nav-item">models</a></li>
+            <li><a href="#home" class="nav-item">Home</a></li>
+            <li><a href="./pages/page1.html" class="nav-item">Models</a></li>
             <li><a href="videos.html" class="nav-item">Videos</a></li>
-            <li><a href="about.html" class="nav-item">about</a></li>
+            <li><a href="about.html" class="nav-item">About</a></li>
             <li><a href="login.html" class="nav-item">Login</a></li>
         </ul>
     </nav>
     
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CATIA模型库</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            width: 100vw;
-            min-height: 100vh;
-            background: #f0f0f0;
-            padding: 60px 80px;
-            font-family: system-ui, sans-serif;
-        }
 
-        /* 顶部极简导航栏 */
-        .page-header {
-            margin-bottom: 60px;
-        }
-        .page-title {
-            font-size: 48px;
-            font-weight: 300;
-            color: #222;
-            letter-spacing: 0.05em;
-        }
-        .page-subtitle {
-            font-size: 18px;
-            color: #666;
-            margin-top: 12px;
-            font-weight: 200;
-        }
+ <!-- 模型视频展示区域 -->
+ 
 
-        /* 核心3列Grid网格布局，自动等宽分配空间 */
-        .model-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 200px 40px;
-            width: 100%;
-        }
+<script>
+// 顶部Hero横幅视差滚动效果
+document.addEventListener('DOMContentLoaded', () => {
+  const banner = document.querySelector('.hero-banner');
+  if (!banner) return;
+  window.addEventListener('scroll', () => {
+    const scrollY = window.pageYOffset;
+    banner.style.transform = `translateY(${scrollY * 0.3}px)`;
+  })
+})
 
-        /* 模型卡片极简样式，无多余装饰 */
-        .model-card {
-             box-sizing: border-box;
-             background: #fff;
-             border-radius: 8px;
-             overflow: hidden;
-             cursor: pointer;
-             transition: transform 0.2s ease, box-shadow 0.2s ease;
-        }
-        .model-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0,0,0,0.08);
-        }
+/* 全局深色主题CSS变量 */
+:root {
+    --bg-main: #0a0a0a;
+    --bg-card: rgba(20, 20, 20, 0.9);
+    --text-primary: #ecf0f1;
+    --accent-green: #00ff88;
+    --accent-purple: #9d4edd;
+}
 
-        /* 卡片图片占位区域，后续直接替换成你的模型缩略图 */
-        .card-thumb {
-            width: 100%;
-            aspect-ratio: 16/10;
-            background: #e8e8e8;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #999;
-            font-size: 16px;
-        }
-
-        /* 卡片底部信息区，标注模型关键信息 */
-        .card-info {
-            padding: 20px;
-        }
-        .card-name {
-            font-size: 20px;
-            font-weight: 400;
-            color: #222;
-            margin-bottom: 8px;
-        }
-        .card-meta {
-            font-size: 14px;
-            color: #777;
-            display: flex;
-            gap: 16px;
-        }
-
-        /* 极简页脚 */
-        .page-footer {
-            margin-top: 80px;
-            text-align: center;
-            color: #999;
-            font-size: 14px;
-        }
-
-        /* 移动端自动适配成单列布局 */
-        @media (max-width: 768px) {
-            .model-grid {
-                grid-template-columns: 1fr;
-            }
-            body {
-                padding: 40px 24px;
-            }
-        }
-        
-
-
-        
-    </style>
-
-
-
-  <header class="page-header">
-    <h1 class="page-title"></h1>
-    <p class="page-subtitle"><span style="margin-left: 160px;"></span></p>
-  </header>
-
-  
-
-          <!-- 第1个模型卡片 -->
-        <div class="model-card">
-            <div class="card-thumb">
-             <img src="images/banner/computer.webp"alt="computer operator" style="max-width: 100%; height: auto; object-fit: contain;">
-            </div>
-            <div class="card-info">
-                <div class="card-name">Renderings of a computer operator model</div>
-                <div class="card-meta">
-                    <span>It has been made available for free download on Rcatia's Cults 3D.</span>
-                    <span>V5-6R2022</span>
-                    <span>The file is provided as a compressed archive containing an STL-format file.</span>
-                </div>
-            </div>
-        
-                
-        <!-- 第2个模型卡片 -->
-        <div class="model-card">
-            <div class="card-thumb">
-                替换为你的模型缩略图
-            </div>
-            <div class="card-info">
-                <div class="card-name">伺服电机安装座</div>
-                <div class="card-meta">
-                    <span>带参数</span>
-                    <span>V5-6R2021</span>
-                    <span>1.1MB</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- 第3个模型卡片 -->
-        <div class="model-card">
-            <div class="card-thumb">
-                替换为你的模型缩略图
-            </div>
-            <div class="card-info">
-                <div class="card-name">线性导轨滑台</div>
-                <div class="card-meta">
-                    <span>带参数</span>
-                    <span>V5-6R2021</span>
-                    <span>3.7MB</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- 第4个模型卡片 -->
-        <div class="model-card">
-            <div class="card-thumb">
-                替换为你的模型缩略图
-            </div>
-            <div class="card-info">
-                <div class="card-name">同步带轮传动机构</div>
-                <div class="card-meta">
-                    <span>带参数</span>
-                    <span>V5-6R2021</span>
-                    <span>1.8MB</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- 第5个模型卡片 -->
-        <div class="model-card">
-            <div class="card-thumb">
-                替换为你的模型缩略图
-            </div>
-            <div class="card-info">
-                <div class="card-name">铝合金型材机架</div>
-                <div class="card-meta">
-                    <span>带参数</span>
-                    <span>V5-6R2021</span>
-                    <span>5.2MB</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- 第6个模型卡片 -->
-        <div class="model-card">
-            <div class="card-thumb">
-                替换为你的模型缩略图
-            </div>
-            <div class="card-info">
-                <div class="card-name">气缸夹紧工装</div>
-                <div class="card-meta">
-                    <span>带参数</span>
-                    <span>V5-6R2021</span>
-                    <span>0.9MB</span>
-                </div>
-            </div>
-        </div>
+/* 全站统一背景 */
+body {
+    background-color: var(--bg-main);
+    /* 叠加极淡的机械网格纹理，不抢内容风头 */
+    background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
     
-
-    <!-- 直接把这段代码粘贴在你的model-grid容器的结束标签后面 -->
-<div class="pagination-wrap" style="width: 100%; text-align: center; margin-top: 40px; padding: 20px 0;">
-  <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
-    <a href=" " style="padding: 8px 16px; text-decoration: none; color: #2563eb; border-radius: 6px; background: #f3f4f6;">1</a>
-    <a href="page2.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">2</a>
-    <a href="page3.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">3</a>
-    <a href="page4.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">4</a>
-    <a href="page5.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">5</a>
-    <a href="page6.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">6</a>
-    <a href="page7.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">7</a>
-    <a href="page8.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">8</a>
-    <a href="page9.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">9</a>
-    <a href="page10.html" style="padding: 8px 16px; text-decoration: none; color: #374151; border-radius: 6px; background: #f9fafb;">10</a>
-  </div>
-</div>
-
-    <footer class="page-footer">
-        <p>rcatia.com © 2026 专注工业级CATIA参数化建模</p>
-    </footer>
-
-</body></html>
+</script>
+</body>
+</html>
