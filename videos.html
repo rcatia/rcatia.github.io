@@ -70,32 +70,27 @@ body {
 
 </body>
 </html>
-<!-- 16:9 视频卡片-自适应B站播放器 适配机械站场景 -->
-.video-card {
-    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-    transition: transform 0.3s ease;
-}
-.video-card:hover {
-    transform: translateY(-3px);
 
-<!-- 16:9 自适应B站播放器 适配机械站场景 -->
-<div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; margin: 20px 0;">
-  <iframe 
-    src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>"
-    scrolling="no" 
-    border="0" 
-    frameborder="no"
-    style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
-    allowfullscreen="true"
-    allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
-    loading="lazy"
-  >
-  </iframe>
+<!-- 你自己的页面卡片容器 -->
+<div class="your-video-card" style="width: 100%; max-width: 920px; margin: 30px auto; border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 6px 24px rgba(0,0,0,0.25);">
+  <!-- 卡片内部的播放器容器 -->
+  <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
+    <iframe 
+      src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>"
+      scrolling="no" 
+      border="0" 
+      frameborder="no"
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;"
+      allowfullscreen="true"
+      loading="lazy"
+    >
+    </iframe>
+  </div>
 </div>
 
 
 
-}
+
 
 
 
