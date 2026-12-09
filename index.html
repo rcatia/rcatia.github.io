@@ -296,8 +296,28 @@ document.addEventListener('DOMContentLoaded', () => {
     banner.style.transform = `translateY(${scrollY * 0.3}px)`;
   })
 })
-</script>
+
+/* 全局深色主题CSS变量 */
+:root {
+    --bg-main: #0a0a0a;
+    --bg-card: rgba(20, 20, 20, 0.9);
+    --text-primary: #ecf0f1;
+    --accent-green: #00ff88;
+    --accent-purple: #9d4edd;
+}
+
+/* 全站统一背景 */
+body {
+    background-color: var(--bg-main);
+    /* 叠加极淡的机械网格纹理，不抢内容风头 */
+    background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
     
-
-
-</body></html>
+</script>
+</body>
+</html>
