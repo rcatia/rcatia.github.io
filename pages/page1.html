@@ -29,17 +29,6 @@ body {
             overflow-x: hidden;
         }
 
-/* 全站统一背景 */
-body {
-    background-color: var(--bg-main);
-    /* 叠加极淡的机械网格纹理，不抢内容风头 */
-    background-image: 
-        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    color: var(--text-primary);
-    min-height: 100vh;
-}
 
         /* 顶部固定导航栏 */
         .navbar {
@@ -252,8 +241,8 @@ body {
         /* 核心单卡片居中容器，用Grid实现最稳的居中效果 */
         .single-card-wrap {
             display: grid;
-            /* 强制单列，卡片最大宽度800px，小屏自动收缩 */
-            grid-template-columns: minmax(0, 800px);
+            /* 强制单列，卡片最大宽度1000px，小屏自动收缩 */
+            grid-template-columns: minmax(0, 1000px);
             justify-content: center;
             gap: 0;
         }
@@ -274,7 +263,7 @@ body {
         /* 卡片预览图区域 */
         .card-thumb {
             width: 100%;
-            height: 600px;
+            height: 700px;
             background: #e8e8e8;
             display: flex;
             align-items: center;
@@ -296,7 +285,7 @@ body {
         }
         .card-name {
             font-size: 20px;
-            font-weight: 600px;
+            font-weight: 700px;
             color: #222;
             margin-bottom: 12px;
         }
