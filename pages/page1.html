@@ -296,22 +296,32 @@ body {
         }
 
         /* 下载按钮样式 */
-        .download-btn {
-            display: inline-block;
-            padding: 10px 28px;
-            background: #2563eb;
-            color: #fff;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: background 0.2s ease;
+    .download-btn {
+         display: inline-flex;
+         align-items: center;
+         gap: 8px;
+         background-color: #22c55e;
+         color: #fff;
+         border: none;
+         padding: 12px 28px;
+         border-radius: 8px;
+         font-size: 16px;
+         font-weight: 500;
+         cursor: pointer;
+         transition: all 0.2s ease;
         }
-        .download-btn:hover {
-            background: #1d4ed8;
+    .btn-icon {
+         width: 20px;
+         height: 20px;
+         object-fit: contain;
+        }
+     .download-btn:hover {
+         background-color: #16a34a;
+         transform: translateY(-2px);
+         box-shadow: 0 4px 12px rgba(34, 197, 94, 0.3);
+      }
         }
     </style>
-
-
 
 <!-- 单卡片核心区域，没有任何多余元素 -->
 <div class="single-card-wrap">
@@ -329,7 +339,10 @@ body {
             </div>
             <!-- 替换成你自己的模型文件路径，提前打包成zip避免乱码 -->
             <a href="/models/rcatia-toys-v1.zip" download="computer toys.zip" class="download-btn" target="_blank">
-                📥 Click to get the model file for free
+                📥 Click to download 3D model
+            <a href="/models/rcatia-toys-v1.zip" download="computer-toys.zip" class="download-btn" target="_blank">
+             < img src="../images/click-icon.png" alt="点击图标" class="btn-icon">
+  免费获取模型文件
            </a>
       </div>
     </body>
