@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
+<html lang="zh-CN"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
@@ -111,11 +109,7 @@ body {
             will-change: transform;
         }
     </style>
-</head>
-    <!-- 站点图标 -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
-    <style>
+<link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
         html,body {
 /* 给所有锚点跳转自动预留顶部空间，点击导航菜单跳转时，内容不会被导航栏挡住 */
     scroll-padding-top: 170px;
@@ -301,31 +295,29 @@ body {
     font-size: 18px;
   }
 }
-    </style>
- </head>
+    </style></head>
+    <!-- 站点图标 -->
+    
+    
+    
+ 
 <body>
-    <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
+    
     <nav class="navbar">
     <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
     <a href="#models" class="logo-link">
             <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
             <img src="./images/icons/rcatia-logo.gif" alt="Rcatia" class="site-logo">
-         </a >
+         </a>
         <ul class="nav-menu">
-            <li><a href="#home" class="nav-item">Home</a ></li>
+            <li><a href="#home" class="nav-item">Home</a></li>
             <li><a href="./pages/page1.html" class="nav-item">models</a></li>
             <li><a href="videos.html" class="nav-item">Videos</a></li>
-            <li><a href="about.html" class="nav-item">about</a></li>>
+            <li><a href="about.html" class="nav-item">about</a></li>&gt;
             <li><a href="login.html" class="nav-item">Login</a></li>
         </ul>
     </nav>
-    <section class="hero-banner" id="home">
-  <div class="hero-content">
-    <h1>Rcatia's Mechanical World</h1>
-    <p>100% FDM Tested 3D Printable Models</p >
-    <a href=#models target="_blank" class="btn">View Rcatia models</a >
-  </div>
-</section>
+    
 
  <!-- 模型视频展示区域 -->
  
@@ -341,15 +333,7 @@ document.addEventListener('DOMContentLoaded', () => {
   })
 })
 </script>
-    <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const banner = document.querySelector('.hero-banner');
-    if (!banner) return;
-    window.addEventListener('scroll', () => {
-        const scrollY = window.pageYOffset * 0.3;
-        banner.style.transform = `translateY(${scrollY}px)`;
-    })
-})
-</script>
-</body>
-</html>
+    
+
+
+</body></html>
