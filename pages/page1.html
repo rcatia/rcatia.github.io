@@ -29,6 +29,18 @@ body {
             overflow-x: hidden;
         }
 
+/* 全站统一背景 */
+body {
+    background-color: var(--bg-main);
+    /* 叠加极淡的机械网格纹理，不抢内容风头 */
+    background-image: 
+        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    color: var(--text-primary);
+    min-height: 100vh;
+}
+
         /* 顶部固定导航栏 */
         .navbar {
              position: fixed;
@@ -192,19 +204,6 @@ body {
     font-size: 18px;
   }
 }
-
-/* 全站统一背景 */
-body {
-    background-color: var(--bg-main);
-    /* 叠加极淡的机械网格纹理，不抢内容风头 */
-    background-image: 
-        linear-gradient(rgba(0, 255, 136, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 255, 136, 0.03) 1px, transparent 1px);
-    background-size: 40px 40px;
-    color: var(--text-primary);
-    min-height: 100vh;
-}
-    
     
     </style>
  </head>
