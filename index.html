@@ -19,25 +19,18 @@ body {
 
 <!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
 <!-- Rcatia线上站点首屏背景视频 零错误版 -->
-<div class="video-container" style="max-width:100%;margin:0 auto;">
-    <video
-    autoplay
-    loop="loop"
-    muted=""
-    playsinline=""
-    webkit-playsinline=""
-    x5-playsinline=""
-    x5-video-player-type="h5"
-    x5-video-orientation="portrait"
-    style="width:100%;height:auto;display:block;"
-    controls=""
-    controlslist="nodownload">
-    <source src="/videos/showcase-main.mp4" type="video/mp4">
-    您的浏览器不支持HTML5视频，请尝试更新浏览器。
-</video>
-</div>
+<!DOCTYPE html> 
+<html> 
+<body> 
 
-<div class="video-container
+<video width="400" controls>
+  <source src="/i/video/shanghai.mp4" type="video/mp4">
+  <source src="/i/video/shanghai.ogg" type="video/ogg">
+  Your browser does not support HTML video.
+</video>
+
+</body> 
+</html>
 
 
     .hero-banner {
