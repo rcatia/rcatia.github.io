@@ -16,14 +16,34 @@ body {
 
 <!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
 <!-- Rcatia线上站点首屏背景视频 零错误版 -->
-<video width="400" controls>
-  <source src="/vdeos/showcase-main.mp4" type="video/mp4">
-  <source src="/i/video/shanghai.ogg" type="video/ogg">
-  Your browser does not support HTML video.
-</video>
-</body> 
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>首页视频演示</title>
+    <style>
+        /* 让视频自适应首页宽度，居中展示 */
+        .home-video {
+            max-width: 100%;
+            margin: 30px auto;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <h1>我的网站首页</h1>
+    <!-- 核心视频插入代码 -->
+    <video 
+        class="home-video"
+        controls
+        width="800"
+        poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg"
+        preload="metadata">
+        <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+        您的浏览器不支持HTML5视频，请更新浏览器后再尝试观看。
+    </video>
+</body>
 </html>
-
 
     .hero-banner {
   position: relative;
