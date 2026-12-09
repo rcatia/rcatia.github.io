@@ -12,6 +12,65 @@ body {
     overflow-x: hidden;
 }
 
+<!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码-1 -->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能网站首页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            padding: 0 20px;
+        }
+        /* 核心间距设置：视频区域和导航栏拉开80px的安全距离 */
+        .video-wrap {
+            margin-top: 80px;
+            display: flex;
+            justify-content: center;
+        }
+        .home-video {
+            max-width: 100%;
+            width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 6px 30px rgba(255,255,255,0.1);
+        }
+    </style>
+</head>
+<body>
+
+ <!-- 带间距的视频容器 -->
+    <div class="video-wrap">
+        <video
+            class="home-video"
+            autoplay
+            muted
+            loop
+            controls
+            preload="metadata"
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+            x5-video-player-type="h5"
+            controlslist="nodownload"
+            disablepictureinpicture>
+            <source src="/videos/home-videos.mp4" type="video/mp4">
+            您的浏览器不支持HTML5视频，请更新浏览器后再尝试观看。
+        </video>
+    </div>
+
+</body>
+</html>
+
+
+    
 
     <!-- 三列视频卡片父容器--N1 -->
 <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 80px auto 40px; padding: 0 20px;">
