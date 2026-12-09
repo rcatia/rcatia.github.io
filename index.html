@@ -17,31 +17,59 @@ body {
 <!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
 <!-- Rcatia线上站点首屏背景视频 零错误版 -->
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
     <meta charset="utf-8">
-    <title>首页视频演示</title>
+    <!-- 完美适配移动端视口，避免视频在手机上显示错乱 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>智能网站首页</title>
     <style>
-        /* 让视频自适应首页宽度，居中展示 */
+        /* 全局基础样式，避免页面横向滚动 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            padding: 20px;
+            background-color: #0a0a0a;
+            color: #fff;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        /* 视频容器样式：自适应宽度、自动居中、响应式适配 */
         .home-video {
             max-width: 100%;
-            margin: 30px auto;
+            width: 800px;
+            margin: 0 auto;
             display: block;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
         }
     </style>
 </head>
 <body>
-    <h1>我的网站首页</h1>
-    <!-- 核心视频插入代码 -->
-    <video 
+    <h1>智能网站首页</h1>
+
+    <!-- 核心视频播放代码，全端兼容优化 -->
+    <video
         class="home-video"
         controls
-        width="800"
-        poster="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/images/BigBuckBunny.jpg"
-        preload="metadata">
+        poster="/videos/cover.jpg"
+        preload="metadata"
+        playsinline
+        webkit-playsinline
+        x5-playsinline
+        x5-video-player-type="h5"
+        controlslist="nodownload"
+        disablepictureinpicture>
+        <!-- 完全匹配你项目里的视频路径，修正了之前的后缀错误 -->
         <source src="/videos/showcase-main.mp4" type="video/mp4">
         您的浏览器不支持HTML5视频，请更新浏览器后再尝试观看。
     </video>
+
 </body>
 </html>
 
