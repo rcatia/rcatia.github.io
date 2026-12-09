@@ -15,141 +15,89 @@ body {
             
 
 <!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
-<!-- Rcatia线上站点首屏背景视频 零错误版 -->
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
     <meta charset="utf-8">
-    <!-- 完美适配移动端视口，避免视频在手机上显示错乱 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>智能网站首页</title>
     <style>
-        /* 全局基础样式，避免页面横向滚动 */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
         body {
-            padding: 20px;
             background-color: #0a0a0a;
             color: #fff;
+            padding: 0 20px;
         }
-        h1 {
-            text-align: center;
-            margin-bottom: 30px;
+        /* 顶部导航栏基础样式 */
+        .top-nav {
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 30px;
+            padding: 0 40px;
+            background-color: #0a0a0a;
+            position: sticky;
+            top: 0;
+            z-index: 999;
         }
-        /* 视频容器样式：自适应宽度、自动居中、响应式适配 */
+        .top-nav a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+        /* 核心间距设置：视频区域和导航栏拉开80px的安全距离 */
+        .video-wrap {
+            margin-top: 80px;
+            display: flex;
+            justify-content: center;
+        }
         .home-video {
             max-width: 100%;
-            width: 800px;
-            margin: 0 auto;
-            display: block;
-            border-radius: 8px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            width: 900px;
+            border-radius: 12px;
+            box-shadow: 0 6px 30px rgba(255,255,255,0.1);
         }
     </style>
 </head>
 <body>
-    <h1>智能网站首页</h1>
+    <!-- 你的顶部导航栏 -->
+    <div class="top-nav">
+        <a href=" ">Home</a >
+        <a href="models.html">models</a >
+        <a href="videos.html">Videos</a >
+        <a href="about.html">about</a >
+        <a href="login.html">Login</a >
+    </div>
 
-    <!-- 核心视频播放代码，全端兼容优化 -->
-    <video
-        class="home-video"
-        controls
-        poster="/videos/cover.jpg"
-        preload="metadata"
-        playsinline
-        webkit-playsinline
-        x5-playsinline
-        x5-video-player-type="h5"
-        controlslist="nodownload"
-        disablepictureinpicture>
-        <!-- 完全匹配你项目里的视频路径，修正了之前的后缀错误 -->
-        <source src="/videos/showcase-main.mp4" type="video/mp4">
-        您的浏览器不支持HTML5视频，请更新浏览器后再尝试观看。
-    </video>
+    <!-- 带间距的视频容器 -->
+    <div class="video-wrap">
+        <video
+            class="home-video"
+            autoplay
+            muted
+            loop
+            controls
+            preload="metadata"
+            playsinline
+            webkit-playsinline
+            x5-playsinline
+            x5-video-player-type="h5"
+            controlslist="nodownload"
+            disablepictureinpicture>
+            <source src="/videos/showcase-main.mp4" type="video/mp4">
+            您的浏览器不支持HTML5视频，请更新浏览器后再尝试观看。
+        </video>
+    </div>
 
 </body>
 </html>
 
-    .hero-banner {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #0a0a0a;
-}
 
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hero-fallback {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  text-align: center;
-}
-
-/* 按钮样式，完全独立，不嵌套 */
-.btn {
-    all: unset !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 56px !important;
-    padding: 0 48px !important;
-    border-radius: 999px !important;
-    background-color: #ffc107 !important;
-    color: #fff !important;
-    font-size: 18px !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-    line-height: 1 !important;
-}
-/* 按钮悬浮效果 */
-.btn:hover {
-    background-color: #ff9a2e !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
-}
-.btn:hover {
-    background-color: #ff9a2e !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
-}
-} 
-        }
-        /* 视差滚动核心逻辑 */
-        .hero-banner {
-            will-change: transform;
-        }
     </style>
 <link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
         html,body {
