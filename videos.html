@@ -70,127 +70,171 @@ body {
 </html>
 
 
-<!-- 全局样式重置 彻底清零所有默认边距 -->
+
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { 
-    background: #121212; 
-    color: #fff; 
-    font-family: system-ui, -apple-system, sans-serif; 
-    padding: 0; 
-    margin: 0; 
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
   }
-  /* 三列卡片网格 紧凑等宽 */
+
+  body {
+    background: #121212;
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+
+  /* 三列紧凑网格 卡片间隙仅8px */
   .video-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
     max-width: 1400px;
-    margin: 20px auto 0;
+    margin: 20px auto;
     padding: 0 8px;
   }
-  /* 统一卡片规格 圆角+溢出裁剪 */
+
   .video-card {
     background: #222;
     border-radius: 12px;
     overflow: hidden;
   }
-  /* 点击封面 初始完全不加载B站播放器 */
-  .video-cover {
+
+  .video-player {
     display: block;
     width: 100%;
-    aspect-ratio: 4/3;
+    aspect-ratio: 4 / 3;
     background: #000;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 16px;
-    transition: background 0.2s ease;
   }
-  .video-cover:hover {
-    background: #1a1a1a;
-  }
-  /* 文字区域极致紧凑 砍掉所有多余留白 */
+
+  /* 文字区域极致紧凑 无多余留白 */
   .video-info {
     padding: 8px 12px;
-    color: #fff;
   }
+
   .video-info h3 {
     margin: 0 0 2px 0;
     font-size: 16px;
     font-weight: bold;
   }
+
   .video-info p {
     margin: 0;
     color: #aaa;
     font-size: 13px;
   }
+
+  /* 移动端自动适配 */
+  @media (max-width: 900px) {
+    .video-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .video-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
 
-<!-- 6张视频卡片 整齐排列 -->
 <div class="video-grid">
-  <!-- 机械教程1 -->
+  <!-- 卡片1 机械教程1 -->
   <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this, '替换成教程1的aid', '替换成教程1的bvid', '替换成教程1的cid')">
-      ▶ 点击播放 机械教程1
-    </div>
+    <video
+      class="video-player"
+      controls
+      preload="none"
+      crossorigin="anonymous"
+      poster="【替换成教程1封面网盘直链】"
+    >
+      <source src="【替换成教程1视频网盘直链】" type="video/mp4">
+    </video>
     <div class="video-info">
       <h3>机械教程1</h3>
       <p>联动夹具结构演示</p >
     </div>
   </div>
 
-  <!-- 机械教程2 -->
+  <!-- 卡片2 机械教程2 -->
   <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this, '替换成教程2的aid', '替换成教程2的bvid', '替换成教程2的cid')">
-      ▶ 点击播放 机械教程2
-    </div>
+    <video
+      class="video-player"
+      controls
+      preload="none"
+      crossorigin="anonymous"
+      poster="【替换成教程2封面网盘直链】"
+    >
+      <source src="【替换成教程2视频网盘直链】" type="video/mp4">
+    </video>
     <div class="video-info">
       <h3>机械教程2</h3>
       <p>传动机构拆解教程</p >
     </div>
   </div>
 
-  <!-- 机械教程3 -->
+  <!-- 卡片3 机械教程3 -->
   <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this, '替换成教程3的aid', '替换成教程3的bvid', '替换成教程3的cid')">
-      ▶ 点击播放 机械教程3
-    </div>
+    <video
+      class="video-player"
+      controls
+      preload="none"
+      crossorigin="anonymous"
+      poster="【替换成教程3封面网盘直链】"
+    >
+      <source src="【替换成教程3视频网盘直链】" type="video/mp4">
+    </video>
     <div class="video-info">
       <h3>机械教程3</h3>
       <p>3D打印装配演示</p >
     </div>
   </div>
 
-  <!-- 机械教程4 -->
+  <!-- 卡片4 机械教程4 -->
   <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this, '替换成教程4的aid', '替换成教程4的bvid', '替换成教程4的cid')">
-      ▶ 点击播放 机械教程4
-    </div>
+    <video
+      class="video-player"
+      controls
+      preload="none"
+      crossorigin="anonymous"
+      poster="【替换成教程4封面网盘直链】"
+    >
+      <source src="【替换成教程4视频网盘直链】" type="video/mp4">
+    </video>
     <div class="video-info">
       <h3>机械教程4</h3>
       <p>自定义零件建模教程</p >
     </div>
   </div>
 
-  <!-- 机械教程5 -->
+  <!-- 卡片5 机械教程5 -->
   <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this, '替换成教程5的aid', '替换成教程5的bvid', '替换成教程5的cid')">
-      ▶ 点击播放 机械教程5
-    </div>
+    <video
+      class="video-player"
+      controls
+      preload="none"
+      crossorigin="anonymous"
+      poster="【替换成教程5封面网盘直链】"
+    >
+      <source src="【替换成教程5视频网盘直链】" type="video/mp4">
+    </video>
     <div class="video-info">
       <h3>机械教程5</h3>
       <p>运动仿真模拟演示</p >
     </div>
   </div>
 
-  <!-- 机械教程6 -->
+  <!-- 卡片6 机械教程6 -->
   <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this, '替换成教程6的aid', '替换成教程6的bvid', '替换成教程6的cid')">
-      ▶ 点击播放 机械教程6
-    </div>
+    <video
+      class="video-player"
+      controls
+      preload="none"
+      crossorigin="anonymous"
+      poster="【替换成教程6封面网盘直链】"
+    >
+      <source src="【替换成教程6视频网盘直链】" type="video/mp4">
+    </video>
     <div class="video-info">
       <h3>机械教程6</h3>
       <p>工程图出图规范教程</p >
@@ -198,298 +242,8 @@ body {
   </div>
 </div>
 
-<script>
-// 点击封面才动态注入B站移动端播放器 无引导条+自动播放
-function loadVideo(el, aid, bvid, cid) {
-  el.outerHTML = `<iframe 
-    src="//www.bilibili.com/blackboard/html5mobileplayer.html?aid=${aid}&bvid=${bvid}&cid=${cid}&page=1&autoplay=1&danmaku=0&high_quality=1"
-    scrolling="no"
-    border="0"
-    frameborder="no"
-    style="display:block; width:100%; aspect-ratio:4/3;"
-    allowfullscreen="true"
-    sandbox="allow-same-origin allow-forms allow-scripts"
-  ></iframe>`;
-}
-</script>
 
 
-<!-- 全局重置 消除所有默认边距 -->
-<style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { background: #121212; color: #fff; font-family: system-ui; padding: 0; margin: 0; }
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    max-width: 1400px;
-    margin: 20px auto 0;
-    padding: 0 8px;
-  }
-  .video-card {
-    background: #222;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-  .video-cover {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4/3;
-    background: #000;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 16px;
-  }
-  .video-info {
-    padding: 8px 12px;
-    color: #fff;
-  }
-  .video-info h3 {
-    margin: 0 0 2px 0;
-    font-size: 16px;
-    font-weight: bold;
-  }
-  .video-info p {
-    margin: 0;
-    color: #aaa;
-    font-size: 13px;
-  }
-</style>
-
-<!-- 视频卡片网格 -->
-<div class="video-grid">
-  <!-- 机械教程1 点击才加载视频 绝对不会自动播放 -->
-  <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this)">
-      ▶ 点击播放 机械教程1
-    </div>
-    <div class="video-info">
-      <h3>机械教程1</h3>
-      <p>联动夹具结构演示</p >
-    </div>
-  </div>
-
-  <!-- 机械教程2 -->
-  <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this)">
-      ▶ 点击播放 机械教程2
-    </div>
-    <div class="video-info">
-      <h3>机械教程2</h3>
-      <p>传动机构拆解教程</p >
-    </div>
-  </div>
-
-  <!-- 机械教程3 -->
-  <div class="video-card">
-    <div class="video-cover" onclick="loadVideo(this)">
-      ▶ 点击播放 机械教程3
-    </div>
-    <div class="video-info">
-      <h3>机械教程3</h3>
-      <p>3D打印装配演示</p >
-    </div>
-  </div>
-</div>
-
-<script>
-// 点击封面才动态插入B站播放器 从根源上不可能自动播放
-function loadVideo(el) {
-  el.outerHTML = `<iframe src="//player.bilibili.com/player.html?isOutside=true&aid=替换成你的视频aid&autoplay=1&danmaku=0&high_quality=1" scrolling="no" border="0" frameborder="no" style="display:block; width: 100%; aspect-ratio: 4/3;" allowfullscreen="true" sandbox="allow-same-origin allow-forms allow-scripts"></iframe>`;
-}
-</script
-
-
-    
-
-    <!-- 三列视频卡片父容器--N1 -->
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 1000px; margin: 20px auto 20px; padding: 0 10px;place-items:center;">
-  <!-- 视频卡片1 -->
-  <div style="background: #222; border-radius: 8px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117455443730232&bvid=BV1PsJe6XE7e&cid=42816178541&p=1"&autoplay="0" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 5px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 5px;">机械教程1</h3>
-      <p style="margin: 0; color: #aaa; font-size: 5px;">联动夹具结构演示</p >
-    </div>
-  </div>
-
-  <!-- 视频卡片2 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;place-items:center;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117444035219785&bvid=BV1wDJy61EcF&cid=42761915111&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 5px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 5px;">机械教程2</h3>
-      <p style="margin: 0; color: #aaa; font-size: 5px;">传动机构拆解教程</p >
-    </div>
-  </div>
-
-  <!-- 视频卡片3 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;place-items:center;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 5px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 5px;">机械教程3</h3>
-      <p style="margin: 0; color: #aaa; font-size: 5px;">3D打印装配演示</p >
-    </div>
-  </div>
-</div>
-
- <!-- 三列视频卡片父容器--N2 -->
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 80px auto 40px; padding: 0 20px;place-items:center;">
-  <!-- 视频卡片1 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程1</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">联动夹具结构演示</p >
-    </div>
-  </div>
-
-  <!-- 视频卡片2 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程2</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">传动机构拆解教程</p >
-    </div>
-  </div>
-
-  <!-- 视频卡片3 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程3</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">3D打印装配演示</p >
-    </div>
-  </div>
-</div>
-
-
-    <!-- 三列视频卡片父容器--N3 -->
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 80px auto 40px; padding: 0 20px;">
-  <!-- 视频卡片1 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程1</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">联动夹具结构演示</p >
-    </div>
-  </div>
-
-  <!-- 视频卡片2 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程2</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">传动机构拆解教程</p >
-    </div>
-  </div>
-
-  <!-- 视频卡片3 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程3</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">3D打印装配演示</p >
-    </div>
-  </div>
-</div>
-
-
-    <!-- 三列视频卡片父容器--N4 -->
-<div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 1000px; margin: 80px auto 40px; padding: 0 20px;">
-  <!-- 视频卡片1 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程1</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">联动夹具结构演示</p >
-    </div>
-  </div>
-
-  <!-- 视频卡片2 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程2</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">传动机构拆解教程</p >
-    </div>
-  </div>
-
-  <!-- 视频卡片3 -->
-  <div style="background: #222; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.3); transition: all 0.3s ease;">
-    <div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%;">
-      <iframe 
-        src="//player.bilibili.com/player.html?isOutside=true&aid=117631990372316&bvid=BV1xos66XENx&cid=43686495856&p=1" scrolling="no" border="0" frameborder="no" framespacing="0" allowfullscreen="true"></iframe>
-      </iframe>
-    </div>
-    <div style="padding: 18px; color: #fff;">
-      <h3 style="margin: 0 0 8px 0; font-size: 18px;">机械教程3</h3>
-      <p style="margin: 0; color: #aaa; font-size: 14px;">3D打印装配演示</p >
-    </div>
-  </div>
-</div>
-
-
-
-    
-
-<style>
-  @media (max-width: 768px) {
-    div[style*="grid-template-columns: repeat(3, 1fr)"] {
-      grid-template-columns: 1fr !important;
-    }
-  }
-  div[style*="transition: all 0.3s ease"]:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35) !important;
-  }
-</style
 
 
 <link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
