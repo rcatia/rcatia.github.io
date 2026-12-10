@@ -280,6 +280,19 @@ body {
     </div>
   </div>
 
+    <!-- 移动端自动适配：768px以下自动变成1列 -->
+<style>
+  @media (max-width: 768px) {
+    div[style*="grid-template-columns: repeat(3, 1fr)"] {
+      grid-template-columns: 1fr !important;
+    }
+  }
+  div[style*="transition: all 0.3s ease"]:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3) !important;
+  }
+</style
+
 
 
 
