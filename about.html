@@ -380,10 +380,10 @@ function renderStatsBoard() {
   }).join('');
 }
 
-// 页面加载完成自动渲染排行榜
+// Ranking of Most Popular Tutorials Across the Site
 window.addEventListener('load', renderStatsBoard);
 
-// 每次点击跳转后自动刷新排行榜
+// Automatically refresh the leaderboard after each click-through.
 document.querySelectorAll('a[href*="bilibili.com"]').forEach(link => {
   link.addEventListener('click', () => {
     setTimeout(renderStatsBoard, 200);
