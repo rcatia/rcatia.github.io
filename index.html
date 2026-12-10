@@ -13,93 +13,21 @@
 body {
     overflow-x: hidden;
 }
-        /* Hero首屏大图 完整整合样式 */  
-        .hero-banner {
-            
-
-<!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
-<!-- Rcatia线上站点首屏背景视频 零错误版 -->
-
 
     .hero-banner {
-  position: relative;
-  width: 100%;
-  height: 100vh;
-  overflow: hidden;
-  background-color: #0a0a0a;
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background-color: #0a0a0a;
+    /* 新增：低透明度品牌背景图 */
+    background-image: url('./rcatia-banner.webp');
+    background-size: 60% auto;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.92;
 }
-
-.hero-video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  z-index: 0;
-  pointer-events: none;
-}
-
-.hero-fallback {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.5);
-  z-index: 1;
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #ffffff;
-  text-align: center;
-}
-
-/* 按钮样式，完全独立，不嵌套 */
-.btn {
-    all: unset !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    height: 56px !important;
-    padding: 0 48px !important;
-    border-radius: 999px !important;
-    background-color: #ffc107 !important;
-    color: #fff !important;
-    font-size: 18px !important;
-    font-weight: 600 !important;
-    white-space: nowrap !important;
-    line-height: 1 !important;
-}
-/* 按钮悬浮效果 */
-.btn:hover {
-    background-color: #ff9a2e !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
-}
-.btn:hover {
-    background-color: #ff9a2e !important;
-    transform: translateY(-3px) !important;
-    box-shadow: 0 0 30px rgba(255, 122, 0, 0.9) !important;
-}
-} 
-        }
-        /* 视差滚动核心逻辑 */
-        .hero-banner {
-            will-change: transform;
-        }
-    </style>
-</head>
+    
     <!-- 站点图标 -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
