@@ -1,7 +1,6 @@
-<html lang="zh-CN"><head>
-
-
-
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
@@ -16,56 +15,32 @@ body {
 }
         /* Hero首屏大图 完整整合样式 */  
         .hero-banner {
+            
 
-
-<!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码-1 -->
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>智能网站首页</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-        body {
-            background-color: #0a0a0a;
-            color: #fff;
-            padding: 0 20px;
-        }
-        /* 核心间距设置：视频区域和导航栏拉开80px的安全距离 */
-        .video-wrap {
-            margin-top: 80px;
-            display: flex;
-            justify-content: center;
-        }
-        .home-video {
-            max-width: 100%;
-            width: 900px;
-            border-radius: 12px;
-            box-shadow: 0 6px 30px rgba(255,255,255,0.1);
-        }
-    </style>
-</head>
-<body>
- <!-- 带间距的视频容器 -->
-    <div class="video-wrap">
-        <video class="home-video" autoplay="" muted="" loop="" controls="" preload="metadata" playsinline="" webkit-playsinline="" x5-playsinline="" x5-video-player-type="h5" controlslist="nodownload" disablepictureinpicture="">
-            <source src="/videos/home-videos.mp4" type="video/mp4">
-            您的浏览器不支持HTML5视频，请更新浏览器后再尝试观看。
-        </video>
-    </div>
 <!-- 直接全选粘贴到.hero-banner标签内部最开头，覆盖所有旧的视频相关代码 -->
 <!-- Rcatia线上站点首屏背景视频 零错误版 -->
- 
- 
- 
+<!DOCTYPE html> 
+<html> 
+<body> 
 
-<div style="position: relative; width: 100%; height: 0; padding-bottom: 56.25%; margin: 20px 0;">
-  </div>
+<video width="400" controls>
+  <source src="/i/video/shanghai.mp4" type="video/mp4">
+  <source src="/i/video/shanghai.ogg" type="video/ogg">
+  Your browser does not support HTML video.
+</video>
+
+</body> 
+</html>
+
+
+    .hero-banner {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background-color: #0a0a0a;
+}
+
 .hero-video {
   position: absolute;
   inset: 0;
@@ -102,8 +77,6 @@ body {
   text-align: center;
 }
 
-    
-<link rel="icon" href="/favicon.ico" type="image/x-icon"><style>
 /* 按钮样式，完全独立，不嵌套 */
 .btn {
     all: unset !important;
@@ -138,7 +111,7 @@ body {
             will-change: transform;
         }
     </style>
-
+</head>
     <!-- 站点图标 -->
     <link rel="icon" href="/favicon.ico" type="image/x-icon">
     <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
@@ -187,7 +160,6 @@ body {
         }
 
         .site-logo {
-            height: 25px;
             height: 30px;
             width: auto;
             object-fit: contain;
@@ -330,44 +302,33 @@ body {
   }
 }
     </style>
-    <!-- 站点图标 -->
-    
-    
-    
- 
-    
- 
-
+ </head>
+<body>
     <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
     <nav class="navbar">
     <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
     <a href="#models" class="logo-link">
             <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
             <img src="./images/icons/rcatia-logo.gif" alt="Rcatia" class="site-logo">
-         </a>
-         
+         </a >
         <ul class="nav-menu">
-            <li><a href="#home" class="nav-item">Home</a></li>
-            <li><a href="./pages/page1.html" class="nav-item">Models</a></li>
-            <li><a href="#home" class="nav-item">Home</a></li>
+            <li><a href="#home" class="nav-item">Home</a ></li>
             <li><a href="./pages/page1.html" class="nav-item">models</a></li>
             <li><a href="videos.html" class="nav-item">Videos</a></li>
-            <li><a href="about.html" class="nav-item">About</a></li>
-            <li><a href="about.html" class="nav-item">about</a></li>&gt;
+            <li><a href="about.html" class="nav-item">about</a></li>>
             <li><a href="login.html" class="nav-item">Login</a></li>
         </ul>
     </nav>
-    
-    <section class="hero-banner" id="home" style="transform: translateY(240px);">
+    <section class="hero-banner" id="home">
   <div class="hero-content">
     <h1>Rcatia's Mechanical World</h1>
-    <p>100% FDM Tested 3D Printable Models</p>
-    <a href="#models" target="_blank" class="btn">View Rcatia models</a>
+    <p>100% FDM Tested 3D Printable Models</p >
+    <a href=#models target="_blank" class="btn">View Rcatia models</a >
   </div>
 </section>
 
  <!-- 模型视频展示区域 -->
-
+ 
 
 <script>
 // 顶部Hero横幅视差滚动效果
@@ -379,9 +340,7 @@ document.addEventListener('DOMContentLoaded', () => {
     banner.style.transform = `translateY(${scrollY * 0.3}px)`;
   })
 })
-    
 </script>
-
     <script>
 document.addEventListener('DOMContentLoaded', () => {
     const banner = document.querySelector('.hero-banner');
@@ -392,6 +351,5 @@ document.addEventListener('DOMContentLoaded', () => {
     })
 })
 </script>
-
-
-</body></html>
+</body>
+</html>
