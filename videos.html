@@ -880,7 +880,43 @@ document.addEventListener('DOMContentLoaded', () => {
         banner.style.transform = `translateY(${scrollY}px)`;
     })
 })
+
+
+<script>
+// 初始化点击统计，用浏览器本地存储持久化数据
+const clickStats = JSON.parse(localStorage.getItem('videoClickStats') || '{}');
+
+// 给所有跳转链接绑定点击事件
+document.querySelectorAll('a[href*="bilibili.com"]').forEach((link, index) => {
+    // 给每个链接自动分配唯一标识，用卡片标题当统计名称
+    const videoName = link.closest('.video-item').querySelector('h3').innerText || `教程卡片${index+1}`;
+    
+    // 初始化该教程的点击数
+    if (!clickStats[videoName]) clickStats[videoName] = 0;
+
+    link.addEventListener('click', () => {
+        // 点击数+1，立刻保存到本地存储
+        clickStats[videoName] += 1;
+        localStorage.setItem('videoClickStats', JSON.stringify(clickStats));
+        
+        // 点击后立刻弹出实时统计面板，不用后台也能看数据
+        setTimeout(() => {
+            console.table(clickStats);
+            alert(`✅ 点击已记录！当前《${videoName}》总点击数：${clickStats[videoName]}\n打开F12控制台就能看到完整排行榜`);
+        }, 100);
+    });
+});
+
+// 页面加载完成自动在控制台输出完整点击排行榜
+window.addEventListener('load', () => {
+    console.log('📊 全站教程点击排行榜：');
+    console.table(Object.entries(clickStats).sort((a,b) => b - a));
+});
+
+
+        
 </script>
+
 </body>
 </html>
 
