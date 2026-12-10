@@ -70,6 +70,150 @@ body {
 </html>
 
 
+<!-- 全局样式重置 彻底清零所有默认边距 -->
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { 
+    background: #121212; 
+    color: #fff; 
+    font-family: system-ui, -apple-system, sans-serif; 
+    padding: 0; 
+    margin: 0; 
+  }
+  /* 三列卡片网格 紧凑等宽 */
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    max-width: 1400px;
+    margin: 20px auto 0;
+    padding: 0 8px;
+  }
+  /* 统一卡片规格 圆角+溢出裁剪 */
+  .video-card {
+    background: #222;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  /* 点击封面 初始完全不加载B站播放器 */
+  .video-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4/3;
+    background: #000;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 16px;
+    transition: background 0.2s ease;
+  }
+  .video-cover:hover {
+    background: #1a1a1a;
+  }
+  /* 文字区域极致紧凑 砍掉所有多余留白 */
+  .video-info {
+    padding: 8px 12px;
+    color: #fff;
+  }
+  .video-info h3 {
+    margin: 0 0 2px 0;
+    font-size: 16px;
+    font-weight: bold;
+  }
+  .video-info p {
+    margin: 0;
+    color: #aaa;
+    font-size: 13px;
+  }
+</style>
+
+<!-- 6张视频卡片 整齐排列 -->
+<div class="video-grid">
+  <!-- 机械教程1 -->
+  <div class="video-card">
+    <div class="video-cover" onclick="loadVideo(this, '替换成教程1的aid', '替换成教程1的bvid', '替换成教程1的cid')">
+      ▶ 点击播放 机械教程1
+    </div>
+    <div class="video-info">
+      <h3>机械教程1</h3>
+      <p>联动夹具结构演示</p >
+    </div>
+  </div>
+
+  <!-- 机械教程2 -->
+  <div class="video-card">
+    <div class="video-cover" onclick="loadVideo(this, '替换成教程2的aid', '替换成教程2的bvid', '替换成教程2的cid')">
+      ▶ 点击播放 机械教程2
+    </div>
+    <div class="video-info">
+      <h3>机械教程2</h3>
+      <p>传动机构拆解教程</p >
+    </div>
+  </div>
+
+  <!-- 机械教程3 -->
+  <div class="video-card">
+    <div class="video-cover" onclick="loadVideo(this, '替换成教程3的aid', '替换成教程3的bvid', '替换成教程3的cid')">
+      ▶ 点击播放 机械教程3
+    </div>
+    <div class="video-info">
+      <h3>机械教程3</h3>
+      <p>3D打印装配演示</p >
+    </div>
+  </div>
+
+  <!-- 机械教程4 -->
+  <div class="video-card">
+    <div class="video-cover" onclick="loadVideo(this, '替换成教程4的aid', '替换成教程4的bvid', '替换成教程4的cid')">
+      ▶ 点击播放 机械教程4
+    </div>
+    <div class="video-info">
+      <h3>机械教程4</h3>
+      <p>自定义零件建模教程</p >
+    </div>
+  </div>
+
+  <!-- 机械教程5 -->
+  <div class="video-card">
+    <div class="video-cover" onclick="loadVideo(this, '替换成教程5的aid', '替换成教程5的bvid', '替换成教程5的cid')">
+      ▶ 点击播放 机械教程5
+    </div>
+    <div class="video-info">
+      <h3>机械教程5</h3>
+      <p>运动仿真模拟演示</p >
+    </div>
+  </div>
+
+  <!-- 机械教程6 -->
+  <div class="video-card">
+    <div class="video-cover" onclick="loadVideo(this, '替换成教程6的aid', '替换成教程6的bvid', '替换成教程6的cid')">
+      ▶ 点击播放 机械教程6
+    </div>
+    <div class="video-info">
+      <h3>机械教程6</h3>
+      <p>工程图出图规范教程</p >
+    </div>
+  </div>
+</div>
+
+<script>
+// 点击封面才动态注入B站移动端播放器 无引导条+自动播放
+function loadVideo(el, aid, bvid, cid) {
+  el.outerHTML = `<iframe 
+    src="//www.bilibili.com/blackboard/html5mobileplayer.html?aid=${aid}&bvid=${bvid}&cid=${cid}&page=1&autoplay=1&danmaku=0&high_quality=1"
+    scrolling="no"
+    border="0"
+    frameborder="no"
+    style="display:block; width:100%; aspect-ratio:4/3;"
+    allowfullscreen="true"
+    sandbox="allow-same-origin allow-forms allow-scripts"
+  ></iframe>`;
+}
+</script>
+
+
 <!-- 全局重置 消除所有默认边距 -->
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
