@@ -378,20 +378,7 @@ function renderStatsBoard() {
       </div>
     `;
   }).join('');
-}
-
-// Ranking of Most Popular Tutorials Across the Site
-window.addEventListener('load', renderStatsBoard);
-
-// Automatically refresh the leaderboard after each click-through.
-document.querySelectorAll('a[href*="bilibili.com"]').forEach(link => {
-  link.addEventListener('click', () => {
-    setTimeout(renderStatsBoard, 200);
-  });
-});
-</script
-
-    
+} 
 
     <!-- 底部版权标注 -->
 <footer style="text-align: center; padding: 20px 0; color: #7f8c8d; font-size: 0.9rem;">
