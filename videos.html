@@ -70,177 +70,174 @@ body {
 </html>
 
 
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3列4行视频展示页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        /* 核心3列4行网格布局 */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            max-width: 1600px;
+            margin: 0 auto;
+        }
+        .video-item {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            background-color: #000;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+        }
+        .video-item iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="video-grid">
+        <!-- 第1行 第1个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第1个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        <!-- 第1行 第2个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第2个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        <!-- 第1行 第3个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第3个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
 
-<style>
-  * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-  }
+        <!-- 第2行 第4个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第4个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        <!-- 第2行 第5个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第5个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        <!-- 第2行 第6个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第6个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
 
-  body {
-    background: #121212;
-    color: #fff;
-    font-family: system-ui, -apple-system, sans-serif;
-  }
+        <!-- 第3行 第7个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第7个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        <!-- 第3行 第8个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第8个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        <!-- 第3行 第9个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第9个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
 
-  /* 三列紧凑网格 卡片间隙仅8px */
-  .video-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    max-width: 1400px;
-    margin: 20px auto;
-    padding: 0 8px;
-  }
-
-  .video-card {
-    background: #222;
-    border-radius: 12px;
-    overflow: hidden;
-  }
-
-  .video-player {
-    display: block;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    background: #000;
-  }
-
-  /* 文字区域极致紧凑 无多余留白 */
-  .video-info {
-    padding: 8px 12px;
-  }
-
-  .video-info h3 {
-    margin: 0 0 2px 0;
-    font-size: 16px;
-    font-weight: bold;
-  }
-
-  .video-info p {
-    margin: 0;
-    color: #aaa;
-    font-size: 13px;
-  }
-
-  /* 移动端自动适配 */
-  @media (max-width: 900px) {
-    .video-grid {
-      grid-template-columns: repeat(2, 1fr);
-    }
-  }
-
-  @media (max-width: 600px) {
-    .video-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-</style>
-
-<div class="video-grid">
-  <!-- 卡片1 机械教程1 -->
-  <div class="video-card">
-    <video
-      class="video-player"
-      controls
-      preload="none"
-      crossorigin="anonymous"
-      poster="【替换成教程1封面网盘直链】"
-    >
-      <source src="【替换成教程1视频网盘直链】" type="video/mp4">
-    </video>
-    <div class="video-info">
-      <h3>机械教程1</h3>
-      <p>联动夹具结构演示</p >
+        <!-- 第4行 第10个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第10个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        <!-- 第4行 第11个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第11个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
+        <!-- 第4行 第12个视频 -->
+        <div class="video-item">
+            <iframe 
+                src="替换成你的第12个YouTube嵌入地址"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
+        </div>
     </div>
-  </div>
+</body>
+</html
 
-  <!-- 卡片2 机械教程2 -->
-  <div class="video-card">
-    <video
-      class="video-player"
-      controls
-      preload="none"
-      crossorigin="anonymous"
-      poster="【替换成教程2封面网盘直链】"
-    >
-      <source src="【替换成教程2视频网盘直链】" type="video/mp4">
-    </video>
-    <div class="video-info">
-      <h3>机械教程2</h3>
-      <p>传动机构拆解教程</p >
-    </div>
-  </div>
-
-  <!-- 卡片3 机械教程3 -->
-  <div class="video-card">
-    <video
-      class="video-player"
-      controls
-      preload="none"
-      crossorigin="anonymous"
-      poster="【替换成教程3封面网盘直链】"
-    >
-      <source src="【替换成教程3视频网盘直链】" type="video/mp4">
-    </video>
-    <div class="video-info">
-      <h3>机械教程3</h3>
-      <p>3D打印装配演示</p >
-    </div>
-  </div>
-
-  <!-- 卡片4 机械教程4 -->
-  <div class="video-card">
-    <video
-      class="video-player"
-      controls
-      preload="none"
-      crossorigin="anonymous"
-      poster="【替换成教程4封面网盘直链】"
-    >
-      <source src="【替换成教程4视频网盘直链】" type="video/mp4">
-    </video>
-    <div class="video-info">
-      <h3>机械教程4</h3>
-      <p>自定义零件建模教程</p >
-    </div>
-  </div>
-
-  <!-- 卡片5 机械教程5 -->
-  <div class="video-card">
-    <video
-      class="video-player"
-      controls
-      preload="none"
-      crossorigin="anonymous"
-      poster="【替换成教程5封面网盘直链】"
-    >
-      <source src="【替换成教程5视频网盘直链】" type="video/mp4">
-    </video>
-    <div class="video-info">
-      <h3>机械教程5</h3>
-      <p>运动仿真模拟演示</p >
-    </div>
-  </div>
-
-  <!-- 卡片6 机械教程6 -->
-  <div class="video-card">
-    <video
-      class="video-player"
-      controls
-      preload="none"
-      crossorigin="anonymous"
-      poster="【替换成教程6封面网盘直链】"
-    >
-      <source src="【替换成教程6视频网盘直链】" type="video/mp4">
-    </video>
-    <div class="video-info">
-      <h3>机械教程6</h3>
-      <p>工程图出图规范教程</p >
-    </div>
-  </div>
-</div>
 
 
 
