@@ -342,6 +342,57 @@ body {
         </ul>
     </nav>
 
+<!-- 可视化点击统计面板 -->
+<div style="margin: 30px auto; max-width: 800px; padding: 20px; background: #1a1a1a; border-radius: 12px; color: #fff;">
+  <h3 style="margin: 0 0 20px 0; font-size: 20px; text-align: center;">🔥 全站热门教程点击排行榜</h3>
+  <div id="statsBoard" style="display: flex; flex-direction: column; gap: 12px;">
+    <div style="text-align: center; color: #aaa;">暂无点击数据，快去点击教程卡片生成数据吧~</div>
+  </div>
+</div>
+
+    
+
+<script>
+// 复用之前的本地存储统计数据
+const clickStats = JSON.parse(localStorage.getItem('videoClickStats') || '{}');
+const boardEl = document.getElementById('statsBoard');
+
+// 渲染排行榜函数
+function renderStatsBoard() {
+  // 把数据按点击数从高到低排序
+  const sortedList = Object.entries(clickStats).sort((a, b) => b - a);
+  
+  if (sortedList.length === 0) {
+    boardEl.innerHTML = `<div style="text-align: center; color: #aaa;">暂无点击数据，快去点击教程卡片生成数据吧~</div>`;
+    return;
+  }
+
+  // 生成排行榜HTML
+  boardEl.innerHTML = sortedList.map((item, index) => {
+    const rankIcon = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : `${index+1}.`;
+    return `
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px; background: #2a2a2a; border-radius: 8px;">
+        <span style="font-size: 18px; min-width: 30px;">${rankIcon}</span>
+        <span style="flex: 1; font-size: 15px;">${item}</span>
+        <span style="color: #ffd700; font-weight: bold;">${item} 次点击</span>
+      </div>
+    `;
+  }).join('');
+}
+
+// 页面加载完成自动渲染排行榜
+window.addEventListener('load', renderStatsBoard);
+
+// 每次点击跳转后自动刷新排行榜
+document.querySelectorAll('a[href*="bilibili.com"]').forEach(link => {
+  link.addEventListener('click', () => {
+    setTimeout(renderStatsBoard, 200);
+  });
+});
+</script
+
+    
+
     <!-- 底部版权标注 -->
 <footer style="text-align: center; padding: 20px 0; color: #7f8c8d; font-size: 0.9rem;">
 © 2026 Rcatia | Mechanical Design Studio
