@@ -280,8 +280,11 @@ body {
         }
 
         /* 卡片底部信息区 */
-        .single-card-wrap {
-            margin-bottom: 24px; /* 上下卡片之间的间距，数值越大间隙越宽 */
+       /* 卡片父容器统一控制间隙，100%生效 */
+         .card-container {
+             display: flex;
+             flex-direction: column;
+             gap: 24px;
         }
         .card-info {
             padding: 24px;
@@ -336,7 +339,8 @@ body {
     </style>
 
 <!-- 单卡片核心区域，没有任何多余元素-1-->
-<div class="single-card-wrap">
+<div class="card-container">  
+ <div class="single-card-wrap">
     <div class="model-card">
         <div class="card-thumb">
             <!-- 替换成你自己的模型预览图路径 -->
