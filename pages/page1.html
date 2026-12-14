@@ -281,11 +281,11 @@ body {
 
         /* 卡片底部信息区 */
        /* 卡片父容器统一控制间隙，100%生效 */
-         .card-container {
-             display: flex;
-             flex-direction: column;
-             gap: 50px;
-             margin-bottom:50px !important;
+         /* 强制给所有卡片加底部间隙，优先级拉满 */
+         .single-card-wrap {
+            margin-bottom: 45px !important;
+            display: block !important;
+            overflow: visible !important;
         }
         .card-info {
             padding: 24px;
