@@ -377,14 +377,116 @@ body {
            </a>
       </div>
 
-<script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
-<model-viewer 
-  src="你的模型.glb"
-  style="width:100%;height:80vh;"
-  camera-controls
-  auto-rotate
-  shadow-intensity="1">
-</model-viewer>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D模型展示</title>
+  <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: sans-serif; background: #f5f5f5; padding: 20px; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+
+    /* 3D模型区 */
+    model-viewer {
+      width: 100%;
+      height: 500px;
+      background: #fff;
+      border-radius: 12px;
+    }
+
+    /* 切换按钮 */
+    .tabs { display: flex; gap: 10px; margin: 15px 0; }
+    .tabs button {
+      padding: 8px 20px;
+      border: none;
+      border-radius: 8px;
+      background: #ddd;
+      cursor: pointer;
+    }
+    .tabs button.active { background: #1a73e8; color: #fff; }
+
+    /* 视频和图片区，默认隐藏 */
+    .panel { display: none; }
+    .panel.show { display: block; }
+    video { width: 100%; border-radius: 12px; }
+
+    /* 细节图网格 */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .gallery img {
+      width: 100%;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+
+    <!-- 3D模型：可拖拽旋转、自动转 -->
+    <model-viewer
+      id="viewer"
+      src="models/product.glb"
+      camera-controls
+      auto-rotate
+      shadow-intensity="1"
+      poster="images/detail1.jpg">
+    </model-viewer>
+
+    <!-- 切换按钮 -->
+    <div class="tabs">
+      <button class="active" onclick="showTab('model', this)">3D预览</button>
+      <button onclick="showTab('video', this)">展示视频</button>
+      <button onclick="showTab('gallery', this)">细节图</button>
+    </div>
+
+    <!-- 视频 -->
+    <div id="video" class="panel">
+      
+::ml-video{src="videos/show.mp4"}
+
+    </div>
+
+    <!-- 细节图 -->
+    <div id="gallery" class="panel">
+      <div class="gallery">
+        < img src="images/detail1.jpg" onclick="zoom(this.src)">
+        < img src="images/detail2.jpg" onclick="zoom(this.src)">
+        < img src="images/detail3.jpg" onclick="zoom(this.src)">
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    function showTab(name, btn) {
+      // 隐藏所有面板
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('show'));
+      document.getElementById('viewer').style.display = 'none';
+      // 显示选中的
+      if (name === 'model') {
+        document.getElementById('viewer').style.display = 'block';
+      } else {
+        document.getElementById(name).classList.add('show');
+      }
+      // 按钮高亮
+      document.querySelectorAll('.tabs button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    // 点图放大
+    function zoom(src) {
+      window.open(src, '_blank');
+    }
+  </script>
+</body>
+</html
 
         
     </body>
