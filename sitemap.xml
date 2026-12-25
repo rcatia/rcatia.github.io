@@ -1,38 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  
-    https://rcatia.com/</loc>
-    weekly</changefreq>
-    0.8</priority>
-  </url>
-  
-    https://rcatia.com/models.html</loc>
-    weekly</changefreq>
-    0.7</priority>
-  </url>
-  
-    https://rcatia.com/videos.html</loc>
-    weekly</changefreq>
-    0.7</priority>
-  </url>
-  
-    https://rcatia.com/commissions.html</loc>
-    monthly</changefreq>
-    0.6</priority>
-  </url>
-  
-    https://rcatia.com/blog.html</loc>
-    weekly</changefreq>
-    0.6</priority>
-  </url>
-  
-    https://rcatia.com/about.html</loc>
-    monthly</changefreq>
-    0.5</priority>
-  </url>
-  
-    https://rcatia.com/contact.html</loc>
-    monthly</changefreq>
-    0.5</priority>
-  </url>
+"https://rcatia.com/</loc></url>
+"https://rcatia.com/models.html</loc></url>
+"https://rcatia.com/videos.html</loc></url>
+"https://rcatia.com/commissions.html</loc></url>
+"https://rcatia.com/blog.html</loc></url>
+"https://rcatia.com/about.html</loc></url>
+"https://rcatia.com/contact.html</loc></url>
 </urlset>
