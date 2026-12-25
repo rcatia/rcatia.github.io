@@ -3,31 +3,31 @@
   <url>
     <loc>https://rcatia.com/</loc>
     <lastmod>2026-12-25</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rcatia.com/models/html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <loc>https://rcatia.com/models.html</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://rcatia.com/videos.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://rcatia.com/commissions.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://rcatia.com/blog.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://rcatia.com/about.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://rcatia.com/contact.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
 </urlset>
