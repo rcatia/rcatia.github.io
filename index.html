@@ -1,294 +1,1093 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
+
 <head>
+    <!-- ========== Meta Tags ========== -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Rcatia Models | Print-Ready 3D Print Files">
 
-    
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NS96FFCT"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-CVRGTW42HX')
-    </script>
+    <!-- ========== Page Title ========== -->
+    <title>Rcatia Models | Print-Ready 3D Print Files</title>
 
-    
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rcatia - 100% FDM Tested 3D Printable Models</title>
-<style>
-    * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-body {
-    overflow-x: hidden;
-}
+    <!-- ========= = Favicon Icon ========== -->
+    <link href="static/picture/favicon.png" rel="icon">
 
-    .hero-banner::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: url('./images/banner/hero-banner.webp');
-    /* 核心修改：等比放大填满整个容器，不留任何空白 */
-    background-size: cover;
-    /* 把图片视觉焦点锁定在画面中心，优先保留书架和工作台的核心内容 */
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0.92;
-    z-index: 0;
-}
-    
-    <!-- 站点图标 -->
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <!-- 所有CSS样式统一放在这里，绝对不混入任何HTML标签 -->
-    <style>
-        html,body {
-/* 给所有锚点跳转自动预留顶部空间，点击导航菜单跳转时，内容不会被导航栏挡住 */
-    scroll-padding-top: 170px;
-/* 顺便开启原生平滑滚动，点击导航跳转时页面会顺滑滑动过去，体验直接拉满 */
-    scroll-behavior: smooth;
-}     
-        /* 全局基础重置 */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-        }
+    <!-- ========== Start Stylesheet ========== -->
+    <link href="static/css/bootstrap.min.css" rel="stylesheet">
+    <link href="static/css/font-awesome.min.css" rel="stylesheet">
+    <link href="static/css/magnific-popup.css" rel="stylesheet">
+    <link href="static/css/flaticon-set.css" rel="stylesheet">
+    <link href="static/css/swiper-bundle.min.css" rel="stylesheet">
+    <link href="static/css/animate.min.css" rel="stylesheet">
+    <link href="static/css/validnavs.css" rel="stylesheet">
+    <link href="static/css/helper.css" rel="stylesheet">
+    <link href="static/css/unit-test.css" rel="stylesheet">
+    <link href="static/css/shop.css" rel="stylesheet">
+    <link href="static/css/style.css" rel="stylesheet">
+    <link href="static/css/style1.css" rel="stylesheet">
+    <!-- ========== End Stylesheet ========== -->
 
-        body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
+    <!--[if lte IE 9]>
+        <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="#">upgrade your browser</a> to improve your experience and security.</p>
+    <![endif]-->
 
-        /* 顶部固定导航栏 */
-        .navbar {
-             position: fixed;
-             top: 0;
-             left: 0;
-             width: 100%;
-             z-index: 9999;
-             background-color: transparen !important;
-             display: flex;
-             align-items: center;
-             justify-content: space-between;
-             /* 核心修复：左右各留48px安全边距，菜单再也不贴边 */
-            padding: 16px 48px !important;
-            border-bottom: none !important;
-            box-sizing: border-box;
-        }
+</head>
 
-        .logo-link {
-            display: inline-block;
-            text-decoration: none;
-        }
-
-        .site-logo {
-            height: 30px;
-            width: auto;
-            object-fit: contain;
-            display: block;
-            flex: 0 1 auto;
-        }
-
-        .nav-menu {
-            display: flex;
-            gap: 2.5rem;
-            list-style: none;
-        }
-
-        .nav-menu a {
-            color: #ffffff;
-            text-decoration: none;
-            font-size: 1rem;
-            font-weight: 500;
-            transition: all 0.3s ease;
-            opacity: 0.85;
-        }
-
-        .nav-menu a:hover {
-            opacity: 1;
-            color: #6ee7b7;
-        }
-
-        /* 全屏Hero大屏区域 */
-        .hero-banner {
-            width: 100%;
-            min-height: 100vh;
-            position: relative;
-            overflow: hidden;
-            padding-top: 175px; /* 给顶部导航栏预留安全间距 */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .hero-bg {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            /* 后续替换成你的全屏大图路径：./images/banner/hero-main.webp */
-            background: linear-gradient(135deg, #121212 0%, #1f1f1f 100%);
-        }
-
-        .hero-overlay {
-            position: relative;
-            z-index: 1;
-            text-align: center;
-            padding: 2rem;
-            max-width: 900px;
-        }
-
-        .hero-overlay h1 {
-            font-size: clamp(2.5rem, 6vw, 5rem);
-            margin-bottom: 1.2rem;
-            font-weight: 700;
-            letter-spacing: 2px;
-        }
-
-        .hero-overlay p {
-            font-size: clamp(1.1rem, 2vw, 1.5rem);
-            opacity: 0.8;
-            font-weight: 300;
-        }
-
-        /* 模型视频展示区域 */
-        .video-section {
-            background-color: #000 !important;
-        }
-
-        .video-section h2 {
-            font-size: 2rem;
-            margin-bottom: 2rem;
-            text-align: center;
-            font-weight: 600;
-        }
-
-        .video-container {
-            position: relative;
-            width: 100%;
-            padding-bottom: 56.25%; /* 强制16:9标准视频比例 */
-            border-radius: 16px;
-            overflow: hidden;
-            background-color: #171717;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-        }
-
-        .video-container video {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border: none;
-        }
-
-        .video-placeholder {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #6b7280;
-            font-size: 1.2rem;
-            /* 上传视频后可以直接删掉这个div */
-        }
-
-        /* 移动端适配 */
-        @media (max-width: 768px) {
-  .navbar {
-    padding: 12px 16px !important;
-  }
-  .nav-menu {
-    gap: 12px;
-  }
-  .nav-menu a {
-    font-size: 14px !important;
-  }
-  .hero-content h1 {
-    font-size: 36px !important;
-    line-height: 1.2 !important;
-  }
-  .hero-content p {
-    font-size: 16px !important;
-  }
-  .btn {
-    width: 80%;
-    text-align: center;
-    font-size: 18px;
-  }
-}
-    </style>
- </head>
 <body>
 
-   
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NS96FFCT" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- Start Preloader 
+    ============================================= -->
+    <div id="preloader">
+        <div id="agrica-preloader" class="agrica-preloader">
+            <div class="animation-preloader">
+                <div class="spinner"></div>
+            </div>
+            <div class="loader">
+                <div class="row">
+                    <div class="col-3 loader-section section-left">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-left">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-right">
+                        <div class="bg"></div>
+                    </div>
+                    <div class="col-3 loader-section section-right">
+                        <div class="bg"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Preloader -->
 
+    <!-- Start Header Top 
+    ============================================= -->
+    <div class="top-bar-area top-bar-style-one bg-dark text-light">
+        <div class="container">
+            <div class="row align-center">
+                <div class="col-lg-8">
+                    <ul class="item-flex">
+                        <li>
+                            <i class="fas fa-globe-asia"></i> Rcatia Models · Instant download worldwide
+                        </li>
+                        <li>
+                            <a href="mailto:rcatia@rcatia.com"><i class="fas fa-envelope"></i> rcatia@rcatia.com</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 text-end">  
+                    <div class="social">
+                        <ul>
+                            <li>
+                               <a href="https://cults3d.com/@Rcatia" target="_blank" rel="noopener">
+                                   <i class="fas fa-store"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.facebook.com/Rcatia" target="_blank" rel="noopener">
+                                    <i class="fab fa-facebook-f"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://www.youtube.com/@Rcatia" target="_blank" rel="noopener">
+                                    <i class="fab fa-youtube"></i>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="https://space.bilibili.com/300026997" target="_blank" rel="noopener">
+                                    <i class="fas fa-play"></i>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Header Top -->
 
+    <!-- Header 
+    ============================================= -->
+    <header>
+        <!-- Start Navigation -->
+        <nav class="navbar mobile-sidenav inc-shape navbar-sticky navbar-default validnavs dark">
+
+            <div class="container d-flex justify-content-between align-items-center">
+                
+                
+                <div class="navbar-brand-left">
+                    <!-- Start Header Navigation -->
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                            <i class="fa fa-bars"></i>
+                        </button>
+                        <a class="navbar-brand" href="">
+                            <img src="static/picture/logo-mix.gif" class="logo" alt="Rcatia Logo">
+                        </a>
+                    </div>
+                    <!-- End Header Navigation -->
+                </div>
+
+                <!-- Collect the nav links, forms, and other content for toggling -->
+                <div class="collapse navbar-collapse" id="navbar-menu">
+
+                    <img src="static/picture/logo-mix.gif" alt="Rcatia Logo">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar-menu">
+                        <i class="fa fa-times"></i>
+                    </button>
+                    
+                    <ul class="nav navbar-nav navbar-right" data-in="fadeInDown" data-out="fadeOutUp">
+                        <li class="dropdown">
+                            <a href="index.html">Home</a></li>
+                             <li><a href="models.html">Models</a></li>
+                              <li><a href="videos.html">Videos</a></li>
+                               <li><a href="commissions.html">Commissions</a></li>
+                                <li><a href="blog.html">Blog</a></li>
+                                 <li><a href="about.html">About</a></li>
+                                  <li><a href="contact.html">Contact</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div><!-- /.navbar-collapse -->
+
+                <div class="attr-right">
+                    <!-- Start Atribute Navigation -->
+                    <div class="attr-nav">
+                        <ul>
+                            
+                
+                            <li class="button"><a href="https://cults3d.com/zh/users/Rcatia/3d-models" target="_blank" rel="noopener">My Models Shop</a ></li>
+                        </ul>
+                    </div>
+                    <!-- End Atribute Navigation -->
+
+                </div>
+
+                <!-- Main Nav -->
+            </div>   
+            <!-- Overlay screen for menu -->
+            <div class="overlay-screen"></div>
+            <!-- End Overlay screen for menu -->
+
+        </nav>
+        <!-- End Navigation -->
+    </header>
+    <!-- End Header -->
+
+    <!-- Start Banner Area 
+    ============================================= -->
+    <div class="banner-area navigation-circle text-light banner-style-one zoom-effect overflow-hidden">
+        <!-- Slider main container -->
+        <div class="banner-fade">
+            <!-- Additional required wrapper -->
+            <div class="swiper-wrapper">
+
+                <!-- Single Item -->
+                <div class="swiper-slide banner-style-one">
+                    <div class="banner-thumb bg-cover shadow dark" style="background: url(static/image/3.jpg);"></div>
+                    <div class="shape">
+                        <img src="static/picture/210.png" alt="Print-Ready">
+                    </div>
+                    <div class="container">
+                        <div class="row align-center">
+                            <div class="col-xl-9">
+                                <div class="content">
+                                    <div class="badge">
+                                        <div class="curve-text">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 150 150" version="1.1">
+                                                <path id="textPath" d="M 0,75 a 75,75 0 1,1 0,1 z"></path>
+                                                <text><textpath href="#textPath">100% Print-Ready</textpath></text>
+                                            </svg>
+                                            <a href="#" class="popup-youtube"><i class="fas fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="info">
+                                        <h2><strong>Support-Free</strong>Print-Ready 3D Models</h2>
+                                        <p>
+                                            Every file is designed to print without supports on a standard FDM printer - clean surfaces, no support scars, and almost no cleanup. Download it and print it yourself.
+                                        </p>
+                                        <div class="button">
+                                            <a class="btn btn-theme btn-md radius animation" href="https://cults3d.com/en/users/Rcatia/3d-models"target=_blank" rel="noopener">Browse Models</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+
+                <!-- Single Item -->
+                <div class="swiper-slide banner-style-one">
+                    <div class="banner-thumb bg-cover shadow dark" style="background: url(static/image/4.jpg);"></div>
+                    <div class="shape">
+                        <img src="static/picture/210.png" alt="Print in place">
+                    </div>
+                    <div class="container">
+                        <div class="row align-center">
+                            <div class="col-xl-9">
+                                <div class="content">
+                                    <div class="badge">
+                                        <div class="curve-text">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 150 150" version="1.1">
+                                                <path id="textPath2" d="M 0,75 a 75,75 0 1,1 0,1 z"></path>
+                                                <text><textpath href="#textPath">PRINT IN PLACE · NO GLUE</textpath></text>
+                                            </svg>
+                                            <a href="#" class="popup-youtube"><i class="fas fa-arrow-right"></i></a>
+                                        </div>
+                                    </div>
+                                    <div class="info">
+                                        <h2><strong>Articulated</strong>Models that Move</h2>
+                                        <p>
+                                            Printed as a single part with hinges and joints already in place. No assembly, no glue - take it off the bed and play with it.
+                                        </p>
+                                        <div class="button">
+                                            <a class="btn btn-theme btn-md radius animation" href="https://cults3d.com/en/users/Rcatia/3d-models"target=_blank" rel="noopener">Browse Models</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> 
+                <!-- End Single Item -->
+
+            </div>
+
+            <!-- Navigation -->
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+
+        </div>        
+    </div>
+    <!-- End Banner -->
+
+    <!-- Start About 
+    ============================================= -->
+    <div class="about-style-one-area default-padding overflow-hidden">
+        <div class="container">
+            <div class="row align-center">
+                <div class="col-xl-6 col-lg-5">
+                    <div class="about-style-one-thumb">
+                        <img src="static/picture/17.jpg" alt="Image Not Found">
+                        <div class="animation-shape">
+                            <img src="static/picture/13.png" alt="Image Not Found">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-xl-5 offset-xl-1 col-lg-6 offset-lg-1">
+                    <div class="about-style-one-info">
+                        
+                        <h2 class="title">3D printing<br> Model Customization</h2>
+                        <p>
+                            With many years of deep experience in the 3D printing sector, we specialize in the development of support-free printing processes—ensuring that every finished print achieves a flawless result characterized by high precision and zero residue.
+                        </p>
+                        <div class="fun-fact-style-flex mt-35">
+                            <div class="counter">
+                                <div class="timer" data-to="25" data-speed="2000">25</div>
+                                <div class="operator">+</div>
+                            </div>
+                            <span class="medium">Cumulative printing <br> Number of pieces</span>
+                        </div>
+                        <ul class="top-feature">
+                            <li>
+                                <div class="icon">
+                                    <img src="static/picture/33.png" alt="Image Not Found">
+                                </div>
+                                <div class="info">
+                                    <h4>100% support-free printing process</h4>
+                                    <p>
+                                        No additional support structures are required at any stage, and no secondary sanding or cleaning is needed after printing.
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="icon">
+                                    <img src="static/picture/211.png" alt="Image Not Found">
+                                </div>
+                                <div class="info">
+                                    <h4>Print precision up to 0.1mm</h4>
+                                    <p>
+                                        Details are fully restored; even the most minute, complex structures are rendered with complete clarity.
+                                    </p>
+                                </div>
+                            </li>
+                        </ul>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End About -->
+
+    <!-- Start Services 
+    ============================================= -->
+    <div class="services-style-one-area bg-gray default-padding bottom-less">
+        <div class="shape-right-top" style="background-image: url(static/image/9.png);"></div>
+        <div class="container">
+
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="site-heading text-center">
+                        <h5 class="sub-title">What we do</h5>
+                        <h2 class="title">Specializing in custom <br> support-free 3D printing service</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- Single Item -->
+                <div class="col-lg-4 col-md-6 service-one-single">
+                    <div class="service-style-one-item">
+                        <div class="thumb">
+                            <img src="static/picture/28.png" alt="Image Not Found">
+                        </div>
+                        <div class="info">
+                            <div class="top">
+                                <h4><a href="#">Core Services<span>Custom Figure 3D Printing</span></a></h4>
+                            </div>
+                            <p>
+                                Supports custom 3D printing for a wide range of anime figures and designer toys. No additional supports are required; the final prints feature full detail reproduction, a smooth surface, and no residue.
+                            </p>
+                        </div>
+                        <a href="services-details.html" class="btn-angle"><i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+                <!-- Single Item -->
+                <div class="col-lg-4 col-md-6 service-one-single">
+                    <div class="service-style-one-item">
+                        <div class="thumb">
+                            <img src="static/picture/3.png" alt="Image Not Found">
+                        </div>
+                        <div class="info">
+                            <div class="top">
+                                <h4><a href="#">Industrial Prototype <span>Prototyping</span></a></h4>
+                            </div>
+                            <p>
+                                Supports the custom 3D printing of various teaching aids and experimental models, featuring clear, accurate structural reproduction to help students gain a more intuitive understanding of complex mechanical principles.
+                            </p>
+                            <a href="services-details.html" class="btn-angle"><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+                <!-- Single Item -->
+                <div class="col-lg-4 col-md-6 service-one-single">
+                    <div class="service-style-one-item">
+                        <div class="thumb">
+                            <img src="static/picture/4.png" alt="Image Not Found">
+                        </div>
+                        <div class="info">
+                            <div class="top">
+                                <h4><a href="#">Educational Aids <span>Custom made</span></a></h4>
+                            </div>
+                            <p>
+                                We have established long-term partnerships with dozens of figurine studios, industrial design firms, and educational institutions, leveraging a stable, support-free printing process to deliver greater product value to our clients.
+                            </p>
+                            <a href="services-details.html" class="btn-angle"><i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+            </div>
+        </div>
+    </div>
+    <!-- End Services -->
     
-    <!-- 顶部导航栏 只放HTML结构，绝对不混入CSS代码 -->
-    <nav class="navbar">
-    <!-- 直接把这段Hero结构粘贴在导航栏下面 -->
-    <a href="#models" class="logo-link">
-            <!-- 静态Logo版本，后续替换成动态视频Logo直接取消下面video标签的注释即可 -->
-            <img src="./images/icons/rcatia-logo.gif" alt="Rcatia" class="site-logo">
-         </a >
-        <ul class="nav-menu">
-            <li><a href="#home" class="nav-item">Home</a ></li>
-            <li><a href="./pages/page1.html" class="nav-item">models</a></li>
-            <li><a href="videos.html" class="nav-item">Videos</a></li>
-            <li><a href="about.html" class="nav-item">about</a></li>>
-            <li><a href="login.html" class="nav-item">Login</a></li>
-        </ul>
-    </nav>
-    <section class="hero-banner" id="home">
-  <div class="hero-content">
 
+    <!-- Start Benifits 
+    ============================================= -->
+    <div class="benifits-area default-padding-top video-bg-live bg-cover mt--50 mt-md-0 mt-xs-0" style="background-image: url(static/image/16.jpg);">
+        <div class="player" data-property="{videoURL:'w9eRIGTHKJM',containment:'.video-bg-live', showControls:false, autoPlay:true, zoom:0, loop:true, mute:true, startAt:13, opacity:1, quality:'default'}"></div>
+        <div class="shape-top-center" style="background-image: url(static/image/10.png);"></div>
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-6 col-lg-7">
+                    <div class="benifit-items text-light">
+                        <div class="shape">
+                            <img src="static/picture/8.png" alt="Image Not Found">
+                        </div>
+                        <h2 class="title">Our Core Strengths</h2>
+                        <p>
+                            With years of experience in developing support-free 3D printing processes, we offer stable, efficient, and cost-effective printing solutions for a wide range of applications—from custom figurines to industrial prototyping.
+                        </p>
+                        <ul class="list-standard">
+                            <li>Mechanical Model Design</li>
+                            <li>Zero-residue, support-free process</li>
+                            <li>0.1mm ultra-high printing precision</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Benifits -->
 
-      
-    <h1></h1>
-    <p></p >
+    <!-- Start Product 
+    ============================================= -->
+    <div class="product-cat-area default-padding">
+        <div class="shape-right-bottom-mini">
+            <img src="static/picture/111.png" alt="Image Not Found">
+        </div>
+        <div class="container">
+            <div class="product-cat-items">
+                <div class="row align-center">
+                    <div class="col-lg-5 product-cat-info">
+                        <h2 class="mask-text" style="background-image: url(static/image/17.jpg);">Showcase of 3D-Printed Finished Products</h2>
+                    </div>
+                    <div class="col-lg-6 offset-lg-1">
+                        <div class="product-cat-lists text-light">
+                            <div class="product-list-box">
+                                <!-- Single Item -->
+                                <div class="product-list-item">
+                                    <a href="services-details.html">
+                                        <img src="static/picture/9.png" alt="Icon">
+                                        <h5>Custom Figure Creation</h5>
+                                    </a>
+                                </div>
+                                <!-- End Single Item -->
+                                <!-- Single Item -->
+                                <div class="product-list-item">
+                                    <a href="services-details.html">
+                                        <img src="static/picture/10.png" alt="Icon">
+                                        <h5>Industrial Prototyping</h5>
+                                    </a>
+                                </div>
+                                <!-- End Single Item -->
+                                <!-- Single Item -->
+                                <div class="product-list-item">
+                                    <a href="services-details.html">
+                                        <img src="static/picture/112.png" alt="Icon">
+                                        <h5>Architectural scale model</h5>
+                                    </a>
+                                </div>
+                                <!-- End Single Item -->
+                                <!-- Single Item -->
+                                <div class="product-list-item">
+                                    <a href="services-details.html">
+                                        <img src="static/picture/12.png" alt="Icon">
+                                        <h5>Cultural and creative ornaments</h5>
+                                    </a>
+                                </div>
+                                <!-- End Single Item -->
+                                <!-- Single Item -->
+                                <div class="product-list-item">
+                                    <a href="services-details.html">
+                                        <img src="static/picture/131.png" alt="Icon">
+                                        <h5>Teaching aids</h5>
+                                    </a>
+                                </div>
+                                <!-- End Single Item -->
+                                <!-- Single Item -->
+                                <div class="product-list-item">
+                                    <a href="services-details.html">
+                                        <img src="static/picture/14.png" alt="Icon">
+                                        <h5>Custom Model</h5>
+                                    </a>
+                                </div>
+                                <!-- End Single Item -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Cat -->
 
+    <!-- Start Testimonial 
+    ============================================= -->
+    <div class="testimonial-area default-padding bg-gray" style="background-image: url(static/image/13.png);">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-10 offset-xl-1">
+                    <div class="testimonial-heading">
+                        <h2>Authentic Customer Reviews</h2>
+                    </div>
+                    <div class="testimonial-carousel testimonial-style-one swiper">
+                        <!-- Additional required wrapper -->
+                        <div class="swiper-wrapper">
+                            <!-- Single item -->
+                            <div class="swiper-slide">
+                                <div class="testimonial-style-one">
+                                    <div class="thumb">
+                                        <img src="static/picture/3.jpg" alt="Imge Not Found">
+                                    </div>
+                                    <div class="info">
+                                        <img src="static/picture/quote-big.png" alt="Image Not Found">
+                                        <p>
+                                            “Our studio has been collaborating with them for over half a year. The finished figures—printed without the need for support structures—have turned out far better than expected; this has saved us a significant amount of time on post-processing and sanding, leading to a notable boost in efficiency..”
+                                        </p>
+                                        <div class="provider">
+                                            <div class="content">
+                                                <h4>Qi wang</h4>
+                                                <span>Figure Studio Manager</span>
+                                            </div>
+                                            <div class="rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Single item -->
+                            <!-- Single item -->
+                            <div class="swiper-slide">
+                                <div class="testimonial-style-one">
+                                    <div class="thumb">
+                                        <img src="static/picture/2.jpg" alt="Imge Not Found">
+                                    </div>
+                                    <div class="info">
+                                        <img src="static/picture/quote-big.png" alt="Image Not Found">
+                                        <p>
+                                            “We’ve consistently used them for our company’s industrial prototyping; their 0.1mm high-precision capability perfectly meets our design requirements. They offer fast turnaround times, and the final parts feature an exceptionally high level of detail accuracy.”
+                                        </p>
+                                        <div class="provider">
+                                            <div class="content">
+                                                <h4>San Li</h4>
+                                                <span>Project Lead at an Industrial Design Firm</span>
+                                            </div>
+                                            <div class="rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Single item -->
+                            <!-- Single item -->
+                            <div class="swiper-slide">
+                                <div class="testimonial-style-one">
+                                    <div class="thumb">
+                                        <img src="static/picture/1.jpg" alt="Imge Not Found">
+                                    </div>
+                                    <div class="info">
+                                        <img src="static/picture/quote-big.png" alt="Image Not Found">
+                                        <p>
+                                            “We have been working with them for three years. Whether it’s custom small-batch figurines or large-scale industrial scale models, the quality of the finished products has always been consistently high—we’ve never had to deal with the hassle of rework or adjustments.”
+                                        </p>
+                                        <div class="provider">
+                                            <div class="content">
+                                                <h4>Ting xunGon</h4>
+                                                <span>Project Director at an Architectural Design Firm</span>
+                                            </div>
+                                            <div class="rating">
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star"></i>
+                                                <i class="fas fa-star-half-alt"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Single item -->
+                        </div>
 
-      
-    <a href=#models target="_blank" class="btn">View Rcatia models</a >
-  </div>
-</section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Testimonial -->
 
- <!-- 模型视频展示区域 -->
- 
+    <!-- Start Gallery 
+    ============================================= -->
+    <div class="gallery-style-one-area default-padding">
 
-<script>
-// 顶部Hero横幅视差滚动效果
-document.addEventListener('DOMContentLoaded', () => {
-  const banner = document.querySelector('.hero-banner');
-  if (!banner) return;
-  window.addEventListener('scroll', () => {
-    const scrollY = window.pageYOffset;
-    banner.style.transform = `translateY(${scrollY * 0.3}px)`;
-  })
-})
-</script>
-    <script>
-document.addEventListener('DOMContentLoaded', () => {
-    const banner = document.querySelector('.hero-banner');
-    if (!banner) return;
-    window.addEventListener('scroll', () => {
-        const scrollY = window.pageYOffset * 0.3;
-        banner.style.transform = `translateY(${scrollY}px)`;
-    })
-})
-</script>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3">
+                    <div class="site-heading text-center">
+                        <h5 class="sub-title">Gallery of Printed Finished Works</h5>
+                        <h2 class="title">Explore Projects</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="container-fill">
+            <div class="row">
+                <div class="gallery-style-one-carousel swiper">
+                    <!-- Additional required wrapper -->
+                    <div class="swiper-wrapper">
+
+                        <!-- Single Item -->
+                        <div class="swiper-slide">
+                            <div class="gallery-style-one">
+                                <img src="static/picture/18.jpg" alt="Image not Found">
+                                <div class="overlay">
+                                    <p>Fruit</p>
+                                    <h4><a href="project-details.html">Model Showcase</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="swiper-slide">
+                            <div class="gallery-style-one">
+                                <img src="static/picture/23.jpg" alt="Image not Found">
+                                <div class="overlay">
+                                    <p>Printable Models</p>
+                                    <h4><a href="project-details.html">Shakable model</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="swiper-slide">
+                            <div class="gallery-style-one">
+                                <img src="static/picture/33.jpg" alt="Image not Found">
+                                <div class="overlay">
+                                    <p>Motion Model</p>
+                                    <h4><a href="project-details.html">Tools for Hand-Crafted Models</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="swiper-slide">
+                            <div class="gallery-style-one">
+                                <img src="static/picture/43.jpg" alt="Image not Found">
+                                <div class="overlay">
+                                    <p>Toy Models</p>
+                                    <h4><a href="project-details.html">Printable mechanical models</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+                        <!-- Single Item -->
+                        <div class="swiper-slide">
+                            <div class="gallery-style-one">
+                                <img src="static/picture/53.jpg" alt="Image not Found">
+                                <div class="overlay">
+                                    <p>Finished mechanical model</p>
+                                    <h4><a href="project-details.html">Adjustable model</a></h4>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- End Single Item -->
+
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="swiper-pagination"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Gallery  -->
+
+    <!-- Start Choose Us Area
+    ============================================= -->
+    <div class="choose-us-style-one-area default-padding-bottom">
+        <div class="container">
+            <div class="row align-center">
+                <div class="col-xl-5 col-lg-5">
+                    <div class="choose-us-thumb">
+                        <img src="static/picture/91.png" alt="Image Not Found">
+                    </div>
+                </div>
+                <div class="col-xl-6 offset-xl-1 col-lg-7">
+                    <div class="achivement-items">
+                        <ul class="list-details">
+                            <li>
+                                <h4>Customization and Design Models</h4>
+                                <p>
+                                    Accepts designs that allow for the customization and creation of new models..
+                                </p>
+                            </li>
+                            <li>
+                                <h4>Fun and Interesting Models</h4>
+                                <p>
+                                    Design new, fun, and engaging toys based on client requirements.
+                                </p>
+                            </li>
+                        </ul>
+                        <div class="achivement-content">
+                            <div class="item">
+                                <div class="progressbar">
+                                    <div class="circle" data-percent="83">
+                                        <strong></strong>
+                                    </div>
+                                </div>
+                                <h4>Copywriting for Various Model</h4>
+                            </div>
+                            <div class="item">
+                                <div class="progressbar">
+                                    <div class="circle" data-percent="60">
+                                        <strong></strong>
+                                    </div>
+                                </div>
+                                <h4>Industrial-grade model design</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End Choose Us -->
+
+    <!-- Start Contact Us 
+    ============================================= -->
+    <div class="contact-area overflow-hidden bg-gray default-padding">
+        <div class="sahpe-right-bottom">
+            <img src="static/picture/16.png" alt="Image Not Found">
+        </div>
+        <div class="container">
+            <div class="row align-center">
+                
+                <div class="col-tact-stye-one col-xl-6 col-lg-7">
+                    <div class="contact-form-style-one mb-md-50">
+                        <img src="static/picture/101.png" alt="Image Not Found">
+                        <h5 class="sub-title">Do you have any customization requirements?</h5>
+                        <h2 class="heading">Contact us now</h2>
+                        <form action="assets/mail/contact.php" method="POST" class="contact-form contact-form">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group">
+                                        <input class="form-control" id="name" name="name" placeholder="name" type="text">
+                                        <span class="alert-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <input class="form-control" id="email" name="email" placeholder="Email*" type="email">
+                                        <span class="alert-error"></span>
+                                    </div>
+                                </div>
+                                <div class="col-lg-6">
+                                    <div class="form-group">
+                                        <input class="form-control" id="phone" name="phone" placeholder="Phone" type="text">
+                                        <span class="alert-error"></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="form-group comments">
+                                        <textarea class="form-control" id="comments" name="comments" placeholder="Please describe your custom 3D printing requirements *"></textarea>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <button type="submit" name="submit" id="submit">
+                                        <i class="fa fa-paper-plane"></i> Submit Inquiry
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Alert Message -->
+                            <div class="col-lg-12 alert-notification">
+                                <div id="message" class="alert-msg"></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-tact-stye-one col-xl-5 offset-xl-1 col-lg-5">
+                    <div class="contact-style-one-info text-light">
+                        <h2>
+                            Contact 
+                            <span>
+                                Information
+                                <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 500 150" preserveaspectratio="none"><path d="M14.4,111.6c0,0,202.9-33.7,471.2,0c0,0-194-8.9-397.3,24.7c0,0,141.9-5.9,309.2,0" style="animation-play-state: running;"></path></svg>
+                            </span>
+                        </h2>
+                        <p>
+                            We specialize in custom, support-free FDM 3D printing. Whether you need figurines, industrial prototypes, or decorative cultural/creative items, we are ready to assist—feel free to reach out for a consultation and quote.
+                        </p>
+                        <ul>
+                            <li>
+                                <div class="content">
+                                    <h5 class="title">Hotline</h5>
+                                    <a href="">+8618372680176</a>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="info">
+                                    <h5 class="title">Our Location</h5>
+                                    <p>
+                                        No. 69 Tianhe Street, Hanjiang Huayuan, Yunyang District, <br> Shiyan City
+                                    </p>
+                                </div>
+                            </li>
+                            <li>
+                                <div class="info">
+                                    <h5 class="title">Official Email</h5>
+                                    <a href="mailto:rcatia@rcatia.com">rcatia@rcatia.com</a>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <!-- End Contact -->
+
+    <!-- Start Blog 
+    ============================================= -->
+    <div class="blog-area home-blog default-padding bottom-less">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="site-heading text-center">
+                        <h5 class="sub-title">Rcatia's Latest News</h5>
+                        <h2 class="title">Check out our blog posts </h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="row">
+                <!-- Single Item -->
+                <div class="col-xl-6 col-md-12 mb-30">
+                    <div class="blog-style-one">
+                        <div class="thumb">
+                            <img src="static/picture/16.jpg" alt="Image Not Found">
+                            <div class="overlay text-light">
+                                <h3 class="post-title"><a href="blog-single-with-sidebar.html">Support-free 3D printing technology significantly reduces post-processing costs for figurines.</a></h3>
+                                <p>
+                                    Our newly upgraded support-free printing process—while maintaining a high precision of 0.1mm—virtually eliminates the need for print supports, reducing the post-processing.
+                                </p>
+                                <a href="blog-single-with-sidebar.html" class="button-regular">
+                                    Continue Reading <i class="fas fa-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+                <!-- Single Item -->
+                <div class="col-xl-3 col-md-6 mb-30">
+                    <div class="blog-style-one">
+                        <div class="thumb">
+                            <a href="blog-single-with-sidebar.html"><img src="static/picture/31.jpg" alt="Image Not Found"></a>
+                            <div class="date"><strong>20</strong> <span>Dec, 2026</span></div>
+                        </div>
+                        <div class="info">
+                            <div class="meta">
+                                <ul>
+                                    <li>
+                                        <a href="#">Rcatia</a>
+                                    </li>
+                                    <li>
+                                        21 December, 2026
+                                    </li>
+                                </ul>
+                            </div>
+                            <h3 class="post-title"><a href="blog-single-with-sidebar.html">Requirements for 3D Model Design and Printing</a></h3>
+                            <a href="blog-single-with-sidebar.html" class="button-regular">
+                                Continue Reading <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+                <!-- Single Item -->
+                <div class="col-xl-3 col-md-6 mb-30">
+                    <div class="blog-style-one">
+                        <div class="thumb">
+                            <a href="blog-single-with-sidebar.html"><img src="static/picture/22.jpg" alt="Image Not Found"></a>
+                            <div class="date"><strong>20</strong> <span>Dec, 2026</span></div>
+                        </div>
+                        <div class="info">
+                            <div class="meta">
+                                <ul>
+                                    <li>
+                                        <a href="#">Md Sohag</a>
+                                    </li>
+                                    <li>
+                                        21 December, 2026
+                                    </li>
+                                </ul>
+                            </div>
+                            <h3 class="post-title"><a href="blog-single-with-sidebar.html">Industrial-grade STS laser sintering: 3D-print nylon parts with no support structures required.</a></h3>
+                            <a href="blog-single-with-sidebar.html" class="button-regular">
+                                Continue Reading <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Single Item -->
+            </div>
+        </div>
+    </div>
+    <!-- End Blog -->
+
+    <!-- Start Footer 
+    ============================================= -->
+    <footer class="bg-dark text-light" style="background-image: url(static/image/8.png);">
+        <div class="container">
+            <div class="f-items default-padding">
+                <div class="row">
+                    
+                    <!-- Single Itme -->
+                    <div class="col-lg-4 col-md-6 item">
+                        <div class="footer-item about">
+                            <img class="logo" src="static/picture/logo-light.png" alt="Rcatia Logo">
+                            <p>
+                                Models by Rcatia are designed for fans of collectible toys, and engaging display pieces perfect for your desktop.
+                            </p>
+                            <form action="https://cults3d.com/@Rcatia" target="_blank" rel="noopener">
+    <button type="submit">Shop</button>
+</form>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- End Single Itme -->
+
+                    <!-- Single Itme -->
+                    <div class="col-lg-2 col-md-6 item">
+                        <div class="footer-item link">
+                            <h4 class="widget-title">Explore</h4>
+                            <ul>
+                               <li>
+                                    <a href="models.html">Models</a>
+                                </li>
+                                  <li>
+                                    <a href="videos.html">Videos</a>
+                                </li>
+                                  <li>
+                                    <a href="Commissions.html">Commissions</a>
+                                </li>
+                                  <li>
+                                    <a href="blog.html">Blog</a>
+                                </li>
+                                  <li>
+                                    <a href="about.html">About</a>
+                                </li>
+                                  <li>
+                                    <a href="contact.html">Contact</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- End Single Itme -->
+
+                   <div class="col-lg-3 col-md-6 item">
+                        <div class="footer-item recent-post">
+                            <h4 class="widget-title">Latest Updates</h4>
+                            <ul>
+                                <li>
+                                    <div class="thumb">
+                                        <a href="https://youtu.be/t6ioEB-lkNI" target="_blank" rel="noopener">
+                                            <img src="static/picture/14.jpg" alt="Modeling videos produced by Rcatia">
+                                        </a>
+                                    </div>
+                                    <div class="info">
+                                        <div class="meta-title">
+                                            <span class="post-date">17 November, 2026</span>
+                                        </div>
+                                        <h5><a href="https://youtu.be/t6ioEB-lkNI" target="_blank" rel="noopener">How to model a kettle with a curved surface in CATIA</a></h5>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="thumb">
+                                        <a href="https://youtu.be/X0sK0Thz8j4" target="_blank" rel="noopener">
+                                            <img src="static/picture/21.jpg" alt="Thumb">
+                                        </a>
+                                    </div>
+                                    <div class="info">
+                                        <div class="meta-title">
+                                            <span class="post-date">21 September, 2026</span>
+                                        </div>
+                                        <h5><a href="https://youtu.be/X0sK0Thz8j4" target="_blank" rel="noopener">A Comprehensive Practical Tutorial on Modeling a Hook in CATIA</a></h5>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- End Single Itme -->
+
+                    <!-- Single Itme -->
+                    <div class="col-lg-3 col-md-6 item">
+                        <div class="footer-item contact">
+                            <h4 class="widget-title">Contact Info</h4>
+                            <ul>
+                                <li>
+                                    <div class="icon">
+                                        <i class="fas fa-home"></i>
+                                    </div>
+                                    <div class="content">
+                                        <strong>Address:</strong>
+                                         Shiyan City,China
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="icon">
+                                        <i class="fas fa-envelope"></i>
+                                    </div>
+                                    <div class="content">
+                                        <strong>Email:</strong>
+                                        <a href="mailto:Rcatia@rcatia.com">rcatia@rcatia.com</a>
+                                    </div>
+                                </li>
+                                <li>
+                            </ul>
+                        </div>
+                    </div>
+                    <!-- Single Itme -->
+                    
+                </div>
+            </div>
+            <!-- Start Footer Bottom -->
+            <div class="footer-bottom text-center">
+                <div class="row">
+                    <div class="col-lg-12">
+                        <p>Copyright &copy; 2026 Rcatia All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+            <!-- End Footer Bottom -->
+        </div>
+        <div class="shape-right-bottom">
+            <img src="static/picture/7.png" alt="Image Not Found">
+        </div>
+    </footer>
+    <!-- End Footer -->
+    
+    <!-- jQuery Frameworks
+    ============================================= -->
+    <script src="static/js/jquery-3.6.0.min.js"></script>
+    <script src="static/js/bootstrap.bundle.min.js"></script>
+    <script src="static/js/jquery.appear.js"></script>
+    <script src="static/js/swiper-bundle.min.js"></script>
+    <script src="static/js/progress-bar.min.js"></script>
+    <script src="static/js/circle-progress.js"></script>
+    <script src="static/js/isotope.pkgd.min.js"></script>
+    <script src="static/js/imagesloaded.pkgd.min.js"></script>
+    <script src="static/js/magnific-popup.min.js"></script>
+    <script src="static/js/count-to.js"></script>
+    <script src="static/js/jquery.scrolla.min.js"></script>
+    <script src="static/js/ScrollOnReveal.js"></script>
+    <script src="static/js/YTPlayer.min.js"></script>
+    <script src="static/js/validnavs.js"></script>
+    <script src="static/js/gsap.js"></script>
+    <script src="static/js/ScrollTrigger.min.js"></script>
+    <script src="static/js/SplitText.min.js"></script>
+    <script src="static/js/main.js"></script>
+
 </body>
 </html>
