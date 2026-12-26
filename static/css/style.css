@@ -1162,14 +1162,14 @@ p {
 /*Preloader Spiner Animation */
 @-webkit-keyframes spinner {
 	to {
-		-webkit-transform: rotateZ(360deg);
+		-webkit-transform: rotateZ(-360deg);
 		transform: rotateZ(-360deg);
 	}
 }
 
 @keyframes spinner {
 	to {
-		-webkit-transform: rotateZ(360deg);
+		-webkit-transform: rotateZ(-360deg);
 		transform: rotateZ(-360deg);
 	}
 }
