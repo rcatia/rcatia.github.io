@@ -451,24 +451,6 @@
     <script src="static/js/SplitText.min.js"></script>
     <script src="static/js/main.js"></script>
 
-(function(){
-  function v(id){
-    var el = document.getElementById(id);
-    return el ? el.value.trim() : '';
-  }
-  var btn = document.querySelector('.contact-form a[href*="wa.me"]') || document.querySelector('a[href*="wa.me"]');
-  if(!btn) return;
-  btn.addEventListener('click', function(){
-    var name = v('name'), email = v('email'), type = v('subject'), idea = v('comments');
-    if(!name && !email && !type && !idea) return;
-    var msg = 'Hi Rcatia, I would like a custom 3D model.';
-    if(name)  msg += '\n\nName: ' + name;
-    if(email) msg += '\nEmail: ' + email;
-    if(type)  msg += '\nModel type: ' + type;
-    if(idea)  msg += '\nDetails: ' + idea;
-    this.href = 'https://wa.me/8618372680176?text=' + encodeURIComponent(msg);
-  });
-})();
 </script>
 
 </body>
